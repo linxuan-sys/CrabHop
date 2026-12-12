@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9b4aebaa40317bf82ef81e4cfce2848b01415002271fee8797d61b3577065834",
+  "claims": [
+    {
+      "id": "claim_409cbe64341b47b389a1773884d2ce09",
+      "statement": "`src/dnd.rs` 绕过 winit 0.30 对 `wl_data_device` 的沉默：`Dnd::attach` 从 `eframe::Frame` 取 Wayland 的原始 display/surface 句柄，用 `Backend::from_foreign_display` 借用窗口自己的连接，并在其上起第二条 `EventQueue`，由 `App` 每帧调用 `poll()` 手工泵送，因此不需要额外的事件循环线程。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L1-L5",
+          "version": "repo-lines-v1:sha256:a177afd3a9169fdbd73f8a4c6499154697797eb62bffc806317dbe950518815d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUyMmU0MTRjNDQ4YjVlNzNhZDE5MDllZDJlZTZhYmRlOTllZTRlMjI1ZTgyZDM3NWY0OWJmNzY2MmYxZWU1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M2ZTgzMTc4MzRhNjI5Nzg2MmJmM2JkYmJkNzQxYWNlODZjMjVlM2UxNjIxNTU1MWRlNTE0ODUxYzdjZDJkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE2ZDYzYTg0ZTViNGYyNGEyZDdlN2UyYzczYmYzZDYwNWM4Mjg5ZmZmODc4NjdiODc2ZDAxY2QyM2U5NjBiMSJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L118-L166",
+          "version": "repo-lines-v1:sha256:9c5e15c59b02499a11b2e309f9af01d8be0f631455a1de42249042719673b761:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZGM0ZGE1ODA4ZDE5YjkwNDdhZjIyYTRmYjIwYTI0NjE5NGEzNTk5OGQwNjEwZDgzMTNlNTEwYmRhZmUyYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMGY2YmRhN2M2MjliYTkzYWNkMWY5MDlkYzdmMTM3NGQyMzAxMDkzMGI3YjNjMWIzYWI1Yjk5YzBlNzVkN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZWJmZDFiMWY2MTJiYzBlYTkzZDBmYTk2ZGY1ZWEwNjcwY2RjMDRjM2UxMGIwNTU2NWE2NmYxNzI5ODJkYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MmEzZGI0NDY4ZmY1ZjBlZjc1MjgxNzc3NDE0NWU2MTBmNWRkMDRlMGI5MTdjOGNkZjljMGE2OGVlNjZmNDcifQ"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L214-L250",
+          "version": "repo-lines-v1:sha256:70a050899683d7f0cd8993d275c50d3bc9ab188c88820f371811ca8ffcacdc68:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NWYyMmQzNTY2MWFlMjM2ZDI0NWIwZDc2NzIyM2U2ODliZjQ3Mzg1OGVmMjU2NGRkMTIxOGQwMjkyYmY4OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2OTc4MzkwZWFkZjYxNmRhYjcyZTBjZjllNTg3ZjhmZTdjMzVhZDY0OGRjYTEyZTlkNmIyZDE1NDU3MWM0ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2689d1349304264b96628f6a78c3c38",
+      "statement": "拖拽 attach 的可用性门槛是硬编码的降级链：非 Wayland 或 `wl_data_device_manager` 绑不到 `3..=3` 时返回 `None`（v3 是地板，因为承载移动语义的 `action`/`dnd_finished` 事件从 v3 才有）；只绑第一个 seat；`wl_shm`/`wl_compositor` 可选，缺了就没有拖影。`App::ui` 用 `dnd_try` 闩只试一次并把 attached/unavailable 打到 stderr，X11 会话因此静默无拖拽。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L7283-L7289",
+          "version": "repo-lines-v1:sha256:4ca9279437a443e849a7dfb1b79399c632c70a4b2d678923279193ead007949d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMyNTU0ZGFkZmUwNjFlMmE2MmYwNmE5Yjc3MTcxZGNlY2Q1ZjQ5M2VmZjc5MDYyNDdlODJhZjUyZWI1YzZiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdmODgyZDcwOGNjZGE0ZmI3ZmU3ZGIzMjA1MDI1YzQwODcwMjZkM2JhNGNlYzViOTlkYzE0YTk0YWE5MDMwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA3YTg4YWY3NjU4YWNiNjBiYmFiMTY5NmIyMDE0YzNiYjlkYjJhMmRmZmYxMjdhNTI5Mjk4YjU4NTI3NGYyNyJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L117-L121",
+          "version": "repo-lines-v1:sha256:7ef3f3edaa1112659e7f4fa7291637fad7841a8a51fc9716eb5bce47e86594da:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBiNzhkMWJjMTBiY2E3NTRhNTllN2U0MTk3ZWNiYWVkZTM0YTAyN2U0NTQ4Nzg4MWE1ZTJkYzFiYzlmNzE0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE4MjkyZWI2ZWNhZDE3NTc3MjdhYzRlMmFmN2NkZDQ2MGE2OGIyYjFmYWM4MDllNWNhYWM2ZGYzOWVjODA5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdjZWIxZmRiYTEzNWI3MDc3MDM4NDcyZGUwNjViMWVjMzkxYjEwYjU3MGVlZTlkODdjNDA1OWE3ZmVmMTQwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ4N2FjOTVmYWQ4Y2JlODdjNDI1ODIwZDE5YjM0MzkyM2Q3MzE4MmQ0YjQ0ZTA1Zjc4MTk5OGUyODg5YTUzMSJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L158-L165",
+          "version": "repo-lines-v1:sha256:48e364619124e16dc4cbeb7cc4f47768b5d4fc9d9cb0950ea32e9ffa37e141a3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FhMTQxZTM1OTJhM2Q0OThkYWI3ZmU3ZTI5M2I2MzBkNDM2MjAwZjA2YTExZGM1MjQ2NDg0Y2EwY2ZiNzc4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVmMDYyNjRhMzRhNWJhOWY4N2IzMTJkYThjMmJiOTIyNDAxZjBiY2Q0ZmFlZDVkNmRkZjc3MjEzMDgyNzJmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE2MTIyNDI3NmJjOTI4MjQ5YzIwODg2ODliNjcwZTIyNjQ4N2VhMWRhZmEzOWY2NWExNzlkYzBhNmVhZGI5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWRhNDA1MWQ2ZGRjOTNmY2E5NjIwNDllOTU1YTUxM2NlNTU3YjE4OWM3NDI0N2M1NDIzMDYzNzFiNzZjOGYzZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fd4980be59f45e78e2f76404746659c",
+      "statement": "出站拖拽必须在我们自己 surface 上的 BTN_LEFT（0x110）按下事件里取 serial，且 `Dnd::start` 要求 serial、manager、device 三样齐备，所以它只能在「左键仍按着」的那一帧调用（egui 的 `drag_started()` 正是那一刻）；缺任何一样都返回 false 并（在 `CRABHOP_DND_DEBUG` 下）打出拒绝原因。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L170-L186",
+          "version": "repo-lines-v1:sha256:db53d6f1ff94e3ad43913f022255d55b47154493e05dc93b35a7328a7de9ceb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlY2NkZGRkODVjZDJhZGQ1YjI0NDg5ZDhmMGQ0YzMzYjVlMWRmM2U5OGQ1YmM2MzRhODQ2ZmIyY2U4ZTFlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzhlZDZhMmQ5Y2QxZDlmYWY2Mzk2MDJiZmY5ZDE3YWE3Y2NhMGJlODdhODQyZDNjOTFhNjUyYjcyOThkMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0MmEzZGI0NDY4ZmY1ZjBlZjc1MjgxNzc3NDE0NWU2MTBmNWRkMDRlMGI5MTdjOGNkZjljMGE2OGVlNjZmNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MzA5NDQ3YjE3ODQxZDY2Nzg5ZThjNmZmOTU4MDUzNmJjZGRjNTZlMjM4ZjA4NTBhMDY0MmJkMTljODFkM2IifQ"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L296-L305",
+          "version": "repo-lines-v1:sha256:4b337dbb7f203bad789efd0ff06f1857fb4b8e63f80e545d325b89ce9ee43245:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNTUxMDllNjFmZDk1NmU2YmU0MWE2YWI0YzM4MWNlNDY1YWZmZWM2MDIxYTAzYjczNzAzMTJjMWVmNTRkYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZmM1NmUzOWRlNjQ0ZWM0NDdhZDM2NWYxMTI1YTM5NTBmMTA1MTM3NzZkMDU5NWM3OGFkMzEzNDc3ZGIyMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZmM1NmUzOWRlNjQ0ZWM0NDdhZDM2NWYxMTI1YTM5NTBmMTA1MTM3NzZkMDU5NWM3OGFkMzEzNDc3ZGIyMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11f334a6a75d45a093acb5267e167255",
+      "statement": "出站拖拽默认只给 `DndAction::Copy`，起拖时按住 Shift 才给 `Copy | Move`；理由是有的接收方会在 `dnd_finished` 之后很久才读文件，默认允许 Move 就等于让原件在副本读出来之前被删。单测 `a_drag_out_offers_move_only_when_shift_was_held` 钉住这一点。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L597-L603",
+          "version": "repo-lines-v1:sha256:a53cab3f5372bdb69b507265318aea2553d02601e7a816a382e8400d44e2592e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhlZjdiODJmNWMxOTk1Y2Y2NzFkM2NmOTczZTEzYmUxYzk4NGFmMzAzMGFjMWU5ZjYxNGIwYzcyNTlhNzJmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Y4NDc4MWQzMTE3ZTQwMzRlMzYyNDkwZTRhYjQ3YjM5NjhjZmRiYzE2NThhM2YyMmRlZGJlYTczOGMzNzE1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM1NDdiM2Q4ZDk0NTMyNTE4ODA0MGYwODJiNWNkMTJiY2U3Y2YzZWM1M2ZlMWMyYzUzMjJjMDdjMjk5YzUyZSJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L663-L669",
+          "version": "repo-lines-v1:sha256:6e9204c26b3c01b74ddeedb28197662c712dec33dc7ca2289e82d980cc6cd2d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZkNmEzYjYzOTc1MzdlZDdmYzcxMzI5YjA0NTI2ODkzMzJjZWJlMzI5YWUyYmQ3YjE3ZTA1ZjNlOWYyMWNlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA4NjUzZGNmNDA3ODMwYzBhNWY2N2U4OWQzNTY1Nzg3MDU5MGFjNDZmZjBlMDQ3NGU4MGZjZDM3ZmYwOGRjMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d582f122401440559f0447877ec9e0de",
+      "statement": "原件只在 `DndFinished` 且协商出的 action 含 Move 时离开：`finish(action, paths)` 返回 `Outcome::Moved(paths)` 或 `Outcome::Ended`，空 action 也算 `Ended`（什么都没协商出来意味着没人取走东西），协商的 action 赢过 offer 的 action；`Cancelled` 一律 `Ended`。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L424-L438",
+          "version": "repo-lines-v1:sha256:71da138eb2b225ce2238ccf370a18a45928058fcdd9a0e895ec3fde08d865ed2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyZGRkMWY0ZmNiNTEzNmNmNWU3ODVjZDkzM2RlN2UwYjRkMWFkNWFlYWI4NmRkZDQzMWY3ZjExYTI5ZTJlMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkODg2NzFlNzEyNTNhOWFkMjZlMjhmOWUzMzBjZGUwMmJlZWY3ZWVmOGM0YjI2NzJmNGUwNGRlOGExNmZmMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMGI5MWVlZWZkM2IyMjg1OWZkNGQxNWFjNzEyMmYzZWFlOTY3YWFkYmE3OTk1OWY3ZDA3NzdjNTVhZDFiMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2OTE4OWQxNzVmMGMzYmY5YTUxMTEzYzQ1ZjRhOTFiYWJhMzBmYmQ4Y2IwZDc3NDhkMmJmMGYxYWQzOGI3NGQifQ"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L605-L608",
+          "version": "repo-lines-v1:sha256:3077582fb77ba972d8e694aa1d2bf044dbd42fd0bd4b8a585ac002c32bf2cf17:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk0MThjZjBkZTEzODEyOGYwYmUyN2JlMTRhZjFhYTY4ODViYTQxYzMxNmUwMmU3YmU3MTZlMGEzYjQ0ZmY4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWEyMGE4NmY2MzI1ODYxOTJiMWY5YzEyNTY5NThhYjljMDlhYjY4Y2RiZDQxNzA5Mjg0MjI5N2M3NjA5MzViZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ1YjFjNjg1NzJkY2NjMDEyMWNhMjRhMGI5ZjdmMTFhODdlYWE3NDA4MzkwZjFlNGNiMmU3MzUxYzBjMWY3MyJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L670-L678",
+          "version": "repo-lines-v1:sha256:831fdded4cff68856d68c7afe02e1f1155dcbd798c95144db52a0504aba5d4b4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1YjRmZDZiMTcwNGEzN2FjNGJiNDE0Y2EzZmY3ZjUxMTA2YWJhNWUwMTg1N2U5MzZkYjQzOWZlMDg3NjQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmVkZjNlN2QzNWVlN2U4ZjY5MWFmNDdmOGNkZmM5MTg0NTgyZTI3MDQ5NjYzYTUzYmJhZDllZGUwNzU2ZWRlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2IxZWVkNGVhZWMwYWRlOWI5YzMxNzA1MDJiNzg0ZjQ5ODRkN2ZiZTY4OWZiNGU4ZWQyMjllMTJjMzNjYzYzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f2d0b7e0f6545d6a1e88cbac897572c",
+      "statement": "`Outcome::Moved` 的原件由 `App::dnd_poll` 通过 `TrashJob::Purge(trash::remove(paths), \"已拖出移动 N 项\")` 永久清掉（并移出选择集），这条路径没有撤回——注释的理由是目标位置属于接收方。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2531-L2543",
+          "version": "repo-lines-v1:sha256:29306d1aef230b2f13ec200eaaede2bef3a15b75c5db806563ba0f6d0bfd8cc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOTY3NzY0ZDljOWFmMWNhNDdiZTM1OTY1NDdiYzgyODVmYWM4ODc3MTBjNDg5NmIwYzk2MmVmNGI1MTcyZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2YzIyOGE1OTA2ZmNlY2RhMWIyMWY5ODg0NjhmMGIxMTc0ZDYzOWY2MTFhM2NlNzMyZjQ3NTY3NmRiYzYzNzEifQ"
+        },
+        {
+          "resource": "repo://src/trash.rs#L125-L141",
+          "version": "repo-lines-v1:sha256:197ae24ff6af5646c4ecd75ac93c8b58bde3e829f07b06c137e8db15095a0248:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4N2RkZTVmNmVjNDM5NzgyYzBlMzBlYzI4N2RhYWE4NjMyNjU2OGFiM2U3ZGY4ZWYzZTkzMjY4Yjg0ZWNmMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYzhjODdlNTc4NGY3YmM2ZDRhNTJkNTQ5YTdkZjQ3MGY5MmExNGNiYTdkNzkxNWI5ZWFjZWM5M2Y2NjUxNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5db1cc5c2cd647b283deeeb126c2fa64",
+      "statement": "拖拽结束时 `App::dnd_poll` 必须向 egui 补发一次 `PointerButton { pressed: false }`：指针在拖拽期间被合成器 grab，winit 收不到这次松开，不补发就会让下一次点击被吞掉。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2552-L2561",
+          "version": "repo-lines-v1:sha256:3f7674f889990b17d18b57d5b2999dc6b11cdee5aabf1cd964a535df5d846175:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMmEyZDVlNmFlOGU4NzcxYzIzYWY5Y2ZhMmJkZmEzNWIyMGY1MDJmNTNmYjNkNmY3ZDRhYTg4OWM5YTUxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYzc2MDIwYmFlNzA1NzdlNjRiMzMwZGNhODNmZGYyNGYzZDc1OTNhMDE1NGQ4YWJlYzZkYzYzZjU4OTdmZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiMWZlYWE0ZGQ3MzBmY2ViZjA0MmIxMjczZjg1ZjJlMmQ0Zjg2MzgwNGE5MjA3NmRlZGFkZGZjZWQ3OTYzZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ODNhNmQ1YjU1MDVhMmZmNWMyMjAyN2IxYjFkNjlmYWVmMjZhMTc3ODMxZjE4ZmI3MzNkNmFkMjY1NmUxOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c1d2d66c21a46f8b8da4f6028889a54",
+      "statement": "入站拖拽的门槛是 offer 的 mimes 里含 `text/uri-list` 且 `source_actions & allowed(state)` 非空，否则 `destroy` 掉 offer 静默拒绝；`allowed()` 在「我们自己在拖出」时只返回 Copy，防止同一份文件自己拖到自己身上时 source 半边删掉 target 半边拒绝复制的原件。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L256-L261",
+          "version": "repo-lines-v1:sha256:5f9f29297b60ce50fb6440054e45960517c6000c5060d69df2e05edb7f85eb18:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ0ZTBlNDMwMTU3MDQxNTY5NTI2ZWM4YjI1NzM5NzY5YWZlYTZhZjFiYmVhNjc5YTM1MDE3NjA4Yjk1YzM0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZkODc0NWY5NmMyYTNlMzViZjYzYjViMGM5MTliNDg2OTMzYzg3MGQwYTdmMDhjNDljYmZiZGI4YjY4MTg1MyJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L310-L329",
+          "version": "repo-lines-v1:sha256:ccb1cc899541e2aa2c21d8e112863ff431609590e83263d3f61584265d36a038:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhOWJjNzIwOTA5YWMzZTEyOWM2MzIyM2M0ZGYyMmVkMjY2OTAyNDY1OGFkMDEyNTdlNmEwZjJjNjdiYjdjN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YTRkYjY0MjhhYzhjYWMwZjI4M2RhM2QxNTY4Mjc1NmI4MmU0YTQ1ZDE1MDk4OWU5ZTQ1YzE1NTM3Mjk2N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhM2E0MzQyMTY0Yzg3NTM5MjVkNGUzODIwZTA2YWNkZGY4Yjc1Nzk5ZDdlMmE0MjIzYTdjNDNhMjljODBjMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6ea457140c04e4293a4d5634f201415",
+      "statement": "`preferred(supported, shift)` 永远落在源实际提供的 action 集合内（Shift 且支持 Move 就 Move，否则支持 Copy 就 Copy，再否则原样返回），因为偏好一个源没提供的 action 会被合成器当成协议错误杀掉连接；拖拽中途 Shift 变化时 `Dnd::set_shift` 立即重发 `set_actions`。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L197-L211",
+          "version": "repo-lines-v1:sha256:64887b40ce7b8e84a046b813c9dabc8073d16b6f4726123cca7e49775f9367b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMTQwZjhmN2IyZWQzNmQxNmEyMDQ3NzViYzBlN2IwMTY3ZTc2ZWNhNTRiMTZmNWFmZDI0OTc3ZTcwMzc1NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzYTU0NGUyZmVkMTJkMGY0ZjFjN2UyMjEwNzNjNzVlMTdlZjg0NjMxZWQzZjk1M2ZjNGIxN2I5MzBhNjJmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YzJiZTZjMDViODRhYmZhZGQ4ODYwNWE4ZWQ3YjRmODRkMjU3ODRkYjA5M2E5NTNhY2Y5MmU1NzFhMzk4ODgifQ"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L263-L273",
+          "version": "repo-lines-v1:sha256:867dd8ce3ec192ba68f062d033ab34d1c9225741a953a81df06457c4e4685c4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2YjJiYjQ1MTljYjQ0YWIzZWU0Zjc0OGRhNDIwZWI1NDkyYmNlYzdjNWQxYWU2NjkxMjc2YTRmYjBiNTUxNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3YzgzOGYyODIwYTNmMjc2YjQ3OTI1OTk0YzZlZDk0OGUwYzdiNWU1MWQzOTExZjJjMTVhNTExZTNlMzAzNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2YTFiMWUyYjQzM2RkNjhhNTcwNWVmMTBiNWM4NTQ4ZTBjMDA4ODA5YzlkMDIzYzU4MDY3ZGIwN2MzZDkxNWQifQ"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L707-L714",
+          "version": "repo-lines-v1:sha256:dcf580c0a2dbe8a1921b60019a5395f1637cbff909a231fea87220d749b56c10:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZhNjExYzNhZThlYzU0YTJhMWYzYjVlMThjNGU1NjgzOWMxYmFiZTAxNDU1YWIwYzRhMzg0YTYzN2YxMTFlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDEwYjM2YWE3NGE1OWJjZjRhODgxODU4MzdmNjU4YWZhZjM2NDZlZmYyYmIxNmMzOTI4ZDBlOTMzNWU5NDVkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1679ee741a8a43378af7a2ef4e166631",
+      "statement": "入站 Drop 由本程序 `libc::pipe` 造管道、`offer.receive(\"text/uri-list\", write_fd)` 交出写端后立刻 `drop(write_fd)`（否则读端等不到 EOF），读操作在独立线程里以 `take(MAX_LIST)` 限制在 16 MiB——超过这个量的 uri-list 被判定为错误或攻击而非文件拖拽。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L35-L36",
+          "version": "repo-lines-v1:sha256:5a36442ccf2ca58b24609bafa56c5ae5e7e0b02c880682adb98852211aedc8f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIwZDBiNzJiM2FmOTFmYjZhMmFlNzU5YmQ0YzRhOWVmMGM1Mzc1YWFkNWQwNDFkNzY2YWYzNDZlMmI3Y2MxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQzNDNjMGZmMjVhMWU4YjkxNTM0YTg1YmNlMGU3NDQwNTk3ZDc0YWIxYmM1NDVjNDRlMzQwYTkwNzkyNjhmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJkOTNlZTM2YTRkOTNkMmE3YmQ3NGVjNzRlMTgxMjllYzI1MmY4NTJlZjAzMzkwYzdkM2Y4YWM4ZjAxN2RmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ0OTAzMjFmNDJjMDQ0MjEwMDg2ZjE3YmQxMzk3YzZjMzk1ZjhmNjQ3ZTg2ZTk5MTE3YWVmN2EzYzMzNGM1NyJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L351-L383",
+          "version": "repo-lines-v1:sha256:cd41af3363c726780c3e80e91e24ccbc72c5e35be74a9003f2780a6d5384719c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODA2ZjE1NWM1YWMxYWUyNzIyY2EwNmYyYWM5Y2FkY2I4ODFiOTEyM2NiNjI0YTNjMTA0NzViNDQ0OWRjMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ODdlNDIyY2I5MjRhMGRhNjNiYWU2OGFiOGE3YWZlYmI3ZmMwNWJjM2VhODdmNWNmY2I1MDJlNzFhM2M1M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1YTdlOGE0NzRhNjJkNzVjNTIyZTk0MzdmYzJmN2Y3MmY2MDdjNGJiMjg2ZGM0NGViYjE5NmQ1OWEyYmE3ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1Yjg3YTUyMTc3MmFmZjgzZjhkNzMzOWFiMDFmNjYxYzcxNTE4NDYyMTIzYTVmMWYyZDczODYxNDUxNDliZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a09f85e63094085907961d5c2c4a09f",
+      "statement": "入站 uri-list 的解析规则是：按行切、去 `\\r`、跳过空行与 `#` 注释、只认 `file://` 前缀（也认 `file://localhost/`）、百分号解码且非法 `%ZZ` 整行丢弃；`cut` 取自入站 offer 协商结果里的 Move 位。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L235-L248",
+          "version": "repo-lines-v1:sha256:099b3d2521c048fe8cfb312f5837852a10de6ed5e8e1699123feecb056398f3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzN2NjOTI1OTIyMzFlMDFkOGRhZDE0OTk5OWQ4ZDgxNDhhZTc0MjcwYzBiOGYzMjUzZjkyM2YwMjBiMzRlZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NjBhMDA0ZGMzMmNjMWYzNDg4N2VjMmY0MDU2MmQ3NDU3ZjgzOWIzZDcwOTgwOWMxMzhjMzhjZjdiOTA0NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2ZjZjA1NDMyNmIzNmZkMTNiM2EzNDdhNmZkYzZiMjNkOWVjYjQzN2JkNjQwOGFhNjI4NGEzZDMwYjU4MDgifQ"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L615-L631",
+          "version": "repo-lines-v1:sha256:649d53d53fce0edeb83b3a3cd016959dc196a89973923d09d57522933911f542:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNTQ4MDNiNmY1MjY0YTM5NjEwNzU3Njk3YTY0NjVhYWE4MjkxMGM5NTIwNTA3OTA4MjY2ZWVkYWM4NDU0ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNGE0NDc3MWU0Mzg2N2IzM2RmNDVjZjQ1YjI1YWQ4MmY5MTUwMDQ4MWMzYWFjNzg5YjBlZDczNjk0ZGZmMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MjVmMjBmYjJkY2I2ZGJmMTA0MjE5ZDI0YTIyODE1M2I0NzJhYzJjODQ3MTg2OGUzNzMwMTM5ZTAwZjMyNTcifQ"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L679-L687",
+          "version": "repo-lines-v1:sha256:61817b2bd311c624a8e7453debf9d7f0bb02508d434bd89903f8e3a5d46035a8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1YjRmZDZiMTcwNGEzN2FjNGJiNDE0Y2EzZmY3ZjUxMTA2YWJhNWUwMTg1N2U5MzZkYjQzOWZlMDg3NjQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU0MzZiOTRmYjFhYWVmYmE4NTYyZDM2ZDlhYzUyOWQwMjZhYjYxNjFlOWUxNzgzMmUwYjkzNThiNTJjNTBkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNmODhkZjViYWYxMjM2ZGUyODEzNzUzNzA2MGEyNDMwZTZiMmU2ZTU2ZDQyMzQ5OTRiNTY1ZTJkNDc4YjczNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA4MmFmYzNlMWQyZjQ4NjQwMDgwNmFlNWUwNDhkZDZhNjk0NGI4ZDkwMTE4Mjg2ZTBhODczOWUyNjNiMjM0OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8b69381313b41059d67ba2c4a77883d",
+      "statement": "`dnd.rs` 只处理拖拽，`wl_data_device` 的 `Selection` 事件里收到的 offer 被直接 destroy：剪贴板流量属于另一条连接上的 `wl-clipboard-rs`。这也是它只为 `text/uri-list` 一个 MIME 建管道的原因。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L36-L36",
+          "version": "repo-lines-v1:sha256:e4343c0ff25a1e8b91534a85bce0e7440597d74ab1bc545c44e340a9079268f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQzNDNjMGZmMjVhMWU4YjkxNTM0YTg1YmNlMGU3NDQwNTk3ZDc0YWIxYmM1NDVjNDRlMzQwYTkwNzkyNjhmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQzNDNjMGZmMjVhMWU4YjkxNTM0YTg1YmNlMGU3NDQwNTk3ZDc0YWIxYmM1NDVjNDRlMzQwYTkwNzkyNjhmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTIyOTdiZmU3NDI5MGUyOWZjYzIzZWIyOWE0ODViOGYxYTIwNmY1NWZhMTVjNTQyNGYwMmViNjdjYjAyNmQ5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ0OTAzMjFmNDJjMDQ0MjEwMDg2ZjE3YmQxMzk3YzZjMzk1ZjhmNjQ3ZTg2ZTk5MTE3YWVmN2EzYzMzNGM1NyJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L381-L388",
+          "version": "repo-lines-v1:sha256:d11ef3474ade280fa68d83fffd4a736b304b7ff8895c6ee1161c899b40ead3d5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4MDZmMTU1YzVhYzFhZTI3MjJjYTA2ZjJhYzljYWRjYjg4MWI5MTIzY2I2MjRhM2MxMDQ3NWI0NDQ5ZGMyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4MDZmMTU1YzVhYzFhZTI3MjJjYTA2ZjJhYzljYWRjYjg4MWI5MTIzY2I2MjRhM2MxMDQ3NWI0NDQ5ZGMyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVlZDlkMzJhODA3NmYxOTA3ODAwZDE1YTc2MDdiZGY5YmM1NjRmY2FlM2U4YWY4YjMxNzNiNzRiNTY4ZGIyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDgxMjcwMWUzZjYxNTU5YzdjYjQxZmNjOGQ3YmMxNjU0OWIwZDYxMGYwODJiOTBmMmIyYjE4ODk0NGI1YzIyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3dc39fa6c274be89e4adb1fb726c999",
+      "statement": "入站与窗口内拖放的策略层都在 `App` 里且共用三条不变量：回收站标签页拒收拖入（只推 Warn toast）；落到文件自己所在目录、或把目录拖进自身子孙是 no-op（过滤条件 `path.parent() != Some(dest) && !dest.starts_with(path)`）；落地走 `paste::run(paths, dest, cut, false)`，`force = false` 所以同名会失败成 Err toast 而非静默覆盖。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2564-L2596",
+          "version": "repo-lines-v1:sha256:7fdcff69dc7e027f7489f07e3a884f48945827255945cf46a5da71dcc94e5db7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNjc5Yjg3YTMwNjEyYWQzN2UyY2VjZDQ2OTI0MTk3NTc2OTI5M2I0MmViZTdkYTBhNjNhMDM4YmFjM2UzYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MmIzNWVjYjU3Zjg2N2ZmOGM1YTJkZGRkM2IwMWE1MDJiYjQ2NjNmZDQ0YTg4ZmE3ZjRkMTUzOGI5ZDk1YzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNDYwMjYxZDFkMTY3ZGJhMDMxYzkyOGI4YmJhNWVmOWJiZjk4Mzk5MmQ5Y2YwYzY1MmRmOWQ0MmQyMDk1ZGEifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L2620-L2640",
+          "version": "repo-lines-v1:sha256:88084cc0eb3876c5356250db6502e73db28dcfdca4c41612d654c6b1c71f7f5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZDNkMzJmOWU5YWZlMGMwMjIwOGFkNGMyOTEzODhkMTIwYmVmNjVkNDNhODI3OGU0N2RjZmMwY2NhMzM5ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwM2VmNGEyNzg0ZThmNjc4NGFmMTljZWRmYzg4ZmU5OTY2MjgwNTZjOWY2NWRjNGQ3YzQ5ZTcyNTc0NjkxYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNzMzNzY2ZjNjYTMyMTBkNThiYzZhNmNiMTQzNGExZDdlMDdlNDg0ODY4YjdkYmUxYzdlOWJkMjUzMzE1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYjExODYwMmE0MzlkYTNjNDA5MTBlZGMwMzRjMDljOGM5MGFlYzA4NzNjOTcxYTY5ODM5NmZhZmY0MmZmZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f687d3721c16448d8c46be3904988802",
+      "statement": "入站与出站拖拽进行中时 `dnd_poll` 末尾以 16ms 周期 `request_repaint_after`：指针被合成器 grab 后 winit 不报事件、egui 会睡过去，而队列泵完全靠每帧的 `poll()` 推动。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2596-L2602",
+          "version": "repo-lines-v1:sha256:ef1a9c01028d0daf93524196e884b07e2fc25c766cfca8f35f83adb32325ae0a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRiODhkZGVlMWI5MDhjNjgwYTY0YjBlMTUwMDEyYjY3N2QxMWFmMjBlM2E4MDhlMWNmZWVkMjM2NWZkM2ExYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA5YmYyOTQ0MmYwNjNhZWIxMjg1NmY3ZDgzNTRkOGI3Yzc3N2ZjNWQ4OTE3OGNjZjg0NmY4YTIzOWJlM2EwNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc85b78a2b014cc2b9483f6dce828aff",
+      "statement": "窗口内拖拽（`idrag`）不讲任何协议，纯 egui 指针状态驱动，但落点 `idrag_target` 是跨 poll/draw 的瞬态：`frame` 在 `idrag_poll` 之后立刻把它清空，`draw` 在画当前列与父列的目录行时按指针位置重新填充，因此改这两处必须同步。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4765-L4771",
+          "version": "repo-lines-v1:sha256:4407c2a031c8369176fa16862eb264d37eff28083a04130adbd32269ff315182:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU5ZDJhMTRkYzc1YTkxOGNkZGVmZDQ2YmQ0YjVkZDJiMGI1YjI4ODRmYWI2M2E5ODNiZWI3ZjY4ZjAyNjA3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjljMzhkNzZmZWM5MDlkZjQzN2U2YTYwY2YyMWE2ZmU0NDk5YmQ2ZWVjMGVhZWQ0ODkzMWMwNTQ5YzE2ZDEzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzlkNGEwOTI3MzVjNWJkZTdkNGU3MzEwMDE4ZWZhNjNhMDQ3YWQ4NjM1OWY5Njk3MmM4MzhhOGZkZTdhYTdlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWEzZmMyZmZjMjc2OGMzYTk1ZmU5MWVmZTJlZjcwZWNiMjdjNjMzM2NjNDI2ODBhNGMxYjRhYTMzMzhjZDBmNCJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L4801-L4810",
+          "version": "repo-lines-v1:sha256:c9c5aab387aa7b4ece9ee8c16d76ea10b7f1b8d78228e4a7c4558d0f5f2ffd64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YTMyNDk1YmExMjM4MTVjNWZlNThjN2QzZmYyZTVkNjJiYTJlNTFiZjMxZTA4YjI5YzQ4ZWQ2NTg3NzQ3ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYzc2MDIwYmFlNzA1NzdlNjRiMzMwZGNhODNmZGYyNGYzZDc1OTNhMDE1NGQ4YWJlYzZkYzYzZjU4OTdmZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZGIwN2ZhN2ZiMTk5NDE5ZDE5ZWIyNWQwMzYyZmE2MzI3OTJkMTU0MDNmYzg2ZGQxZGIwMTBkNzBhZWRhOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZTk2OTM3OGUwMTU1ZjgwOTg2MTJiYjAwMzVjM2E2NWY1Mjk2MGIwNTgxYzZiZjZkNWNmYjAxOTE0M2QyYTcifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7316-L7319",
+          "version": "repo-lines-v1:sha256:1639775eff9e60d524989038dec7741c66bd8c9acd7ba4044c7f757727447ef7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhMDkzYTAwYzlkNDgyODlmZGEzYjRkM2MwOWQ2YWZiYjMwMzdmY2MzMmRlODMxM2FhN2RlZDc4OThjODE4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTljZTJhODU2YjQyOTg5NjE0NGJiMTFiNjQwMDhhZGYwYzUyNzM4YzgwZDg3NjgzZTc1OTllNzcyMTI2MjUyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ2NTA5ZDNmNTFjNjFlYTY3OTQyMmMwMDQ3ZDMxZDRhODU1MjI4YjYxNDM0NTA3MTQ1YzExOTM3ZWJjM2E4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWJjMTc5YThmMGUxNzJiOTJlOTU0ZDBlNTJiNmZlODYzMDA1MjI0YzM3MjQyMjY4ZWQ1NTYwMmE3OTE5N2ZhOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a57a3159f43f47128a08b5636e3b1cb6",
+      "statement": "窗口内拖拽有四条悬停分支与一个落点判定：悬停目录行满 1 秒弹簧进入（`go`）、悬停左侧父列满 1 秒 `leave()` 回上一级、悬停标签芯片满 600ms `tab_switch`、指针离开窗口（三条并行判定：`PointerGone` 事件 / 位置为 None / 超出 `viewport_rect`）则交接成 `dnd.start` 的 Wayland 拖出；松开时落点优先级是 `idrag_target` → 悬停标签路径 → 当前目录，且 `cut` 恒为 true。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2646-L2668",
+          "version": "repo-lines-v1:sha256:916f0ccbe46c53fba1307a73f2da6856bd744dda27ac5fb55bcf53209e723097:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzYzA2YjM3M2VlZGFmMDNmYjRhMjViNzA0NmFhY2JmNDM3NmJmNzEzNDcwZjY1NGQ1YmQ3MTJmYTJkZDJiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxNWY4YjNmN2MwN2MwZjlmODljYjAwY2UwZGIyYTE4YzIxMzEyY2NjMmY0NTA0ZTZhZTQ2OGRlYzU0MTI2YTMifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L2671-L2711",
+          "version": "repo-lines-v1:sha256:1bcef0af531c9f5472c0b2f534edf2a9acdf368e8a1a61dcd274bc4190319d0b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYjU3OGRhYjBhMDRiNjZhZTg4YmQzYzJkZTA5N2Q1M2VlY2MxYmEwNGE5NTM5ZDYxNDY4ODIwYjc3YWZhYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NjE3Y2FjY2EzYjZlODQ3MmNhNzA0ZjkwYTI5OTAwNDUwMzc0Nzc1Y2Q2OGY2YjM3MGYyNjY0OGU3Yzc5MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYzBmYjQ3Yjg5MTQyODk0NjA4MWY5NjBmZWE3ZDBiZDcyNzM2NzI2MGQ3MTBjZjgxNWU3MmQyN2U3MDQzMDcifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L4893-L4912",
+          "version": "repo-lines-v1:sha256:96b0ec0da69dd312b965bf29b7eca3e967ca5cce1caf96e5821ffcf635222c99:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YTViNWNkOTU3M2MwMjk2NzUzY2ZiMGU4OWM1MjZiMGVkZjRjMzZiOGY0NmE4ZTk0M2YxNWZiOWRlNjIwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZGY4MWIwNDZmNTgwNjU5MzhkNDk0ZWFlMTJlNTdjMDQwMmRlZTU1NjYwZjYwZDM2MDk0NjA2OGVlYzIzYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDYwNTAwN2NmODhjNzEyOTVhZDM5OWE4OGYwMjYwYWQ5YjM4OTMxNjU3ODMwZTYxNTI3YWVkMmI4NjQ1OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YTNmNGExZGUyNjg2MDZkNDNhMTU5MGI1YzhjMGQ3NjkwZWZlMjdkNjEzNDk1MzY1ZDM2M2I1NmQyMWU1NGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7251eb813c3a47c68f8772a46df24da7",
+      "statement": "窗口内拖放同样落到 `paste::run` 且 `cut = true`，所以拖放移动也能用 `u` 撤回：`Undo::Moved` 调 `paste::move_back` 把文件走回原处（目标已不存在则跳过，原处已有同名则整体报错而不覆盖）。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2304-L2306",
+          "version": "repo-lines-v1:sha256:87e071a47a01dd790697c115260a3d0cb93f5ce2ff41635697ac60e9a656b72d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4MDZmMTU1YzVhYzFhZTI3MjJjYTA2ZjJhYzljYWRjYjg4MWI5MTIzY2I2MjRhM2MxMDQ3NWI0NDQ5ZGMyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmNDRmOTYxZTg0NGY1MDUwY2EyYzM5NjkwOWI5ZTYwZmU4MDA4YmFkYzJlNjY3MWQyY2M0ZGU5MzdjMjFmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZhYzg1MjgxYmY1NWVjOGQwMzg5OGI2ZDZiNWQ5MjM0Nzg2ZDYyODA4YjlkZjg2M2RlOGFjNjhhNzRlYzExMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjlmNmQ5ZmU5OTk0MmRmZTEwMzUzYjFlMTY1ZGJiMmU5NTEwNzg0NjRjMTBmMDIyOTI1Y2E2NDBkN2JjODEwNiJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L2636-L2643",
+          "version": "repo-lines-v1:sha256:b0fdda6089729304ae918f84bb0c60158f5afee4bb3120041003737bc5478deb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyZWY4MWRmNDIwNjY2MzE5YTIwODUzMTdmMDExYzQ3NmMwNTAwNmMxYzA3NGNjNzYxMjk2YzU4OWViMTE5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFkY2JhY2NmZjMzNDc3OTY2NmY0M2UyNjEwN2JlOGRhMjc3ZWExMWE2YjlhZDFmNTA2NmIzZWEyM2FhYTgzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDBjNGE5OGRlZGMwZGMxNTZjMTM1ZGY1NTJmZTQ2MzMwZjJlNjIyOGUyYzhjYTFjZTQwOTFkYjMzMzE0NmM1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQ5NThkMDkwNjU0N2M1NjNjNmI4ODZkMmJkM2UxMWE0Mjg3NTZiZGRiZmQyMjBjOGEyYmY4YWJkOTcxMTYxZSJ9"
+        },
+        {
+          "resource": "repo://src/paste.rs#L71-L99",
+          "version": "repo-lines-v1:sha256:8a982e3894028fe972c04cf56134edf10cff199d96adb9f578c10335996b004e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MWIwMzRkYmFhZjBjOWM0NWU4M2RjNmM1YjdkYWM5NTY3ZTgzMzMxNTdkNzdmMTgxZTlkMDlmOWFjMTgzMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjY2JiMjlmYjAzMzU1Zjc2NDQxZjlhODNhODA2YTlkOTdkMGMyOTY0MjY4ZjE0OWZiNmZkNGE5NTc2NzIwNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYTI1MTcyNGU2NTgwMTMyYmQ5NmY0ZGIxYWQ1MjExNWRjMTVlMzY3YTllYWI5MDkwMDljOThmY2UzZDE4MTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MTgxMDcxNDA0YjM3MWRiYWI1ODc0NjBmZWI1NzI2ZmZlMGI2MWI4ZDliZmU0ZTllOGQ3MGM5NmFiOTdkYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cd4829849884fe0abc5f65d6f314b58",
+      "statement": "`App::yank` 先尝试 `uri_clipboard::offer` 挂文件 MIME，失败或 `uri_offers` 关闭时退回 `ctx.copy_text(text)`（每行一个绝对路径），所以系统剪贴板永远至少有纯文本。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2386-L2403",
+          "version": "repo-lines-v1:sha256:d2d1b71ca4097853e0e3a59630a1dbeef27aa966ecb3f5cbfdd204afac3f6755:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZDk2ZTBiZjJmM2I3ZTZjMjY2OWU3N2EzNDQ4MTJmMzI0ZTlmNjFkMTU0MzEyNmUwMTVjYTAwZWM1NjY0MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5N2M1MDBjOTRlOTc2Yzk4MjNiMDU3NDcwNGVlOWRiNDc2Y2VkNGRmYzdiMDJkNjdlMzY2ZjNlZWE2NmE2ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNmExZjE1ODQ4MzU0MGEwMzA2ZDQyMzNlODk1YWYwNzc3Zjc1ZjZiNWM2NWRkZTBkNTRjNWM1M2RjOGIwOGIifQ"
+        },
+        {
+          "resource": "repo://src/uri_clipboard.rs#L43-L68",
+          "version": "repo-lines-v1:sha256:441d3ccfc1b6d288e3d304d91e47ecb1de0584d793f9d9065358a276c2bab0df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4M2ExNDJjYWI2YTFhMWU1NjA2NTEwN2Y4OGZhMWMwNmZhMmE5ZjIwNGFlM2ExZDJmMjlhZWE0ZTZjYjk1MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjMGQxOWM5NWMzMDNjOWVhYTZjNGIwNTRiMGI2ZTY4MjA2MTkyODcyNzYyYTQ0YTdkNjQzOTI3YWVmZmI2YmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be40ce152fbe4c8c8498dc13d175722f",
+      "statement": "`uri_clipboard::offer` 一次声明八种 MIME：`text/uri-list`（`\\r\\n` 行尾的 `file://` URI）、GNOME 的 `x-special/gnome-copied-files`（首行 `copy`/`cut`）、KDE 的 `application/x-kde-cutselection`（`\"1\"`/`\"0\"`），以及 `text/plain;charset=utf-8`、`text/plain`、`STRING`、`UTF8_STRING`、`TEXT` 五种纯路径文本。",
+      "evidence": [
+        {
+          "resource": "repo://src/uri_clipboard.rs#L18-L34",
+          "version": "repo-lines-v1:sha256:79826a2c2118201d7dc481677b8806cc88fee266f09c9bbdddc3fc1793f08115:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkODE4MjEyYTFjYWUxZmZjNGJlZDQ4MGYxY2MzNWMxZWJjOTg0ODAzYjdlMjBhMDg5OTgwMGIwNTZmZTlkMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYWFkOTNmNGZjYWI1MTBlMTk2MTI5ZjU4MzhmNWJlNmU4NTA2ODhmYzJmZDJlNDg3ZGIxYzYyNmUxOGQ3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhZjk0Y2E2NzZkMzBjZGUzMzczYjNjMDNlYWI4M2ZjYmI3NjM0NDZiNWIzZDhmNmFhMWMxODI0NTU0NmZlYWMifQ"
+        },
+        {
+          "resource": "repo://src/uri_clipboard.rs#L43-L66",
+          "version": "repo-lines-v1:sha256:0086fc9ecbca5cf9a4bcdc7ed327de2a7bae80ff8ff194f98a325b9d4a8721bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4M2ExNDJjYWI2YTFhMWU1NjA2NTEwN2Y4OGZhMWMwNmZhMmE5ZjIwNGFlM2ExZDJmMjlhZWE0ZTZjYjk1MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViODc4MjQwZDBiMmIyMGJlZjA3NDRhMzRjMDlhOWY1MmM0OWYzYWI2OTk3NjVkZmZlZDUwZWI1YzUxOWQ1ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2YWJiMDM4MTZkYzc4ODVhZDE1YzNlNTVlMTBkNWU5NzU2MDY0ZTVlYWI5MTJmNzgyN2JlMTJlMzEyMmVhZmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_338f68fdcc4a4b6180839ce3be4a0864",
+      "statement": "`uri_offers` 字段的唯一用途是测试开关：`Session::new` 里 `set_uri_offers_for_tests(false)` 让 `yank` 走 `ctx.copy_text`，`Session` 才能从 `OutputCommand::CopyText` 读到文本（`copied_for_tests()`），无头 CI 上不会真的去挂 Wayland 剪贴板。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L7603-L7606",
+          "version": "repo-lines-v1:sha256:cf3a3c55c36629aa82b79d923b402835f840e909a169f074db73535ff0f89cff:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVlYjM1MjhlMTY4OGE1YmQzOTcxYjUwNzhiMzNkMTU4ZjlkMDM2MzJlZWQ3NDk1YjM1OWM1ZTFiYTAwOGNlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJmNDFlMWMwNGQ2ZjAwYjk0ZDRlZTIyMTgzMmEzMjlhYTNkNzVkN2Q3MmY1OTk1N2ZlYjQxODI3ZTE5YjIxZCJ9"
+        },
+        {
+          "resource": "repo://src/harness.rs#L163-L168",
+          "version": "repo-lines-v1:sha256:b462d6a9f4ee99416a63aaf286a63fd619bea2bf260a15be8c4d61754875a05a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgyZGM3MzE2NmU0MmViNzNmN2FkODk0NDYwYjI0YzI3ZGMxMWFkMjQwMGRmNmRmNTBjNmU0NGRjMzMwNzg3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJjMWJjYzI3NGExNmQ5NTIxNTBhY2RjOTI3YTJhNmZkOWFmNmM4NGEzZGI5YWNiZGQwNTk1OTVlY2Y0YTVhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RlZmJmZTRmMTgxZWQwMGFhZDBiYmM2ZjMyZDdlNWU2MmFlOGUzOWJlMDM1NzAzMzBjYjRiM2ZjM2E5MDZhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcxYzM3YjRkZTY1ZjIwNThkYzNiZGEzZTg2ZDIwZmY1MzIyM2U1YjhhZTY3ZjliYWJlOTViNWI2ZmJiZjMyOCJ9"
+        },
+        {
+          "resource": "repo://src/harness.rs#L94-L96",
+          "version": "repo-lines-v1:sha256:15ff8f38b10b91f0873b136523e4c0a5369c3b0077228cb3af500d77eb198ae9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGIyZGZiMDViMGFhYjlkYjJjNzQ2NmM5OGFhMzljNDhjOWFjMjk2YmVlZWYzNjI4OTA3YTEwNTljMWVhYzg5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJjZmJjNjAwMWE3NDkyNWI1ZmVhMDQ0MmVjY2FmZTY1NDhjNDIwZDIyODljZTE1MWM4OWQzNDAxOTQxZWI0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2VhODc2Nzg0Zjk1Zjg4ODY1MzdlZjM3YTMyMThiMjk1MWI0MWE1MzEyZmQ0NzdjNDQ3NDhlNTU1OWYzYmJhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTlmNWYwMmE0OTI1YzM2N2FhODc3ZTg4ZjEwYjg3Yzg0MGI0NGNiNTc5Y2JjMTQwNDRkMmJmNDdhNjkzNmQyMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d40168356360436cba43b3c2497a0a4d",
+      "statement": "`p` / `P`（`Action::Paste`）只读窗口内自己的 `Yank { paths, cut }`，不读外部剪贴板的 `text/uri-list`：入站剪贴板粘贴尚未实现，README 把它列为未完成项。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L184-L184",
+          "version": "repo-lines-v1:sha256:7c63bf7a6865926b0eac2d7e3821ac63ea43838f927989022714da6f42e0892f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M2M2JmN2E2ODY1OTI2YjBlYWMyZDdlMzgyMWFjNjNlYTQzODM4ZjkyNzk4OTAyMjcxNGRhNmY0MmUwODkyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M2M2JmN2E2ODY1OTI2YjBlYWMyZDdlMzgyMWFjNjNlYTQzODM4ZjkyNzk4OTAyMjcxNGRhNmY0MmUwODkyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY1M2U0NjBiOGM3YzQyMzc3M2M4OGM5NjMwN2UzOTIwZDhmMGNkODU2MWE3ODM5YzY1OGY3MDk2YTRlMTQ5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFkM2FkNzFiNTMxODJiNDRjYTI3M2JlYjNkMTQ4NTUwZDI2NTU0MWRhOTQ4ZDk2NjFmMjkzOTUwZDEzYzBlZCJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L1206-L1232",
+          "version": "repo-lines-v1:sha256:09c9911dd77ace6affa0785fc92a0ab764d20a2367c4da9236de0da8d3ca1cd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMThmMDkzMzJmZjFiZTEwMzVmOGRiNzUwMTJlZDI5Nzc4MjMyNTE3OTZkYjEyZWZjYTk0MTMwNGM5NzZiZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjYjVmODUwYmU4YTU3Y2I0ZWFhNjJhZjNhYWJiZjJlOTBmN2I5NjYzMDcxM2Y2ZTQxMDEzYjkwYzMxOGNkMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NzUyMzkxZGMzYTBmMzY1MDQxY2UzN2U5Yjc0MTRmZDhkMjI5MGI1M2I0ODE5NGEzZGJhMDlhZjQzNDY4YzcifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L2386-L2403",
+          "version": "repo-lines-v1:sha256:d2d1b71ca4097853e0e3a59630a1dbeef27aa966ecb3f5cbfdd204afac3f6755:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZDk2ZTBiZjJmM2I3ZTZjMjY2OWU3N2EzNDQ4MTJmMzI0ZTlmNjFkMTU0MzEyNmUwMTVjYTAwZWM1NjY0MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5N2M1MDBjOTRlOTc2Yzk4MjNiMDU3NDcwNGVlOWRiNDc2Y2VkNGRmYzdiMDJkNjdlMzY2ZjNlZWE2NmE2ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNmExZjE1ODQ4MzU0MGEwMzA2ZDQyMzNlODk1YWYwNzc3Zjc1ZjZiNWM2NWRkZTBkNTRjNWM1M2RjOGIwOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fa937061801426586478ab9844b541e",
+      "statement": "`paste::run` 逐项处理且第一个错误即中止整批：先挡 `same_file`（含 canonicalize 比较，挡在 force 之前所以强制粘贴到自身不会毁原件）、再挡未加 force 的同名、force 且目标是目录时先删除；剪切优先 `rename` 失败退回「复制 + 删原件」，复制一律先写 `.crabhop-paste-<name>-<seq>` 临时名再 rename 落位，失败清理临时件。",
+      "evidence": [
+        {
+          "resource": "repo://src/paste.rs#L103-L132",
+          "version": "repo-lines-v1:sha256:58544028507db3ec7bf687c51e36101512cee9b8cc90b85376349c3dd458d2b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNjY3ZTljODkxNGMxMDdjMzdiYWJmNDhhNDdmNTY2OTk5Y2MzMzhlNTY4NGM4MTUzMDljZDA0ZTY5YjQxYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1MTgxMDcxNDA0YjM3MWRiYWI1ODc0NjBmZWI1NzI2ZmZlMGI2MWI4ZDliZmU0ZTllOGQ3MGM5NmFiOTdkYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1MmU4OTJiNzI2OGYxZjUyMjRhODA4NDBiMDZkZWYyZTY3OGEwYWRlYWNjYjkwZDkxNTIyZTk2YWI0NTI2MTkifQ"
+        },
+        {
+          "resource": "repo://src/paste.rs#L152-L162",
+          "version": "repo-lines-v1:sha256:fa1dcd7bb163f3168595cb0a5bde49a7c1d0ecdd7a8db08738855ff385893578:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NTdkMjUwMjNjZDhjODBhNWE2ZWIwNTI5ODlmNjlkYzhmZjU1Y2RlNmU5MmVmNDNkOWQwNTc3NTE2ODhlM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljOTE1OTZjZDYwNGJkMTA1NTE3ZjAyNjdhNTAwMzAyNmYzMDI3Y2Q1ZmJmMjJkNmJhMGI1YzdmYmYyN2ZhZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiNzdmZGEwMDc3YWE4YzhmNmJjMzViYjIxMDQ4MmMwMzE2NmU0OGI1NGQwMWEwMWE3YWZiOGE0Nzg5ODZiNzAifQ"
+        },
+        {
+          "resource": "repo://src/paste.rs#L25-L68",
+          "version": "repo-lines-v1:sha256:78957b6b4af5e95bef45f6e53278896ea985f6c165fbbb573fb9aa0d3d4d9101:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYjg4YmI3MzUxOGViNTQ1NDExYzRlZWYwNzIyNzVhMjgyMWQxOWQ2NThhNzI3NWZkN2Y0OWQyODE2NGJhYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYzFkMGFmNzVkNjk2NjU3Mzg2MGQ5ZWM4ZGNlZjVmNDk4NWUwNDkyNWI5NDJlOTcyNzhhZTM4ZmQ2N2Y4YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZTRkMTkzNTgxYzc0N2U3OGNhMzFhOWMyNGM5MTUxNWZjMTAwZGE2YmFlNWZhMWY5MTA5ZjgxMjI0ZWE3Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkY2FjMmNlNzdlMmIwYTNkZjdjYWRmNTYxZGU2NzE4Nzk0OGUwOGZjMjlmNWFlOTA2NGQ1ZjcyNDVlMThiNWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0ede87e08cc42858f47e22236d6abe8",
+      "statement": "`paste::Job::poll` 把通道断开翻译成 `\"粘贴意外中断\"` 而不是安静返回 `None`，因此 worker 崩掉会变成一条 Err toast，UI 不会挂住等一个永不到来的结果；成功时按 cut 压 `Undo::Moved` 或 `Undo::Paste`。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1315-L1340",
+          "version": "repo-lines-v1:sha256:bdc21e8a256989e28166d904e6ae1c0f9535ce7428ce84dabff79c835d52b629:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YTkwZGU3NjBiMzM1Y2Q4YzUyMDY1MDc4YTFhNmViNjhmZWM1NTA2ZTcwOTE3YWUwY2Y5ZTM5OWM1Y2Q4N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZmRjYWU4NGM0YTkxYzljZGVlYWVjMTg4NDUyYjAyZjA5NGRjYmRkYTlhYzRiYmVjM2ViZGNiODZlYzUzOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMjc5ZjQyYTk1YTdkOGJjNTIzNjE5NmRmMGI3YzY2NjA5Nzk3MWUwZmY3ZTUwYTViNjNhZWFlZTE5MTAzNGEifQ"
+        },
+        {
+          "resource": "repo://src/paste.rs#L9-L21",
+          "version": "repo-lines-v1:sha256:a1b3e86f1dedad82d6321e904609416a4624fefe5df7ab4f9a18cb8465cdaa18:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OTlmZTdlYTBhMjE5ZTNmOTg3OWVlODU1NmQyZWRmMWUzMGY1YjdjOGQ3NmY5OWZhNWJkOWJlZjFhYzZiZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5M2E4MjY3ZGFkOTcwN2RjZjQ1NzQwODAxMTVlNTU4YWFjZGI1Mjg1Mjc1YTljN2ZjMDA2YWRjNWZlMWIzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YTRjNzRlYzgxZDIwYTY3OTk2ZWZjMGVhNzZhNzIyNDZlYmZiYWQ5Njk5NTVkZGM1OThiYTc3MzMxYWFkZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZTRkMTkzNTgxYzc0N2U3OGNhMzFhOWMyNGM5MTUxNWZjMTAwZGE2YmFlNWZhMWY5MTA5ZjgxMjI0ZWE3Y2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b12865eb1bf46988c803f547355b10d",
+      "statement": "`CRABHOP_DND_DEBUG` 存在即让 `dnd::debug()` 为真，把出站各阶段（start 拒绝原因与 serial、协商 action、drop performed、finished、cancelled、看门狗）与入站 enter 的 source actions、入站文件数打到 stderr；不设时整条链静默，失败只留一条提示设该变量的 Warn toast。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2660-L2666",
+          "version": "repo-lines-v1:sha256:fb19c1f1d4a102c4ec04a7669d2989992b125034aeb0ba5c5e1f84c8ed9cf9a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkNTA2M2UzMTJjMzBkMTAwMDE4MTlhZmNhNDY5ZWI5OTQ5MWZiNWZmNzUzNDU5MmE4YTFiZmU4NzBmMzJlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWNhYTAxNmMzOTZjYzJmOGE5OWNkMDk0ZTYwODVkY2Q0NDAyY2E1NzY2YjI1M2Y2ODUyNGJmMjhmMzM0YmJkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMxZWU2M2M2YzNiOWYwMmMzYzY4YjI2NDk5NjQzM2NkZmU2ZTZkM2ZkMThiYjVhMWI0ZTBmNmE3ODhmNDVjNSJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L592-L595",
+          "version": "repo-lines-v1:sha256:740093505edf44c03f2a8acf6267de7ed89123b8b0606fa5f94b082dcc8d7931:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBkODM4ZGJhZmEwNmRkZDI5YzU5MzJhYzRhOWZmZGY0N2RkZDY5NDU1MzM3YmZmNWNmNDZjOGRjMDJmZTM3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJmNzM1ZDI0MjYzM2FiMDRkYTU1NzFjYmMxMjk5MDU1MzE5MWRhYmFlM2I5YjgxYzQ0MWEwZTM4MTAzNzMyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_54110e368b0849d097194ac72294a5f9",
+      "statement": "拖出有一个 3 秒看门狗：`DndDropPerformed` 之后若接收方一直不 `finish`，`poll()` 就地销毁 source 与 icon 并给出 `Outcome::Ended`，否则 `state.drag` 会一直占用、之后每次 `start` 都以 busy 被拒；注释说明 `finish` 跟随的是 uri-list 读取而不是文件复制，所以 3 秒足够宽。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L218-L231",
+          "version": "repo-lines-v1:sha256:bb424e18438ed475667a7f2b288627f3f076614980594a20052a67b2c5e16414:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YmU1ZjY0ZDE4ZGI4MzExMjExMTI4ZGUzNzYxNTM1ZGI5NTA2MzQ0MjMxNzZiMTE1ZjMzYTRhZWFjMGExMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhZjdlODY2YzIwZWNjMTJkOTY5YTEyZDMzMGQ1ZWI1MDZhZDQzOGQ3M2I5NjBiY2EyMGY0YzdiNTAyNjQwODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NjBhMDA0ZGMzMmNjMWYzNDg4N2VjMmY0MDU2MmQ3NDU3ZjgzOWIzZDcwOTgwOWMxMzhjMzhjZjdiOTA0NzAifQ"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L422-L424",
+          "version": "repo-lines-v1:sha256:01fe75835a7f1cc116d0735dac3d26d9757bce2c81456a40c172afed98642cbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4MDZmMTU1YzVhYzFhZTI3MjJjYTA2ZjJhYzljYWRjYjg4MWI5MTIzY2I2MjRhM2MxMDQ3NWI0NDQ5ZGMyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJkZGQxZjRmY2I1MTM2Y2Y1ZTc4NWNkOTMzZGU3ZTBiNGQxYWQ1YWVhYjg2ZGRkNDMxZjdmMTFhMjllMmUyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUwYzFjMTBlZTEwOTQ3NmZhMWJiZGUxNmE3MjE2MWE0ZjM3NWRlYzFlNDhlZjVhMjQ2YjgyYmQ2MzAyMTAyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTRiYWM2YjFmNjlkZGEzZmFkOGY5ZjRjNTFhMzczMTI2MzBjNjNkODk0NjI2MmJjYmMyNTliYjMxYjJiZDQyNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_32454c3d96b04cd6bbde10c0747211af",
+      "statement": "`WlDataSource::Send` 的写管道在独立线程里完成、`EPIPE` 被吞掉（随后合成器会发 `Cancelled`），所以接收方不读也不会卡住一帧；`poll()` 开头检查 `conn.protocol_error()`，一旦协议错误就永久停止泵这条连接。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L214-L218",
+          "version": "repo-lines-v1:sha256:f7c626698012856e5939401cc39db519371385dd9b0305d0e850386ef9cf01de:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ1ZjIyZDM1NjYxYWUyMzZkMjQ1YjBkNzY3MjIzZTY4OWJmNDczODU4ZWYyNTY0ZGQxMjE4ZDAyOTJiZjg5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmMmZmNWZlZWM2MGY1ODdjOGZhZTRlODdmODA5YTY2MWNmZmVkNmI0N2FhZTVmNmQ2YTI2NTNhYTg5NTJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg0YjUwMjg0YzM1MjMwMTc0OTNkODFmYWNmYTczOGMzM2M4NzQ3ZDZiZGM0NzVhZjgwOTZhYjcxYjIwOWZiMSJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L414-L420",
+          "version": "repo-lines-v1:sha256:813855a6779137dd91e50f7066b7c10860cbf5f88f66464371289b546414b647:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTljOTExYzk0N2JjZmYxNjIwZjYwNTE3ZWYyNDZhOTZjNjUzZmUyYWYzYTEwNWMzZDUxZWQ1NjI0ZDAwMGRlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI2MmEzY2ZkMWNiNTFjNDI1ODlmNTA0MmUwMmI5Y2Q0MmEwMzQzZWRjNzY3NTU5NWRiZjI0NjQ3OWM1MTA0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDcwMWU0MDE2ZjU5Zjc3YTAwMWZjMWU1ZmE4M2ZiYzQ0NmZjMTA2MTJiYWMzMmU3MjRlOWNlMjQ4Njg0ZGM0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmIwYjkxZWVlZmQzYjIyODU5ZmQ0ZDE1YWM3MTIyZjNlYWU5NjdhYWRiYTc5OTU5ZjdkMDc3N2M1NWFkMWIyYiJ9"
+        },
+        {
+          "resource": "repo://src/dnd.rs#L609-L612",
+          "version": "repo-lines-v1:sha256:84315165049a95865b3d088fb1b368a07034dde9c0775bdc622b25328ff304f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ2OTEwMDU5ZTUwYTU4MmEyMzczZmEyYTRiZTliN2U4NmNmY2M2MGEyMzI1OWZmYzAyYmQ2YTE3ZGE5MjI4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY1NGI1ZGMxN2Y3YmVkZjg1NjI0ZGQzMThhNTg3YTRhNzc4ZjZlOGQ4MWQyMzY0Nzc2MjIxMmNjNGNhYjM3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI1ODhhYzBhOTdmZjIwNTVjM2I0NzlhMTAxZGJhMWVmYWY5MDEyMGQ2ZWEyN2RjNThjY2RkOGZjOTY4OGYzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_28349aa596cb45fa8b375e676a0b9346",
+      "statement": "Wayland 出站/入站拖拽与窗口内拖拽都没有集成测试（CI 没有合成器也没有第二个程序当对手），这一层只靠 `dnd.rs` 与 `paste.rs` 的单测加 `CRABHOP_DND_DEBUG` 的人工诊断；harness 覆盖的是键位剪贴板那一路（`Ctrl+C`/`Ctrl+X`/`Ctrl+V` 到 `yank` 与 `paste` 的门，以及 `y`/`x` 把路径文本送进 `OutputCommand::CopyText`）。",
+      "evidence": [
+        {
+          "resource": "repo://src/dnd.rs#L661-L714",
+          "version": "repo-lines-v1:sha256:98a7f744354f37786a40cda8eaac4fed8c5d723f06de9b6374aa5ca293ad0c61:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMGFmM2ZkNGE0YzNhMWQ0N2M3ZjQ3MGVkMGQ4NmQ5MGQ5ZGUyMTBhNWViMTQ1NWZiZDk0NDgyYTQ3NjViNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MjE2MDRiMzVmYzQwYWYwMGNiYTRlZWEyZmQ1ZTJjM2FmMTg2M2IzOTExODVkN2JmNGJiMDllNzJkMGM4YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        },
+        {
+          "resource": "repo://src/harness.rs#L1105-L1145",
+          "version": "repo-lines-v1:sha256:709c1a86ef18b249c0a247a86039bc6bb99dc1702120beb551d59e6b0a168e3a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2Q0ZGI0OGEzNTBlOGYwYjQ3OTQ0YzQ2ZTNmZmRiYmExMzJkMjI5MGE5MWQ3MDEyYjU2ZWI0NmM4YWI0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MDU4MTI0YWQ4YWJlZTBlNmNlMTA0MzcyYmU0YTk4YTc0MjM2MWMxMjVkZDQ0OTI1ZTA2N2ZlZTBiMTFhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4ZWRlOWY4OWJhMTUzOWMzMWZmYjFlODE1OTU0MjQ2ZjRhNWVhNzg3MzAwNjBjNmU2YTE4YmFjY2ViMjYwYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0NWZjYzhmNDhmMWJkZThjNmJkZjIxMDEyNWE4YjQ1NjZkOTVkYmQxNTNmODBmODk1OGMxZTA0MTY3MjllMDYifQ"
+        },
+        {
+          "resource": "repo://src/harness.rs#L1290-L1345",
+          "version": "repo-lines-v1:sha256:4b9665a46407afaa5aa2046df6e205ee2f326f08b5db9eec1b5e48e0012cebcc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2Q0ZGI0OGEzNTBlOGYwYjQ3OTQ0YzQ2ZTNmZmRiYmExMzJkMjI5MGE5MWQ3MDEyYjU2ZWI0NmM4YWI0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZWRhMzE3MDYyOGRlMDNhNmU0ODNjZWY1NWU1MzQwMDQ0ODcxOGRjMjZmZmU1YjEyN2E3MDhhNmEwZmIwYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4ZWRlOWY4OWJhMTUzOWMzMWZmYjFlODE1OTU0MjQ2ZjRhNWVhNzg3MzAwNjBjNmU2YTE4YmFjY2ViMjYwYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmOWFkNDYzYmU3MWM1ZjQyMDk0NmFmYmYwN2QwZmU5ZjVmMTFkYTgyZjFlOTQ5MDNjYzMzOTVkOGMxYTBiMzgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-08T09:22:58.504Z"
+  }
+}

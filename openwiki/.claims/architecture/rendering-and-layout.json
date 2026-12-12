@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:28f9ba1c684713842afb449453cc32e25b27912b5561dd0a2ec753d407211d88",
+  "claims": [
+    {
+      "id": "claim_ecc2b72270a4428db1012785d33e12e4",
+      "statement": "App::draw 按固定顺序把图元追加到同一个 painter：tab_bar → draw_columns → draw_rail → draw_spot → draw_menu → status_bar → trash_hint/output/cmdline/filter/find → 各模态浮层 → draw_toasts → draw_which → 最后是 idrag 缩略图；egui 采用画家算法，因此这一调用顺序即图层顺序，后画者覆盖先画者。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4399-L4452",
+          "version": "repo-lines-v1:sha256:2b67e29b55856c269f99997fd93156e86ed377352226b17b08d69b14a895ab76:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MDM5ZTM2MWUwNDg0NDVhYmEzNDdhMzY4NTU5N2E1YzQ4YWIxMjVmZDdlYmMwMzlkYjJjODAyMmRmMGE5YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlYzViNDNhYTRjOWExZGM3YTliNzJiMWNiMjE3NDEyMDhlNWUwODNiNzIwMjJiNTFjNWE4M2QzMDQ4MTg3ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjYjVmODUwYmU4YTU3Y2I0ZWFhNjJhZjNhYWJiZjJlOTBmN2I5NjYzMDcxM2Y2ZTQxMDEzYjkwYzMxOGNkMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjYjZjYjlhZjg0MDdlZDlhMDcxZGNhMGYwZGE2MDJmZDc2NDIyZDM5NGEwODczZTI5NGUyYmZlYjg5MGMxODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_432e059b8eea4728905edb4a741f1ae7",
+      "statement": "draw_spot 是唯一用独立 egui::Area（order 为 Order::Foreground）绘制的主面板，其层序由 Order 而非 draw 中的调用位置决定，因此总浮在主 painter 画出的三列、菜单与状态栏之上；其余浮层只能靠调用顺序决定覆盖关系。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4399-L4441",
+          "version": "repo-lines-v1:sha256:c4ea01929f9e29cd4241cd6ccaf319c310911eb7ef88428a5127e2674256f21b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MDM5ZTM2MWUwNDg0NDVhYmEzNDdhMzY4NTU5N2E1YzQ4YWIxMjVmZDdlYmMwMzlkYjJjODAyMmRmMGE5YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiY2UwNTc0NjM5NmEyZDkxNGYzMWI2Y2Y1ZTNkZGJlMTllZWFhZTQ2MWIwNjQ0ZGNkMWVmMWU1MThlNmUzYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjYjVmODUwYmU4YTU3Y2I0ZWFhNjJhZjNhYWJiZjJlOTBmN2I5NjYzMDcxM2Y2ZTQxMDEzYjkwYzMxOGNkMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NGQ4OTY3MGRkZGE0ZDM2ZWU1NGMyODU4NjVjMjI1Y2YyMmQ1MDE4MzY1ZmJlYzBjZTQyMTRlMTRlNGRlYjgifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L6606-L6608",
+          "version": "repo-lines-v1:sha256:493c36c158ceb312dd2e3f5eb2805c36936910922556b36cdbd12e5de7c32b18:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI4NzJiZTZlNTU0MGI4YzczY2M4YjM0ODRlZjVlNDY0ZTIyMzNkMzgzNmQ5ZjZjNDNjNWE1NmM4YjY2ZmFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM3MmQ0Zjg0NzViNjZiOTIzMzhiNTBhM2E1NzI4MGYwMTg5MGY3MjFiMjJiZTY0ODkxZmQyMTFkMDI4ZmEzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBmM2FmNDI0NDBmMTI0ZmIzODM2N2RhOWI0YTM1YWJlYTcxZmJjNTZhODI0Mjc0ZjIwYTU0NDVkYWQ3OGE2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjNiNTkyMmI5M2IwZDE4MmNlYWQ0NzZiZTgxYThkMmQwYjdiZjI4MzI3Yzg0ZTYxOTdlNmZhNTExZjM5MjhlNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b7870b1cac443adae254c709f3711f9",
+      "statement": "右侧 rail 的矩形覆盖到 area.max.x 且在三列之后绘制，因此索引/帮助侧栏是骑在预览列右缘之上而不是挤压列宽；预览列本身仍铺到 area.max.x。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4406-L4407",
+          "version": "repo-lines-v1:sha256:8282a1240ad1693f3a275dc470d9d172f59c1805f29e0992e05c204237f010fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAwZWMxZjNmNDJkN2Q4ZjhiNmI3ZmNjMDExZGY5YWZkMTczYzQ2YTVkMjMyOGRjODJiY2IxYzllYWQ2NWU5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgwNGM2OGQ0OGM0ZGZhNzExODZiMzRmYzlhMGUzNDJhZDYwNDBhNTg3YzdjNmJmMGE3ZmY0ZWUwN2UzODFiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRjYTY4ZjNkMGJiZGIxMjBlN2I3YjUwYjNlYzU3MzNmZDA5NTI4YzNkNWYwOThhODg5ZWFkMWM3NGY1MGQ4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMxNTA1MDg0MzdlZDk0NzNkODMxNGFhYTc3OTY1YWY3MWY3YTYzODJjNDlmM2RhODMxYjljY2NiYjhmODdkZSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L5543-L5550",
+          "version": "repo-lines-v1:sha256:b9db83738f026c9d66e3a4b86eedd8e478b5023398cf2abc631bec56d56ef315:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzNDY3MzA5ZTAwMGE0NmFiODlkNjAyZjA5ZTUzYzg1YmEwYTIyYTQ4NzBmMDdiNTdlNDhlYTdmODdmZjBkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhlNDUyYmQ3MGFjYjhiNWMwNTk1NzY0ZDllMzc4ODE0ZjI5MjUxOTM4NTY2ZjQ3MGYyMDc1OTlkNzIxMTQ5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk5ODlhZjM2N2EzNjRhODBiMWU3NmU2NWU3MzljMmNhMjRiMzUwZGQ3MmRkODYwNjNlMTgyYTAwZWQxYTJmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTM0YmRmYzM5NDgwNGJkZDc0ZDExYjYzNzBhYTI0Njc4OTUzZWQ3NTZhMWY0NTI5ZDFiNmY2ZmZkZGQyNDA3MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c6bd425573541a68ca03a90a3255b8b",
+      "statement": "chrome::columns(body, shares) 是全部列几何的唯一来源：宽度按『share / 可见列 share 之和 * body.width()』归一化，body 宽低于 HIDE_PARENT(760) 时先隐藏父列、低于 HIDE_PREVIEW(560) 时再隐藏预览列，中间列永不消失；返回的 seps 只登记真实存在的列边界。",
+      "evidence": [
+        {
+          "resource": "repo://src/chrome.rs#L196-L211",
+          "version": "repo-lines-v1:sha256:1868569c0e2c079993f77b0cec9e5b482587650e4f9db7304af7d97051e9fc5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjUxODIwYTU5OTM4NjdjYWUxYzk0MDkxMWY0ZDVkNmZkYTVlZDYzYzBhMjFiMmJmNzQ2NWY3MTJkMDkxYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMTVmNzRlNjNmZGE2NDNiYjJkZWIzYmU3MmIxNjRiMWNjNjQ4YWZiZTFlYWZhNjFhNzAxYjk4NjkzMGQ3ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4MzQwZWZjNzBjNWZlMGI5OWZjMGY3NTljOTdiZmNiZWQyODA5YWM0M2YxNTk2ZWYzZGM2YjUzZjY5MTE0Y2EifQ"
+        },
+        {
+          "resource": "repo://src/chrome.rs#L8-L59",
+          "version": "repo-lines-v1:sha256:3953fa70bbc8727da0051a2fc454b3bd02bd21c92326fd7dfc65c2fcf28dbd62:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZTRlNGUxMDY2YjE5YTNhMzljNmQwOGMyOGNlZTdmODc3NGI3ODFmNjhmNTU4YjdhOGRlNWU0YWViZWY1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYTIzMDZlNzBkZTVhN2JmNDg4MDVhYTBkYzM3YWMyM2I0NjZmODI0ZmM2OGIyZTc2ZmE2ZDc1Y2EyZjEwNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiZjcyODIzZDViNTllOWVjOTcxYmVmNjNkZmNhNzYxOWJhYjUyYjVjNTRiOGMyOThkYTRlOTVlMzdiYmQwNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxZmY1YmZiNjc0YjA5NGZiYWE1ZTZmNDkwNTgwMzI0OTE1MzYyZjRmZjI0YzBkMTdhMTBmOWY3MDUxN2EwYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95806277993d4408b0f482200a11be86",
+      "statement": "chrome::resized 把拖拽的像素位移换算回比例，并对中间列施加 MIN_CURRENT(240)、对父列与预览列施加 MIN_COLUMN(120) 的逻辑像素下限；当两列下限之和已放不下时允许位移区间反转，函数原样返回 shares 而不产生违反下限的布局。",
+      "evidence": [
+        {
+          "resource": "repo://src/chrome.rs#L214-L245",
+          "version": "repo-lines-v1:sha256:2478f5ca1d3e8242266a8c906071b52d2963703dc006c6e85811551f86bb6a56:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4Yjc5Y2ZiYWZhZmQ3ZDU3ODViMWYyODAxNWM5MGZiNWNmNzg2ZTA5OGRkNDIwZTY3YzI0NWRiOGYwYTIzZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4YTlhZmMyODQ2ZjkxODNlYWUxYzZmNzUxZmQxNzJhOGQ4ZWI2ZmViMTdiMWVlNDU2M2E4ODdlOGUwYTkyZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkM2YyYjFlNWZmMzNmNDY4NzRjNmJkZjYxZTQ0MGQzMzQzYTc5NzRmOTM0ZTA0NjgwN2ZlYzJkZTE1NGQ4MmQifQ"
+        },
+        {
+          "resource": "repo://src/chrome.rs#L62-L86",
+          "version": "repo-lines-v1:sha256:834030a8edbe7ea8cd07c79d266e1cec35d566d0955dbb2ec2354b8627bc4f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYmYxMjNhNTRmMjg0OWIzYmQ3NGI2ZjY4MDZjMjE2NTY3MzA0ZGIxZjZiZjgxNmFiMmI2YmY2MDRjZjgwYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZmRmODRkYThhNTA3MDI0OTEyMDkxN2NmYjVlZjlhMjhkMDcyZWMxMDJjMDhlMGRlZmRjOTQ5ZTdiMjQxMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYWRhNWIyOGNlZDhkZDJhYjVmOGMzMzlmNGQ4ODUxM2JiZmY3MTQ1OWQ1Y2YzN2ZiNmIxYWM1NDQ1YmE2NWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_049c1ff1d4e7489ebd3c55fd957d2b64",
+      "statement": "拖动分隔条只改 App::shares 且不落盘，松开时才 save_columns() 写入 config.toml 的 [columns]，双击分隔条复位为 SHARES 并立即保存；出厂比例 SHARES = [1.0, 4.0, 3.0]。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4984-L5006",
+          "version": "repo-lines-v1:sha256:7de97ec8e83e35828757365fe343be6e00850faf574010db5fa7d763ab82d386:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYTg0MDVjZjcxY2MxMmFjYjA5Mjk0NmM5OGVlNGY5MzA5ZmIzOTJjZDkyNzg1NWVkNTk1N2FiMDk3NGZjOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODA2ZjE1NWM1YWMxYWUyNzIyY2EwNmYyYWM5Y2FkY2I4ODFiOTEyM2NiNjI0YTNjMTA0NzViNDQ0OWRjMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhZjkxYTA0NTBiMGFkOWI4YmFmOGVhZGEzNTg2OWNhNmMzZTE2ODU2OWY2ZGEzNmU0OGVjNmEzZDRlMzZiYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L5184-L5193",
+          "version": "repo-lines-v1:sha256:6f8e82809a4549cd2ab31b55d2ab5644443e463c07475da551e44aaf1b32e156:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjM2RiMjFhM2Y5YjA4N2M5MWE1OWU2YTRjZTNjMzgxNzQ0ZjVhMGFlZjYxMzk0ZDk3Y2NiMDQ3Y2Q2OGQwYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZjBlMzAzZjFmODRkMDc2MjA3NTExNDA2YTM5NmFlM2Q1OGUwZThmZGNmYmUxMWRjZmJjNzFiYjA3NjAxMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNzRmZjkyNWNiYjkwNjgxZTA1NGJiODg5OTEwNTg2ZTNhNzJlY2Q0YmVhOTE2Nzk3OGM4OTBiMWQ4MGVlNTgifQ"
+        },
+        {
+          "resource": "repo://src/config.rs#L6-L6",
+          "version": "repo-lines-v1:sha256:8bf9c452490dd66a54eeccee33027829501a29063a11d002e790b4f76839ed8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmOWM0NTI0OTBkZDY2YTU0ZWVjY2VlMzMwMjc4Mjk1MDFhMjkwNjNhMTFkMDAyZTc5MGI0Zjc2ODM5ZWQ4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmOWM0NTI0OTBkZDY2YTU0ZWVjY2VlMzMwMjc4Mjk1MDFhMjkwNjNhMTFkMDAyZTc5MGI0Zjc2ODM5ZWQ4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI3NWFmMjk1OTQ4MzgxMWNmOTk3MjdjNzgyNmI2ZjgxMjAzOTM1YjQyMWRkOGY1OGJjNzhhZGFlMGViMGEzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTY5ZDgxOTE3Y2Q3ZmExZGI4YWJkM2NlMDVhMWZjMTgxZmQ4OGViNTkxYmFmMjlhMjEzYzQxNzNlMzE3MmQ3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ec574954c794cc7bd18c27df397b2b1",
+      "statement": "分隔条的拖拽命中带 SEP_ZONE(7 逻辑像素) 以分界线为中心，且注册在行级 interact 之后，因此在分界线附近点击属于调整列宽而非选中行。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4984-L5006",
+          "version": "repo-lines-v1:sha256:7de97ec8e83e35828757365fe343be6e00850faf574010db5fa7d763ab82d386:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYTg0MDVjZjcxY2MxMmFjYjA5Mjk0NmM5OGVlNGY5MzA5ZmIzOTJjZDkyNzg1NWVkNTk1N2FiMDk3NGZjOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODA2ZjE1NWM1YWMxYWUyNzIyY2EwNmYyYWM5Y2FkY2I4ODFiOTEyM2NiNjI0YTNjMTA0NzViNDQ0OWRjMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhZjkxYTA0NTBiMGFkOWI4YmFmOGVhZGEzNTg2OWNhNmMzZTE2ODU2OWY2ZGEzNmU0OGVjNmEzZDRlMzZiYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYifQ"
+        },
+        {
+          "resource": "repo://src/chrome.rs#L12-L12",
+          "version": "repo-lines-v1:sha256:0e1cad174851ab962d23cc8e1b5635d1205fb8b924e33cd260756c1e5b234932:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUxY2FkMTc0ODUxYWI5NjJkMjNjYzhlMWI1NjM1ZDEyMDVmYjhiOTI0ZTMzY2QyNjA3NTZjMWU1YjIzNDkzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUxY2FkMTc0ODUxYWI5NjJkMjNjYzhlMWI1NjM1ZDEyMDVmYjhiOTI0ZTMzY2QyNjA3NTZjMWU1YjIzNDkzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRkY2YxZGU0MmI4NzhkMGQ2ZmE1ODk5MjU3MDMzYjNiMmEwNTJkYzc5M2EzZDJlODk0ZTUwY2I5MGU0NjMwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRkODhjNmI4Mjg5YTNhNTQ1OTRlYzFlOTRjMGNhYzI0NTA3NzJiZTVkMDllZGYwOTBjMjY1ZmVlZTUwOWNiYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1368785e582d425ebf636f26de1c6748",
+      "statement": "回收站标签页会把 body 下边界再上移 TRASH_HINT(24 逻辑像素)，腾出的通栏由 draw_trash_hint 绘制，因此三列几何随当前是否在回收站而变化；App 每帧把算好的 body 存入 self.body 供鼠标路由与测试复用。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L6005-L6020",
+          "version": "repo-lines-v1:sha256:55608652437d6cd3043bf60d4053c7a9c6beb309a46557c003290f7c4339a38e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2M2MwMzRiM2Q1ZjM1MGMyOWVmNjFiNDMyOWFjNGFmZDU3MzA2YWY0Y2RkYjZjZWI0M2M0ZDVjMWQ2NzRjMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyM2I0MzM3Y2I2ZTBhYzU5NDM2OTAzYjAzMzQ5M2UyNTgyNzY0YmU2MTJhNzA2YjY3NWRmOWE3NzVkYjZkMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMmJhY2I5ODczYzVmZGQyOGFhMGIxNTI3ZjNmNTQyOGYxZjIyMzE3YWI5YWU5MTVkY2E3MDkyZTliYWU4ZmUifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7297-L7305",
+          "version": "repo-lines-v1:sha256:badfa3a98188cf513ca33d761fa556a4e2c7ea94acbe026d519403d648782447:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI4ZmJlNDEwODM1MzNjZjU2MWIzNGQ2MmU3OTQ2ZTU3OWJiNTI0OTBiODc4NDI4MzBlNjZhZDFiYWM3NmEzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZiOTVmMjM5YmFmZWVmYzIxMmY4YTJiYjU0NjExMWE4ODI4MzA2Mzc2NTQ3NzE3MTA1YjE4Y2NlOTRkMzQ2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRjNjFiMjFhOTQwYmVlOGVhMGJjOTM4MjYxODc3MmQwZWIxZWU2ODdhNTNjN2RiNGEzZjIwOTE4ODYwNmIyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_be77dc1397d948158e800d7c58ac2d1f",
+      "statement": "tokens.rs 定义了全部字号与行高常量：FONT_SIZE=16、LINE_HEIGHT=24、FONT_SMALL=13、ROW_HEIGHT=32、ICON_BOX=20、SHEET_COL_MIN_W=48 与 SHEET_COL_MAX_W=320，单位都是逻辑像素；ROW_HEIGHT_TIGHT=26 被标记为 dead_code 而未使用。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L9-L21",
+          "version": "repo-lines-v1:sha256:cf0d5d2fba48713aa48e5dda6c359a651bbc6c29f83955d964f960b00defb9e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZDFkOWE3NjI0ZjhlMTRkZjZlYzcxZWYzOTk3YWE0ZWNmOWQyNjIxZTJiZTFlZDMxMWE5YmIyMTdmMTMwYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZWJhOGM5YzlmYjU5Njc5MDYyYTc5YzJkZjgzYTRiMDRjMGQ3ZjU5ZTQ2Y2I5ZjUxODUwZWQ3MTBlMDY5MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNjM1YmY5ZGFjYjc5ZTRhMmNlYWQxNWJiODk0ZTkxMTQyODc5Yzg1ZGI1ZjhjNDE2ZjJhNjhmZjQ1NDhjNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhZDUwMjBhOWU4NWZjM2I0NmJmNzhmZTExODBhMTQyYzViODZkOWFhNjg4MTEyOGUyYmVmMTc5MjFiNWE2OGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27eb0f523f4949aa804ad24cbef0160b",
+      "statement": "Tokens 是 25 槽的 Copy 结构体，出厂值为 Tokens::MOCHA，并以 static THEME: Mutex<Option<Tokens>> 作为进程级单例；theme() 首次读 ~/.config/crabhop/theme.toml 后命缓存，reload() 覆盖单例。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L22-L24",
+          "version": "repo-lines-v1:sha256:4ad5020a9e85fc3b46bf78fe1180a142c5b86d9aa6881128e2bef17921b5a68a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFlOWI4MDQyYjFkZWIzNGIzMjFkMjY0ODRmOGE0NGEyYTgzODcyY2ZhYjg3MDUwMTcxMWQyMzc5NjUzODI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM2YjZhOTRhODE2MDJlZDIzYjQxNjYyYjIwM2YzYzAwNjMyZDZkOWRhOTk1OTBjYWVjYjU5NWFmOTAyMjQ2ZCJ9"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L56-L99",
+          "version": "repo-lines-v1:sha256:3718faafad8a6462ac33d7fe5e70bba6ed69fc8d999ca50081db07ca81645ce9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ODQxZGIyY2E0MDcyY2JhZDYyYjMxM2EwZTNhZTE0ODBkYjljYjAyZTJiMWU4MTY0MThiZTBhZDcyY2Y3N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2M2I3YTk4YjVhZWNjZjE4Njg4ZTE1ZmYyNjMzYjJiNDNhYjE2MTBhM2VkYjc1YmZkZDMwNDViNWY2MWFjZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkYWNkNWRlZDJlNjUzZTNjZTYyOTkzYzkwMDFiODg2NmM0M2E4ZjMyNmQzOWRlODUzNGNkYWI3ODNjOTIyZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzMzQwOWYxZjljOGRhYzVjZDBkN2U2Y2Y1MTllNWIyNjQ4NmU4YzcwZTVjYzAwNGQ3NzA4Nzc3NTM0MWYxZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_840b4b4822574ea9999a6816671cf076",
+      "statement": "Tokens::parse 逐字段尽力层叠：配置文件缺失的槽保持 MOCHA 值，颜色名支持列别名（base/middle/current、mantle/left/parent、crust/right/preview），未知颜色名、非字符串值与非 #rrggbb 字符串只记一条 note 并跳过，而 TOML 语法错误时一条都不应用。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L113-L165",
+          "version": "repo-lines-v1:sha256:804d71383541b2fc52bc18e9a8ea0afc35fd321cc8af4f7499f034cec1011f45:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4N2UwMWE0YmQzYTZjNTlhNDVjYWYxYzliYzdkMWQ0Y2ZkYTEzZDI0Mjk2MWRkZmI0MjkwMjk1ZjMyNjQ2NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZWNjN2M4MzU2ZDk2Yjc2MDZlYTc4NGFhMzU3MTExZjQxMDdlY2QwMjE5NWFkNWNmMzk4NjQ3NmUzNzYwOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMGY0ODU0ZTUxZjQ5ZDFkY2I0MTdhYjRiZmNkOGFiZGZlZTgxZDExNTQ2MjExNmYzM2U3ODA1NmIyMjlmNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiOTlmMGFlZDAwMGM5NGQ0NDQyMTkyNDFlY2Y1YzdiOTNhMDk1NDc4Yjc1NjJjZTZmOWQwMDhmMjM2MWUwMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_50fed1bf04ab42819e9d7b4ac5c04214",
+      "statement": "Tokens::install_with 装入 MapleMono 的 regular 与 bold 两个 face（bold 走 FontFamily::Name(\"maple-bold\")）并前置到 Monospace 家族，theme.toml 的 [font] path 指向的用户字体再插到 maple 之前，因此用户字体优先而 maple 继续兜住图标字形。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L196-L237",
+          "version": "repo-lines-v1:sha256:4d91450a857fec9d5fa6dced09f07ae6430fe0cb0ba9450849b72092d8dd9734:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViODhmYzg1NmRlYjI2ZjcwOWEwMjQ5M2M5MzdhZjIyNTE2NTU0MGNiNzE3OTJjNTc1OGE0YTgyNDQyZTBhMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNzczMDEyNTU0MzZjMGE4MzVkMTM1OThkYjk3ZGFlYTExZDAwNzA4MGVlMDc4ZjVjNTg1ZGQ2NzJiNDhmYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3MjhmYzJmNDg5ZTBiYWY3NTVjOTRjNTNmZTU5OGE4N2JlNzc1ZGM0MDVlN2Q2NGZlNWUwMGI0YWFhMDhjYzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f66ad5e78fc443f799a9621e2bd62780",
+      "statement": "主题热重载不走每帧读盘：App::new 用 notify 监听配置目录（因为编辑器保存常换 inode）、只对 theme.toml 事件去抖 200ms 后发信号，theme_poll 每帧 try_recv 命中后调 Tokens::reload()、重装字体并推一条 toast；三列比例不走这条路，只来自启动时的 Config::load()。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2722-L2743",
+          "version": "repo-lines-v1:sha256:a4fbc12e06ddfa420eb57827130adb6a90946a481098a8e91cd2fda3c270d1d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMjgxYmQ2MWQxNTI4ZjFkY2JiY2IxOTY5ZGE4MzgwYjEwZGVhYTA4ZTdjMTZmOWVmNzFkMDZmY2I0N2Y3YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2NmY0Zjk4YWViNmY0YjMyMDg4YTEzOTRlZTQxOGQ3OWY2ZTE0YjdhNDRhMmViYWQwZWVjOThmMzliY2FhZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNGQ0MTQ0NGVlOTdmZWMyNGQ0Yzk0M2I0NzczNmQxNzg3MzlkZGU1ZjUxYmJmMmVlMGIzOGQyYjE1MDlmOTAifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L526-L560",
+          "version": "repo-lines-v1:sha256:2b7cfb1cc58aeb1e3102d40feb7e25402eb541917babdf590fd6ff430558cf73:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MzgxMmE5MjI0NTU1YzdlNDAzZmFhYWY2MTAyNmJlY2JmYTM3MDQwYzhkZjAzODMyNDA4N2YxNDNhYThlMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZWJhMWZjMmM3MDNjYTMzMTEzYzk2MzE0ODVjMmY3NThmNTQzNDY3ZDQ3MTlkNDM2NmYwNDIwMmU4YmVkM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NTEyNWU5MzczYjA5ZjVhNDFhNzk4ODYyMzcyOTI5OTI2YTkxZjM5NzY4MjU3NGM4NGUzYzgxOGFkYzAyMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68d1a21e06ea497c86f6d9648d0908cc",
+      "statement": "icons::lookup 的查找顺序是 standard 表 → yazi 衍生表 → standard::cond 兜底：目录先按名查 DIRS、文件先查 FILES 再按小写扩展名查 EXTS，两张表各自 standard 优先且名字比较忽略大小写；仅当名字规则都未命中时才落到 cond 的 dir/hidden/orphan/link/exec 判据。",
+      "evidence": [
+        {
+          "resource": "repo://src/icons.rs#L1-L37",
+          "version": "repo-lines-v1:sha256:ca7f2c256473e4450873a549cc447ed49c0ccce580e163716d776ac6e45bf0ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMDZkN2FiMGIxOTU2OTJhOTc5NmY0YjU3NmZmMmUwNTg0MWEzNzIzODcxMGIxMmZhMmUwMjg2ZTdhNjg4MWMifQ"
+        },
+        {
+          "resource": "repo://src/icons/standard.rs#L54-L75",
+          "version": "repo-lines-v1:sha256:0d449c8e0905de0e03cf5256b5f621e2266b2c48e412a07e149b0cc044d940ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzI5ZTJhYjBhMzFhM2RlNDE4MTQyNzJmN2U0OTBkNTRkNTIyNTQ2MmE4N2JjZGIzZGJlOWRlMWNmZWY1OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1ZDY3NGQ4ZTY3YWVlNjQ0MzQxZjBhMzg3ZWNjMDAxYzY0YTg1NGI3YzlkNTlmODViNDA1ZjlhMTdiNTI5ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e7063e1991b4dcf991768682af0bb9e",
+      "statement": "src/icons/standard.rs 是由 tools/gen-standard-icons.py 从 yazi theme.toml 的 [icon] 段生成的文件（文件头即注明不要手改），生成器把 prepend_/append_ 规则按 dirs/files/exts/conds 拼成有序表，并把 cond 表达式翻译成 cond() 里的 if 序列，遇到未知标识符直接退出。",
+      "evidence": [
+        {
+          "resource": "repo://src/icons/standard.rs#L1-L3",
+          "version": "repo-lines-v1:sha256:4ccb8c2873d065a83cc13255e849d9f0875d0a530179eeb935f83d255571f07d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAwYWE4OWYzZjlmOTY3ZTgwMzI0MjZhYmE0ZDRiODVlZGM0YTU5MTUzOWEwMTViZmY2NmVlMWQzYWJlYmQ1YyJ9"
+        },
+        {
+          "resource": "repo://tools/gen-standard-icons.py#L1-L65",
+          "version": "repo-lines-v1:sha256:64c7da9fc26ac6ad8cf8d2db075ec9da3c84aa9c99253dc7ba2b55b643b59089:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOWY3YjkyMjQ3ZGM1YjFkODAyOGIzNDk5ZmRkNjkyNDM2MDc3ZjI3YTEwNDg4ZGNmNzFhNzlkODg0OGRjOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d316979d291649f4b8b2759a0ff3ec6b",
+      "statement": "list::icon_for 在 icons::lookup 返回 None 时提供最末一级兜底：目录给蓝色文件夹，文件按扩展名分桶（图片、音视频、压缩包、文档、可执行）取 Tokens 的颜色与通用字形，都不匹配时落到 subtext。",
+      "evidence": [
+        {
+          "resource": "repo://src/list.rs#L35-L73",
+          "version": "repo-lines-v1:sha256:b6917c7d6769507c7a166337204d6ab87acd85b5387d2b6706c6005d363f058a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZTBmNDE3MmI1ZWVkNzk4OGI0ZDQwZDczOGM4NWZhMDAwNjE1NWRhZTgxNTMwNTVlNzE2NjlkYzY1ZGIwNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3ZTgzNzQwZjM2ZjZkM2VhZmI0NDdmODEzMTU3OThjMDk2NjZkYmNkOGQ2MjFlODlmNDJkNjkxNzk2ZWFmM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYWQ2ZGZiNzJlZTViNzFjZTY4OGJmNzJhYzYzNTRkMWQxZGNhZGVlOTRlM2RlZWUzMTMwZDhlNTBmYjg5MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyN2Y1MzViYzk0NjZhNmE4ZWRiODJjNGEzNTg3MjQ4Y2E3NWJkZDcyZWQ1ZjZiOWQ2OWM4NTIyMjAzMzYzNGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05f5aacb95ed439eb92cf0d9ae2ee44d",
+      "statement": "list::cell_width 把 CJK、假名、韩文、全角标点与 emoji 记为 2 格、其余记 1 格，list::clipped 沿 char_indices 累加并在越过预算时停在字符边界，因此裁剪绝不产生半个字形；文件名、标签芯片、菜单项与 toast 都复用这一对函数。",
+      "evidence": [
+        {
+          "resource": "repo://src/list.rs#L10-L33",
+          "version": "repo-lines-v1:sha256:48b850a5679ef4c36ad2b388082cdc692eac76fffc4058040a94e041386533ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NjQ4YTU5MGEyMWMwZDg1M2EzYWNlNzUwMzZmNzRmZjFiMTNjMjBkYTY1NjUzMWM1MmNkZmZmOTkxNzRlZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MWZkZWJjYzVhMzgyNTUyMzI4ZWEyZDg5YjA0ZGIyYjVhZWM0MDU0ZDgxNDM0OGJlNDM2NzQ2NTdjOGFmM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMTRmYjE1YTkwOTZiYjNiZThkMTRkNDNhOWE1MDZiN2U4MTNiZGRlNjU2OGFiMGIwMWZkODM2OWExNWM2ZTMifQ"
+        },
+        {
+          "resource": "repo://src/list.rs#L203-L215",
+          "version": "repo-lines-v1:sha256:c51845c9aad659e18ee9742961e810337f8eba9873a8b120da0297308d62ff93:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZjYxYTE0OGVlZDQ4NWVlMzRmN2U2ZTVjNGQ2NDdlODg2ZDAyNDYyM2NiYjQ1NTNjOWEzZTYxYTk0MmZhNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyYTg5MTVhMmI5YzE5YTk5ODI2NTc0ZDhiNDU3ZGNlYjgwMDRlNThlODVkYTUyOWRlYzQ0Y2U1NTQ3M2U2NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhM2EwYzc4OTYwOWJmMDIyYWRiMTVmYThlNjM0NTU5YjQ4MWM4OTdjNmQ5ZTg2ZjI5YWFiYWM3NTg2ZWVhYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95abc55189854e11b04860864685000d",
+      "statement": "list::row_facts 把事实列实现成阶梯而非开关：按 Columns 开关拼出 [大小, 时间?, 权限?, 所有者?] 后从尾部逐个 pop，直到扣掉图标、边距与事实串宽度后文件名仍剩 NAME_FLOOR=10 格；一格都放不下时返回 None。",
+      "evidence": [
+        {
+          "resource": "repo://src/list.rs#L263-L310",
+          "version": "repo-lines-v1:sha256:2b51cc6f25ae46777b7499400b7d9795c2d974dc2d1c2534dd93f44964578e53:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMWFlNTkwZTYwNjZlM2FlNzhkODdjM2ZkMWY2NGViMjJmNzlkNDBhOGYzZDkzNjg5YzFhYmM2MzUzM2FlYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNGFiMDFmN2E3MDIxYmNlNmE0YTEwZTQwZjJhNTIxZjU1M2FjZThhMTNhMTY2ZTUxYTI5NDA1NDFlYzUyZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNzVlOTA0Zjk3ZTUyZDQxMTJlNjJjYzAwNDcyZTQ2NmE0ZTEzN2JlMmVlNGJiNDJlZDZlNDcxYzkyZDZjNzUifQ"
+        },
+        {
+          "resource": "repo://src/list.rs#L76-L140",
+          "version": "repo-lines-v1:sha256:a6e341480c0b0955c0edb0f45b0c20e48783b4029afa493a6a1dade6cd3c38b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZmU1YzY3MjBlOTQzNzY2OTVlYTUzOGUwNzc0OTU1M2E5NWQyMDA3MjJkNzhiNmMxYzlmYTRjYmFmNGRhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3MjhlZWNmNzc2YWRjOTA4MjU4YjNjNzkxYThmMDBkMTZjMTY4ZWY2YzMwODExYTEwMzE5ZTBkMjA3ZWRmNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwMzllYWFiYTU1MTRiYjA5MjMyOTAxMjZjZTBkMzZjYzg4MjliMWQ5NTgwNWMzOWU4YTE0OTU2NzNiZThlZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83afadbc90064d6281ef7bceb746a7f8",
+      "statement": "PARENT_META=false 与 CURRENT_META=true 把『事实列只属于中间列』写成常量：父列不论开关如何都传 false，row_facts 首句即返回 None，这条由 app.rs 的 facts_tests 与 harness 的像素墨量测试双向覆盖。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L39-L40",
+          "version": "repo-lines-v1:sha256:ea35b752ade1ad17d50f8b399cdd0f51f7498a2c7e52c8e0c204e8edb68cb0dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUzOTEyZGZkMGJjZDgxOWViZWMyMWIzMzk3MzIzOTQwNTgxNGQ4ZDA3NDg2NmMxOTIwNjkyYzNmNzFlNjUyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVjOGMyYjZhMWE3ZDk5YTcyMjY1ZWUzYzU4ZGE5MGU0OGIzYWY0YTlkOWY3MTFmZWNkZGEzNzMyNDBjOTRhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzEyOGRiYWNiMDEwY2Y0ZWZjNWU3ZTc0YzY0OWFkODA2YzYyMWVjYTcyODMzMWQ4ZjdlZjMzOGI3MmM0YmM3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY2YTI1OWM2MDg4NzdhZDVmMGVkZjhjNTMyYmQ3ODU3NmFjZTE0MWIxZGE5NGEzNzJiZWYzZDVmNjhkNWE3YSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L8255-L8286",
+          "version": "repo-lines-v1:sha256:3e76ef72a60a2128bad67d17e09a257ae484e84f45c4eeaedca320245f8f5967:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNDQyMWIzYTI1OWM2MWNhZGU2ZDdiNDk1ZTAxOWYwOWVkMThjMzA2MDllMDc4NzEyZGEwNGY0OGE4YmIxY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjNTBlNjA2NTU3OTEyYzYxMjM1ZmI4ZWIyNmUyNGI3YWRkMWU0NTJlOWM1N2Q5ODkyM2JhNTc4YTNjYjI1MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0YzQ4ZGY0OWRmOTRkNWIyNWIwNTkyYzM2OGJhMTA0NDU0YjQ2ODk2MmJlZDA0ZjkzYzJlYTM5YjlmZmZkMWYifQ"
+        },
+        {
+          "resource": "repo://src/harness.rs#L3485-L3531",
+          "version": "repo-lines-v1:sha256:79a70385544689ab6406411d27635b609d691203c3146483904cec4e5a4bc36b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNDMzOGEyYjJhZjg3ZjE3NmEwMGFhNWIwZTAzYzgyZTdhOWJmYWFmNTM3MDQxNDQ4NDJlYzJlZjFlZmVjNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjY2E5ZDMwOWNhNGIxZGYxZDZmZTg5YjYwZmRiY2MwMWRkYzkxOTE5NjViZDU4MTc4ZDBmMGYxZTAxYTliMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19c4d059c9d7486d946035275ce83507",
+      "statement": "keys::Columns { time: Option<TimeCol>, perms, owner } 默认是 {Some(Mtime), false, false}，time 用 Option 而非布尔是因为修改时间与创建时间互斥（toggle 时替换而非并存），出厂键位 m p/m O/m b/m m 各自切换一列、m n 复位。",
+      "evidence": [
+        {
+          "resource": "repo://keymap-default.toml#L194-L220",
+          "version": "repo-lines-v1:sha256:ff1fd6ab7e571aaf40c25cb012ce9be1f566653f9f90c08acd19448e7a38e5a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYmY0NDRjMDNkZjI2OWQ4NTljYzE2MjU5ZDNkNmU4YmEzZThlMzE0MmU5ZmY5M2U3ZmJlY2E1MTk1ZTliNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNWY1MGNlOWEzYmVjZTFkMzZiMjEwYmRlZjJjNzc2MmQ5NDU0NzhiZWU4Yjg2NGJkYThlMWIzZjQ1NGU4NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1NmI3MDJmMTYxNjMzYWFmZTVmODIyNjlhM2FjMjEzNWQ2MGI1ZTY0YzY0NWY5M2RhYzY1MGRhYTY4ZGRkNjAifQ"
+        },
+        {
+          "resource": "repo://src/keys.rs#L18-L70",
+          "version": "repo-lines-v1:sha256:b39465a30e2b1a925787720262b79fe3a6e15268b4f1bbd5b1c052a388547bcd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ODU2YWJlNTg0Y2Q3ZWNiYzY5NTFkYzU1OWY2YjcxNjkyZGJiMWNhYzM2Njg3OTU1NjI0MTZkMmE0ZjdiN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNjI1ODI3YTAxOTQwYjY1MDdmNGRmYzg1NjM4ZDZjN2NmODc0N2Q1MWJiNGNiYTY3NjIzYWI3Yjk1NGRjMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxOTYwMDk4MzQyNmNiYWRjZDE3ZTJmMjYyZTA5ZTI3MjM2MThjODgwYWRkNzEwOGM4NGM0ZWU5MzU4MmMwZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b76d6a1300c04bdba506b0b052e65f48",
+      "statement": "list::columns_text 是无条件拼接事实字段（不降级也不判宽），只被改名输入框使用，用它在编辑行时显示该行事实并据此收窄输入框。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5209-L5225",
+          "version": "repo-lines-v1:sha256:8670ae1d45f1cd7649142972708a2131503b7655ca5f7aa6e9db904bf1e27d20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNmVkNmIyOWYzZTRhMTU5Njg4YmZkOTVjZWY0YmNlYzk2M2QyMmRlOGQzNjlkNWEzZGQ4OGM4YTY3Mzg4NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzNmZkZWI1YzQyNDBiOWJmN2FhZDM4YzhiOGI4MzY0NThiNmM1MDY2MTJkMGNhOGNmYjgyOTAwMWVmNWI2NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMDJkN2NmYTFmMTZhYjUyNzVmZGZlM2U2NGQwMzE1NmIwODgyYmM1MDFlMDhjZDQ4YjEyYjA1ZWY4NGE3ZWYifQ"
+        },
+        {
+          "resource": "repo://src/list.rs#L86-L102",
+          "version": "repo-lines-v1:sha256:440c8d77309cf08976b27a2c44b9677376950f0447a3fad5b50ecae65161060d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZDQwY2NiMTYzM2Y0N2EzNWMxOWU5OGEwZmQ5YTI0NTk4ZTdmZTdjMjcwNDE1MmQ3ZjIwY2E4M2RjZDZlZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NWE4NTlkYzY3ZTAyMjZhZmEyN2U4MTNmNzVmZDU0YWYxMzFlODg5NGFlM2M3NTU4NjAxNTAzZmIwNTQ3YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZmM5YjkzNWI2NzE1YTVjNjQzNWZlZDZjZjY0ZDE1N2ZiNjA3MTZjYzg3MTJlYzBhNmE1ZmZmNzQ0MjJhM2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e06af549429d401cb4104e318a5da926",
+      "statement": "preview/rows.rs 的 Doc 用 starts 前缀和编码行位置：每行先加 before（段前距）再记起点、加 height.max(1.0)，total 是整篇高度；first_at(offset) 用 partition_point 二分定位第一可见行，draw 从它减一开始扫并在 y 超过矩形下界时停止。",
+      "evidence": [
+        {
+          "resource": "repo://src/preview/rows.rs#L128-L150",
+          "version": "repo-lines-v1:sha256:863590595c58b9b9c2f74663b17737824bd8ad1e94486db1cf547b5fdec68bad:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZmZlYTgwYWVlYjIzMzcxMDgyOTI0Njc1ZjBkNDYzM2YzZDljYmM3NWY0MjUyNTlkMGFkOTRmN2U1MDg2MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTdjYTkwZTE5OGI5ZmU1OTQxNmIzNDZjNzQ4YjViMjU3ODRhNWY3YmRhYzUyMjUxZWJmNThlMTcyYTNjNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5N2M2NzEyMGNiMjExYjhjYWRlNWUzNTE4NzI0MDg2YTkwNTM3OTY0OTgwYTU3ZGE4NDJiMGVjNTg0MzYxODAifQ"
+        },
+        {
+          "resource": "repo://src/preview/rows.rs#L77-L99",
+          "version": "repo-lines-v1:sha256:789960e45d83e48b24e6c04f48d2e2a200f8c6d9c2284ffafe7ab9eefad7dcb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5MzU0ZDg3MjA5Y2MxZGQ5ZDlmYWJmY2M3MWFhZGNjOTM5MjdkNDBiNzE2MjI0YWE3YmJlMDNkYTEwNDQwNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyYTI2YjA2ZDFmODE3NDBjOGNkMzZmOTgxMTMxZDVlY2RmZjVjZDYzMTVlNzkwMDdlOWE5YjM5MjQwYmQ5YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NmUwYTcwMTVlMzBlZjFmNDBmMDY0ZmZhN2IyN2Q5ZDFiODE4M2I2NDBhYTc4MzY3NWExMGJkYzcxYjMxZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_538246b50df14ce99d9bb9470f2b4ae9",
+      "statement": "preview/rows.rs 的 Row 是一组可选装饰的并集（bg/bg_round 色带、bar 竖条、rule/rule_top 分隔线、number 行号、cells+col_w 表格、lead 行首字形、right 右对齐小字、image 图片占位、runs 行内着色片段），draw 按固定次序逐项绘制并返回 cut_right 表示是否有行被截断。",
+      "evidence": [
+        {
+          "resource": "repo://src/preview/rows.rs#L128-L275",
+          "version": "repo-lines-v1:sha256:60cd8378f1dbbc9fb6c9801dc83acb418775db306c369c4b03833044d471f688:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4NWZmZWE4MGFlZWIyMzM3MTA4MjkyNDY3NWYwZDQ2MzNmM2Q5Y2JjNzVmNDI1MjU5ZDBhZDk0ZjdlNTA4NjIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMjk2NDA3OWMzYzVjODE1MjBlZjMzYTJiOWQyZTE1YTFiODRkNzI4MGRiODU5MGRjZDY1NzQ3ZTNlMDEyYTQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3YmM5OGQ2YjBkYzQ5MmM1MDE2ZGYxMDgwNWEzYTU0ZWI5YzE4NGE1YTYxMzdlN2Y0YmVjZmEwYzIyMDU1MGQwIn0"
+        },
+        {
+          "resource": "repo://src/preview/rows.rs#L8-L44",
+          "version": "repo-lines-v1:sha256:a6d3f53c1d794ae608bdef4e701b10c27a49dbd9c2b182770042436ed42baf56:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YmY5NmEwMzdkN2E4NjAyOWQyYWRkNTkyYzcwMjVmYmExOGM4YTU1YmVlMGVkNDA4YzQ3MDk1MDBlNjQ2ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1Nzg3YmM4N2NiYTAwYmQ3YjZkN2Y4YzkwMzkwYmNmNTNiYjgzYTQwZGYxNDBiOGM2OTFjMmM4YjkyMzY5MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NzA0Mzk5YzA5NjkxNmVkYmY0ZTBkNDlhY2VjZGE3M2ZkMzg1N2Y1YmJjMDkwZDNjMTMwZmM5MzQxMzkxMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44af4ca13a8c472fa31d00e3e91fd3e5",
+      "statement": "代码行号槽宽度 = digits × advance(13.0)，两侧各留 GUTTER_PAD(6 逻辑像素)，并有单测保证左右间隙相等、单行号时槽宽小于 32 而四位行号仍小于 64。",
+      "evidence": [
+        {
+          "resource": "repo://src/preview/rows.rs#L101-L115",
+          "version": "repo-lines-v1:sha256:6fcc04a4ffab8ecac6d0b6fc77f7e0dcb446a50e2a2c0b58c320d5620b4672eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZWMzYjJmMDZmMjMwMjRkOWQzMWY4MDVhZGUwNjU4NDlhMWMxODA4M2Q3NGE1MTIwZGYzNzNjMGFlZjk4YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMjU2Yzg0Y2EzOTI2ODdlNWMwMDBiYTRhMWE1NjlmZjFiZDdlMDJkNjZiM2JjMWJiZWJjYzU4ZDg0MmQ5NWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5ZTlmYTQyODk3MGM5ODZkMDhhZTMzZDRlOTVmNTlhMWMyZTVlM2MzZDJmMmY5YjRmNDQ5ZTI0NTYyMzdkMjkifQ"
+        },
+        {
+          "resource": "repo://src/preview/rows.rs#L278-L300",
+          "version": "repo-lines-v1:sha256:ac133a4bc768e7e4ff15ab1f85185a0a2f27570a26daf0fcccee26758734af71:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMGFmM2ZkNGE0YzNhMWQ0N2M3ZjQ3MGVkMGQ4NmQ5MGQ5ZGUyMTBhNWViMTQ1NWZiZDk0NDgyYTQ3NjViNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YzkyNDVhNjAzM2ZlNjBiOTRmZDEzZjdiZjg5Mjc5YmIwMTRkYzVlZjZkYzkyNTQzZGJkMzhjNGU1ZjlmMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MjE2MDRiMzVmYzQwYWYwMGNiYTRlZWEyZmQ1ZTJjM2FmMTg2M2IzOTExODVkN2JmNGJiMDllNzJkMGM4YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNDcyNjQ3MDFkMWQwN2NlM2VjZDVmMGQxZTUyN2ZlMTYwYjA3ODAzNDc1ZWMxYjIyYjE1ZWM0OGU1MDA5NWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_104af5d687694a3fbfe09e561e94eb08",
+      "statement": "advance(size) = size * 0.62 是全项目统一的等宽字体单格宽度近似，被用于裁剪格数、行号槽、Markdown 表格列宽与标签芯片宽度；App::draw 另外用 layout_no_wrap 实测一格宽度并下传给标签栏与列表，形成『预算用近似、对齐用实测』两套度量。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4399-L4406",
+          "version": "repo-lines-v1:sha256:5e2ecedbe31f8769b74a65087d3ee0f65a5973c6f97f4d291b09f69e675b394f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkwMzllMzYxZTA0ODQ0NWFiYTM0N2EzNjg1NTk3YTVjNDhhYjEyNWZkN2ViYzAzOWRiMmM4MDIyZGYwYTlhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAwZWMxZjNmNDJkN2Q4ZjhiNmI3ZmNjMDExZGY5YWZkMTczYzQ2YTVkMjMyOGRjODJiY2IxYzllYWQ2NWU5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNiNWY4NTBiZThhNTdjYjRlYWE2MmFmM2FhYmJmMmU5MGY3Yjk2NjMwNzEzZjZlNDEwMTNiOTBjMzE4Y2QxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc2NGQxYzcyYjRkZDlmZTk0MzU3MzZlNTMyZDUwZmQxNmI4Y2I2YzM3YWQyMWQyMThiZGUyODA1MTE1MGE0NCJ9"
+        },
+        {
+          "resource": "repo://src/preview/rows.rs#L101-L101",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUyNTZjODRjYTM5MjY4N2U1YzAwMGJhNGExYTU2OWZmMWJkN2UwMmQ2NmIzYmMxYmJlYmNjNThkODQyZDk1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5YThkYTFmZjgzMzMxZWE3MjczM2JiZTI2MDA5NGUzMDRiOTVkMzIyMmFjNWEzMWE4YWVmNTE2NGFlNDBiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4f54f47e94c4cafad67984083cf7a30",
+      "statement": "scroll::Scroll 是当前位置加目标位置的双值模型：wheel 只加 target、jump 同时写两者并清 moving、step(dt) 用指数逼近并返回是否需要重绘、follow(cursor) 只在光标越出视口时 jump 到刚好容下它的页边、clamp 把两者一起夹进 [0, len - rows]。",
+      "evidence": [
+        {
+          "resource": "repo://src/scroll.rs#L100-L157",
+          "version": "repo-lines-v1:sha256:815e5899ac24c94242f24c551191dddac21bfef3d6c49500eca9fb0117523168:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYzY2NjQ4NWIzNGY0Y2NmMzk5N2QyNDUwY2VjMTZhNWY4ZjM3ZTAzMGFhNzU3NzhhNDJlMjI4ZjkxYzA1NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YTY0YjY4NmFmYmUzNTAwM2IzN2YwYzEyYTYwMTNlOWQ1MTM5MWQzMzBjZGE5ZjZhMjc5OTM5OWY2NDYxMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNmYwMWFjMjU3Y2RjOTEzOWRmZDlkMjRhNjcwNDI1Mjc1NTM4ZDMwM2ExYTIxYjAyM2U4MWMzMjUxNjI1MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMzk5NDVmNzEzY2VjY2MyYTJiZTk4MWFiNWM1ZWVhMzdmOTVmOTc2OWU1NzVjZDhlZDlhOWZjYmFmZGYwNmEifQ"
+        },
+        {
+          "resource": "repo://src/scroll.rs#L18-L80",
+          "version": "repo-lines-v1:sha256:be61ef4b7556772ab48a6b4110e5480b83c1178902e3d4249e22b805ad72814d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MmZhNDAyNzkxMmM1ZjQ4ZGNhNDYxZTFmNjBmYTdmYmVkMjEyYTFlZDRjNjY1ZTQ2NWI1OWRiZmVhMmU5ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0OWYxNGQ5OGMxMDBhNzc1ZWExMThjNzI3YmU2ODgwY2FkZDU4ZDM1ZjE2NmI5YTVjY2NmMmY4YmJiYzUzOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxY2NhYWRlMjdlNjNlNGYzNTA0Y2U0NjZiYzdkNjMxOWU5ZTlhNTMyNzUwMDMxYzU0Mzc4NzcyYjA2ZjM4ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MTAwMDI4NGVlMjZlMmExNTNhOTljNmRhMmE0ZDg1YTc5MmUyZDYyMGZkNzdkNDcxYzkxYmFkMTY5YTgzM2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9ed36c1c684460e93d05652a3bc5af6",
+      "statement": "scroll::approach 用 current + (target - current) * (1 - exp(-dt / TAU)) 逼近目标，时间常数 TAU=0.090，使缓动与帧率解耦且单调不越过目标；moving 在差值小于 0.001 时归零并吸附到 target，这是空闲窗口不刷新（只在 step 返回真时 request_repaint）的前提。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L7334-L7345",
+          "version": "repo-lines-v1:sha256:22824ddf6453a3d6fc16eb4d38bd0ea7264938b4b4c870653c2bffb1db48d307:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYmM0ZmE5Mjk4NzIxMGI5OGIyYzhkZjdiZTExN2FmN2Q4NTNkNDVjMGVhN2YxNGZjNWJlZmM3OWY1Zjc3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MTUxY2FiMzVkMTBjMTRmMzkzY2VjZDk2N2VmMmY0YTQ5NGQ3MWI3MzExMGM1OGYyMWZjYTgyMTMwOWE4ODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZTdmOTkyOTNlMzVkZGUwNzQ1NmY4OGRiZThiNmIyMjczNWQwMTNkYTY2OGI3OTkxYzg4NGU2ZjBjNWJkMDQifQ"
+        },
+        {
+          "resource": "repo://src/scroll.rs#L6-L6",
+          "version": "repo-lines-v1:sha256:245999509803cdd60d1f1915e8851332378e7fa099e48ec650f9153a2621f145:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ1OTk5NTA5ODAzY2RkNjBkMWYxOTE1ZTg4NTEzMzIzNzhlN2ZhMDk5ZTQ4ZWM2NTBmOTE1M2EyNjIxZjE0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ1OTk5NTA5ODAzY2RkNjBkMWYxOTE1ZTg4NTEzMzIzNzhlN2ZhMDk5ZTQ4ZWM2NTBmOTE1M2EyNjIxZjE0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDIzN2RmODI2NGJlMTM0YTZmNjI4MmI2OGYyMTVjNTIxZTA4ZjI2YzYwZDY0Y2M2NmU5ZmY2YmJkM2I2MzRhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYxZjg0NjQ0MmViMTNkMzAxMmQxMDk2NWZjZmZmNDYwN2RkMDJlZTgwOGQ1Mjk4ZDdjYmIxYjRlYjgwZWIwYSJ9"
+        },
+        {
+          "resource": "repo://src/scroll.rs#L82-L106",
+          "version": "repo-lines-v1:sha256:e3487a646991da672fad2874d6b88a2518cb775bfaba1a32c18e0176694d14d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1YmRkMzFlNzk3MmUxNzA0YzY3ZjRkOWFkMzg3MWMxZDNlMzg3N2ViNWM1ZGY5Y2YzZjM2ZjMyNTNmYWUxODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZTNjMzAzMGVlMTcyNzE1YTcyZTk1Yjc3YzA1NTk3N2ZmNjM5NDU1Mzg1NTExZDUxYzVmN2M1NjVhYTRhMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNWY2OGViMjU3YzgyZTRmMWQ4MTgxZjMwNDkzMDI0N2I2M2Y3ODkwYzc4ODI5NzdmM2IyNjYyZmVhNTViNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da6f0ecafea84fd3bf9efe202f850ee4",
+      "statement": "scroll::wheel_rows 把滚轮单位换算成行：Line 与 Page 直接取 delta_y，Point 除以 ROW_HEIGHT，结果取负号以表达『内容向下滚等于列表向上走』。",
+      "evidence": [
+        {
+          "resource": "repo://src/scroll.rs#L8-L16",
+          "version": "repo-lines-v1:sha256:fcdffc40124903bbca9d4f7bb892500dcd9e51d212ea817ab3b6811565e79a32:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNkZGRhMDk2ZTFlN2IyMjAzNGFhMmUyMGUyZmI2OTQ4NDRlOTVjOGUyYWMzZmM5OGQ4YjYyMjdiMzg0OTAxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTY4NWNmNmY2NDg4NTU2NDA5MmFhZWNmMDJlODg5OTVjZDI4NjY3MjAwNzc2MWQzNTRmNmI1OTg5YmExZDNhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzI1ZGZjZGI3MWRlNDNmMmNiOGFkYjNkYWU5ZDVmOTBkMzRkNjU5Yzc5NTZhMzU0MmE4ODU4ZmNmZDI4ZGMyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c3194f1a8e34551b639951f6d29920b",
+      "statement": "滚轮归属由 App::wheel_owner 按矩形与顺序判定，优先级是菜单 → 标签栏 → 输出面板 → 父列 → 预览列 → 帮助 → 列表，因此滚动不会穿透到后面那一列。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4197-L4226",
+          "version": "repo-lines-v1:sha256:aae003e10af03d3f6d00e3cb490d58d05a0d0a0751bb9d46f1d6a878117fa985:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMTY5MDgyZmUwMDFkMzg2MDA0N2E5NDY2ZWNkOTQxNTQxMjNkZGI5ODkyYzhmYjUyNTI0NTBiNDAyNGUxZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwY2NmOGIxZDkwN2QyYjQ0OTA5ZjRiMjA3YTNmNTMyYjE1MTljNTUzNGIyZmQ2Y2YyNGQ4NjIxYTAwZThhNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzNkYzQyYjg5NzRmMTMzNGZjNjdmNDIxOGM4YjliYjY4OGI4NmFlMzk3ZDJlNDllOTFlODUyOTVlYmQwNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMmU0ZWMxMzI0ODUwNTk1YWUzYjhlZmZmZTExMjQyZTYwZTQ1OTcyOTA5OTY5ZGRhZGRiNDc3Y2Y3ZDQyOWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb5cc973c2c1429589824ac7bc4915ea",
+      "statement": "chrome::bar 在内容装得下时返回 None（无滑块），否则滑块高为 track.height() * visible / content 并夹到不低于 SCROLL_MIN(24)、紧贴 SCROLL_INSET(2) 内侧；chrome::dragged_offset 是它的逆映射，把指针位置换回偏移量。",
+      "evidence": [
+        {
+          "resource": "repo://src/chrome.rs#L103-L126",
+          "version": "repo-lines-v1:sha256:922711a0191f4c1748f2e83d78ca934426f66e3a8edf5bdd1b325094a76ac7d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkYjIxMzg2MzRhZjc0MmVlYTBjOTdiNjk0ZDk0MmY4NTZmNTFmMWFiZDZhYTJlZTA4ODQzM2QwOTI5MjUyNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMjFkMTRjYTY4ZTc0MTFiMGExZjVjOGExZWQ3NGQ5ODEyOGFiNTM2MGU3ZDQ1YTYwMDQzOWQ1ZThjMjYwZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjZmM1M2IyMTMzYmI4NmY0MzBlMTIxMzY0OWQ0YWI0ZTIzOGE4ZWJkMDc2OGJiNGE5MGM5MTE5ZjE4NDczODgifQ"
+        },
+        {
+          "resource": "repo://src/chrome.rs#L250-L267",
+          "version": "repo-lines-v1:sha256:c9d17216680582dd97d324128c15c584ea5df595946af93051cf86c3d16fdd65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMWM5OThiNzU3MTY3ODEzZTZhNDY3OTBiMjBkY2NmN2U4NWYzOTdkNmIxN2E0YjAxMjRlN2U5MjczMTc0Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZGU4MDJiZTFkZDcwMzk1ZTEwZGU4MWU1NTg5ZGQ4MzExZjg4MzExNWY3MzI1NzRkMjkwZDJlYzEyMTM5YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNzI0OTlmZTYzMDE2MjRkYTMwYWU1NDYyOGZkYzViMjNmMWQ2YjQ4NmZjZmQzNGE5NTVlN2Y2N2ZmZTVhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YzAwODJmODUzODA2NDFkOGNkZDI1MjA1ZjkyZjE5MGIyOGI2NzQ3OTc3MGFhZWI0Y2YwM2M3N2E5NmFkZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_647b9bde66294275afa5fb37ac5877cf",
+      "statement": "滚动条由 App::overlay_bar 控制可见性：只在悬停、拖动或最近 BAR_IDLE(1200ms) 内动过时才以 animate_bool_with_time(..., 0.2) 淡入，静止时完全不画。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5030-L5056",
+          "version": "repo-lines-v1:sha256:4dc0ae652d47644a866933b5e0436959b63b1a57a8ac90f54981bdb60a73be20:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYzdjMDA1NmQxNmI2ODU4ZmZkYmQyNjU0MmE4ZjBhYWExZTM4OWJiYTY2ZjkwNmRlYTAwNjU0ODA4NTIyZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNzdjMjkyN2QzOGU4OGQyOWU5ZWM0MDkxNzY2MDE2MmIzYTlhZjJhNTE2YTM3MGQzMGFlMTNhODllMjZlOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ddaae0130e8f45fdba78f059b1d4b0db",
+      "statement": "chrome 的骨架屏几何是确定性的：skeleton_rows 取 hint 与可见行数的较小值（缺省 12 行），skeleton_bar 用一次整数哈希把每行宽度散列到 [0.40, 0.80]，因此同一行每帧同一宽度、骨架屏是静止条形而非闪烁噪点。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5009-L5027",
+          "version": "repo-lines-v1:sha256:b26990dadba93d3708c75ccab55769724e1791471a0456d81f1938e76b628310:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMmFmOGU0ZDhjZTE1ZjY1MWI0YzY3MmYyNzk3NWQ5MzFjZDA1YWM3ZWE2ZGU1NjE4MTQ4N2E1ODdmZDVkNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiODljOTBmYjI3MzFmMzVhMWNhYzg4MTMxZTE3OTJlNjJmNzM1ZjllYTU3MDFiYTM5MDBhYjkyZmE3ZTU1ODIifQ"
+        },
+        {
+          "resource": "repo://src/chrome.rs#L243-L252",
+          "version": "repo-lines-v1:sha256:c30e1760e806eb49a0fb317a9dce38829b73e484f5d7eca072adf5220db6400d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YjMyYjNhNmE1OTA4MTkyNjUzYTcwMDRlZTlkYTQwNzYyNjk2MjczNDU4NDgyNTdhNTczYzMzYzJiMmQ3ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMzdhNTMxMjhlZDQ3MmE4Zjc1YTNhYWQ2ZjI4YmI4Y2EyOTgyNzFhM2Q5YWM0NWVkZTU1ZDRmNGY2MGQyMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkifQ"
+        },
+        {
+          "resource": "repo://src/chrome.rs#L88-L100",
+          "version": "repo-lines-v1:sha256:bd097a29e90c8d3d919d641e3e778054cbe5d7ea4d0646b43d3a94067f702ece:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMjA3ODc4ZmU4NDBhYTVkYWY0ODU3MjVhNTIwMDIzNGQ1YTI1MWRjZmE3NzE1ZTU3MjgwNDhjZjA2ZDI2OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZTg3Y2MwZThmYTNjOTU0NTA1YmQ5N2NkOWE3M2Y2ZDI4NTg0Y2Q4ZTc0ZDViZjFkODIzMWVjMmVlNDlhMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiYjk1ODMzODhhMTk4NzVjOTNmZGMyNTJlNDBmMTM0NDhkYzkwZDU4NGFkOTU5NGI0MzIzZjQ5NjdkNWNjMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmZjA4ZjhhOTVlNjU4NzJmN2JhNTUwYzEzOWRlMmNiYjY4MjhlMDA5YzFlZGFkOGUyYjUzYzBkOWFhYjJjMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33bf2304de69411ebaf8b01f3b9dbb61",
+      "statement": "列表行几何是『整数行加小数偏移』：rows_visible = floor(height/ROW_HEIGHT)、first = floor(offset)、fraction = offset - first，第 i 行 top = min.y + (i - fraction) * ROW_HEIGHT，循环多跑一行以覆盖滑动中的半行；行的身份始终是整数视图下标 first + i。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4723-L4749",
+          "version": "repo-lines-v1:sha256:4f81f27d738c35c1fae8a1ce27fc68b21077c009b7d13fd1a30c1d2e17ecbe5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZjAyNGY1MWZkM2E3M2JjYjRmNzljYTJkNGY3NjVmMWY3MzllYzEyMmZjMTY0NjQzZTc3MzFlYTBhNGM4ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ODRiZDYzNmY3Mjc2NmQyM2RkNTc4YjI1ZGE5YTUxZWFkNmFmYzBhNWI1ZDFmMDk5ZGI4ZDc0YWFkZGY4YTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMTg4NmMyYTJlZDVmODE1MjIzMGZiNWUzODY5MzEwYWYyOTljYmU5MmQwZmEyZGJlMWQ1NDU4Yjg2ODFmMWIifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L6320-L6345",
+          "version": "repo-lines-v1:sha256:8fa82362c88e7523c362141267666f1bc21b863d8a9e3d65b654dec567a49103:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MDFjNzI4ODYxZmE5YjM1ZDllNTc3ZjJhMWFjYTZmMmI2NTAyOGUzZWM3MmRiNjllZmRlZTAxYzA1MjUyYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyODI1MGJiMmZkYjBkOTNmOGI5ZGNiMDgxODFjNDUxZGEzYzczYzdhODMyOWNlMjQ0ZTM5ZGY2ZjhlMDA2ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlZDhjYjcxMzNjZjA0NDZhZjE1ZDZhMGRkMmM3Yjg2YmJmOWE1ZmVmYTNlMTdkMWZlZGZkNWE4NTY4MmM2NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMzQ5M2VmOTQwZjZiMzk5MmFmODQ3MzE4YjQ1YWUwNGUzY2Y1ZTE2YjQ2YWFmY2U5MmVmYmYxNjNmYTE2NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eaa0540c225e4e148c6bbb85857c6ef0",
+      "statement": "App::clicked_row 把第 k 个画出的行映射为视图下标 first + k（越界返回 None），App::hover_at 只在指针落在列内且不低于列上界时按行高算出视图下标；两者各有单测钉住边界。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L7265-L7278",
+          "version": "repo-lines-v1:sha256:968434a146f0462837d540f29b2c74eca24665bc47d01daa2d1134809e0bc45b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YzY2OTk2NzkzYjZkYjk3ZDMyNjRiYmY3MzAzMTRjYzc2Yzg1ZjgxOTQ3Y2I3ZTlmZTkzNjkzNWRjNjE2ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhODEwNWU0ZTNjY2EzOWY1ZmRlODhiZmRmYmJhYThiYzJlY2E4YTI5YjBiNTNmNTA2MGI0YWFmNGE4MjdhODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZWI0MmMzMDQ2OGQ5MDc1M2ZmNTJkMTI3ZmE4OWMzNGZlZmM0ZWU2NDhiOGE0ZTM0ZDg1MDI3MWUyODUwOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3NTJmZGZlN2JmYWZkMjZkYTllYTJjZDMxMGQ5OTI0NTI1NGMxMzI1MDc1OWQ3OWRiMmNkOTRiNDM4M2FhNzkifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L8295-L8303",
+          "version": "repo-lines-v1:sha256:61bf302a720da59c1c6e06f028cb708faf5d46e75d13a784dd2ae1b96400d587:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1YjRmZDZiMTcwNGEzN2FjNGJiNDE0Y2EzZmY3ZjUxMTA2YWJhNWUwMTg1N2U5MzZkYjQzOWZlMDg3NjQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQxZGVjYzYxYTMzNzEyZmIyNjFmZjRkNmVhYTI0OWY4NWZmNmNlMGZkNmNhYTE4MjUxNWQ1NzVkMGI0OWVhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTUyMTYwNGIzNWZjNDBhZjAwY2JhNGVlYTJmZDVlMmMzYWYxODYzYjM5MTE4NWQ3YmY0YmIwOWU3MmQwYzhiMyJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L8358-L8370",
+          "version": "repo-lines-v1:sha256:cd396eaec69e0c296d686d5316a325442d65140bb59984e0e182b096651b4cea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNjliMTQ4MDdlMDNjMzc5OWNiYTlhZTgwZmU1OGY4NjA5N2VmY2JjZWY4N2JkYWE4NjY1OTMwZGRlNGY2OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwZjZhNzgzMTkwNjJkMTQyNjgxYjQ2MmFjNWRiZGRjYzM1NWQ4ZDkwYmRhNGFmZjExN2Q3NmU0NDRiNjllM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1MjdiYzdiNjMzNjYzZWQxODQ2ZTI1ZDlhOTc3NmI0NmIxZDcyZTdlZTRjZDdhYzAwYzFmZjViMGE5Y2MwNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a3dde8fddb9468b9595561795321168",
+      "statement": "chrome::columns、chrome::resized、skeleton_rows/skeleton_bar、bar/dragged_offset、perm、cell_width/clipped、row_facts、Doc/gutter、wheel_rows/approach、Scroll 各方法、clicked_row/hover_at 都有单元测试；fade_strips、unscrolled、shadow 与 columns_text 没有独立单测，只经由像素测试间接覆盖。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L8293-L8370",
+          "version": "repo-lines-v1:sha256:33de4565392fce8471449d9c9f222249adc3f9a7dfcff831d3adb2a6a293a49f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViODc4MjQwZDBiMmIyMGJlZjA3NDRhMzRjMDlhOWY1MmM0OWYzYWI2OTk3NjVkZmZlZDUwZWI1YzUxOWQ1ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliOTcxZmJmZWQ5OWFmZTBlZmFkZDljY2M1NDAzMTBmNjU2OWJmNDkyMDczZjQ0ZDExYzJmMzlmYTRmNDBlNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1MjdiYzdiNjMzNjYzZWQxODQ2ZTI1ZDlhOTc3NmI0NmIxZDcyZTdlZTRjZDdhYzAwYzFmZjViMGE5Y2MwNTAifQ"
+        },
+        {
+          "resource": "repo://src/chrome.rs#L188-L281",
+          "version": "repo-lines-v1:sha256:d7adef7528cdee30ed8a18a673e0ed48799ee399499fac31b75e83e481c9ec95:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViODc4MjQwZDBiMmIyMGJlZjA3NDRhMzRjMDlhOWY1MmM0OWYzYWI2OTk3NjVkZmZlZDUwZWI1YzUxOWQ1ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/list.rs#L196-L310",
+          "version": "repo-lines-v1:sha256:9d8ae9558ab54b359906e33815ae12e7d35b7345aa3e140e14dd41e465059c27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMDRhYjAxZjdhNzAyMWJjZTZhNGExMGU0MGYyYTUyMWY1NTNhY2U4YTEzYTE2NmU1MWEyOTQwNTQxZWM1MmRhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNTI3NWU5YTlhYjI3YzU5MTJlNDVjMGZjMzBiMTdlMjAwYmFkOTMxZTk1Nzc0OTc1MjllYWQ1M2QwOTQ0ZTJhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5Zjc1ZTkwNGY5N2U1MmQ0MTEyZTYyY2MwMDQ3MmU0NjZhNGUxMzdiZTJlZTRiYjQyZWQ2ZTQ3MWM5MmQ2Yzc1In0"
+        },
+        {
+          "resource": "repo://src/preview/rows.rs#L277-L342",
+          "version": "repo-lines-v1:sha256:fbb75033dc1e717d7e5e771765c4090fbf018b7848f71fff436e8c719c8e27f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Y2Y1ZmMyM2YyYTZkMjNjM2VhNTFlNzJmNWU4OTZjNzU1NWZiYWEwNWNkNWIxZWExODJiZjk2MThhOGU4MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzNDViZDk4NzYzNzkxMmNlNTVlZWVlMTkwODIxNDQ3ZmQzYWFhZTBmNTA5ZWQ3YjM1ZWM3MmFjZGU5NzZjM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/scroll.rs#L108-L157",
+          "version": "repo-lines-v1:sha256:455efb7278447e645e467fa16900b0939737f0fe317aa80af7dd5b1e719619ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YTY0YjY4NmFmYmUzNTAwM2IzN2YwYzEyYTYwMTNlOWQ1MTM5MWQzMzBjZGE5ZjZhMjc5OTM5OWY2NDYxMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4M2YzOTY0ODQzOTg3NjMzZWVjYTI3ZDU2ZjQwOTNiMGY5MTRjOGVmODA4ZmJhMDU4MWRkYmQzNWI4MTgwMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMzk5NDVmNzEzY2VjY2MyYTJiZTk4MWFiNWM1ZWVhMzdmOTVmOTc2OWU1NzVjZDhlZDlhOWZjYmFmZGYwNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9a108079d2c429494d84d69fd19541b",
+      "statement": "无头 harness 的像素级集成测试在帧外复算几何：先取 App::layout() 的 (body, shares) 再调 chrome::columns 得到列矩形，然后按区域统计截图墨量，因此这些测试直接依赖分栏函数是纯函数。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L7694-L7697",
+          "version": "repo-lines-v1:sha256:880ae7b472292dd77d3f9ddf9aa6442ae9877da8692a4aca1d57e3d64acd1bc1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE4NGYwODA1Nzg4OTdmZGVkZTA2NDM4YjRkOWY5ZTE2NTc4NTcxMWM2OWQyMGUxNDNiNGIxNjYwZTM0NjkxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzA3OWZiYTU1OTVhMjk5OTU1ZGUxYmM4ZmM4OWJkMzUxZGFkMjI3ZjE1ZTUwNzZiMDZjY2I0ZDNhOTM1NWU4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E3ZTU2MThlMTQ3Yjk1Nzg4MmNjNTM3YjY4ZWQzMzQxMWMxMTAxNzMxMGE5YTBjODhkNTA4MDdiOTVhNDE2ZiJ9"
+        },
+        {
+          "resource": "repo://src/harness.rs#L2831-L2857",
+          "version": "repo-lines-v1:sha256:7c9bfb0a8746319ad326c7461a998cf55cadd53b0b40a7dea0b9b016c8cce223:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNmRhZjU0ZTdhNjJkYzY5NGJjMDgzZmQ3ZWFjMWYxY2ZmNWJlM2QxZmQ2NDUxYzgwMjQwNzAwNjNlMWVlOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MjRlMzA2ZWU1NTJkNDFkNmYwNWU2NTFlZmNjNzNjZGExOWUzZDkxNzFlZjE0M2Q5NWQwNzkzZWFjM2ZjMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzOTQwYzJiN2YxZjE3OGE3NTE5MDlhYWI2NDYzZTViNzgwMjA0OGU0Mzk3MTJlZWExYjdlYzNmYzkxNDBjNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_76304091d7e24841a8d0637f1b0c3466",
+      "statement": "packaging/theme.toml.example 被单测要求恰好包含 25 个颜色且解析后等于 Tokens::MOCHA，因此给 Tokens 增加颜色槽必须同步结构体、MOCHA 常量、slot() 匹配臂与该示例文件。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L269-L282",
+          "version": "repo-lines-v1:sha256:b9f21f77c3535bad4ac093a604719763511de5a62f914356c6c6b4dc695da1ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMjE5YzEwNzg3ZTlkYTQyYzVhZWIyM2RhYTMyMDc2NTNmNzliNjc2OGVhMmU5YTJiMTI0ZmE3NWZhZWIwNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNTAzMmZiYWQxZGZiZTIzNTczZjU5MWM3Y2FjZDEzNTVhNTAxYjFkYjljYzEwZWNjNThmNzlkZTYxZWE5MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYjVkMGNhNTk3YjI1MmVlM2NmMjg0OGM5OGY0NWRiNDNmY2M2NjdiZjRmY2QwZGFmMmJhZGY4ZjczZGVhYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5ZDBjNzM4ZjY5NWM1YzJmMjZiMzI1YjU1MTYwNmZmOWYxNjNhZDFjOGNlZTAxODA2YzAwN2VhNGNmN2E1MjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2dabd87ea296419089856bdeb9b36275",
+      "statement": "预览列的内容矩形由 preview::content_of(column) 统一算出（左右各留 PAD=16 与 PAD_RIGHT=10、上下各留 PAD），离屏纹理目标尺寸 = 该内容矩形的宽高乘 pixels_per_point，因此逻辑像素与物理像素的换算只发生在这一处。",
+      "evidence": [
+        {
+          "resource": "repo://src/preview.rs#L44-L50",
+          "version": "repo-lines-v1:sha256:49bb38d7fad5b452519e256fd969be6833aab4439151e87918a4f9bc7912e523:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZkMmQ1ZmIyNDFmNTY4YWZiMDFiYzIyNWM5NjEzODIwMWNiZDI4YWVmNDY2YTQzYjdhNDcwMmFhYmVhZDIxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmNkMWYxNTlmMmI0NGMyN2QxYzk1ODBmMDQzN2YwMDhhZWE5MjQ3NzgxNzUyN2M3N2U0Y2Q5ZmEzNGIzYTRiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU3ZWUzODZhOTk1NWY1N2E3M2NkOTk2ZTZlMzY0ZGVmOGMwNTY1MThiNWUwZmUwN2FmNzVjNjJhZDU5MjQwOSJ9"
+        },
+        {
+          "resource": "repo://src/preview.rs#L844-L855",
+          "version": "repo-lines-v1:sha256:d1805f3cc19368b3ce70a2612140e3ae218e148f4da81b6609ad322c68e04d06:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZmJiZmQ2ZDYxOWRkNjBmODNjM2NiNTcyODU5ZjJmZGRmMzE3YTdjYWFhNzFlNmQxODAxNTNmNjUwOWViMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzOTBlMjY5N2I0ZjRiZWZhYzJiNDc3ZjYyYjBiMDFhNzI5YmVkYjIxMzEyNDFlNjcwMzlmZTY4M2M3OWIzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef722285485c45268375afa45f0a8578",
+      "statement": "桌面图标同样是生成物：examples/make-icons.rs（cargo run --release --example make-icons）只用项目自己的 image 依赖，把 assets/icons/crabhop.png 按半径 0.2 × 边长圆角化（一像素羽化）后以 Lanczos3 缩到 512/256/128，产物 assets/icons/hicolor/<size>/apps/crabhop.png 入库而不手改——与 src/icons/standard.rs 由 tools/gen-standard-icons.py 生成是同一条「改输入再跑生成器」的规矩。",
+      "evidence": [
+        {
+          "resource": "repo://examples/make-icons.rs#L1-L45",
+          "version": "repo-lines-v1:sha256:97f1a959adfe8df8492d8752120eda4d9c4db5877c46577886810d2dd53febda:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5OGE0ZmEzMTliYTM4YWNiNTk0NDEyODdhYjUwN2RlMmNhNjM2ZTc5ZWJlZWRhODg5N2I5ODY3MDEwZDI5NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2Q2ZWViZWM1YTNiOGNhZWE0MTI4MjVlOThjNjY5MTU4OGZhNmFkNjg2YjlhZDJhNGExNTQyMzE4MmIzMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NzU3MWE2ZGU0ZmY3M2JmNmMwNTQ0MDRmYmNiYTE2MWZmZjA1MzE0ZjU5NmQ2MTIzMTgzNGM2ODk1MDQ5YzkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-08T11:47:01.256Z"
+  }
+}

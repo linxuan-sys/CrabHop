@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9e2386c60c0679049d23c05cec837bc17aaa357d59fee5f1c81a08b5c56a6b41",
+  "claims": [
+    {
+      "id": "claim_70c09c418f464478b1a0e6d02ed020bd",
+      "statement": "`Action::Shell` 的两种处理是：带 `command` 时立即 `shell_run`，不带时打开 `Cmdline` 面板；`block` 布尔只被 `draw_cmdline` 用来选择 `:` 还是 `;` 前缀，两条路径的执行方式相同（都不阻塞、结果都进 Output 面板），因此「原地阻塞执行」需要新增机制而非复用该布尔。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5421-L5422",
+          "version": "repo-lines-v1:sha256:a5b1c6ac40a77c83279fd47a5acec60dafc2ae4d3f5b5b6f48800dc85657b73f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ4MDI4MTcxN2VhZGZlOTMxZWZmMWVmZmZmYTA3MGQzNzNjYjY5ZDZiMDg5Mjg4NjhhY2NiMTM3ZjQxYzBlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY3MGE4NDZhMDZhMGU0ZTY2OTQ2YmUxZDEwZTI4YTM0ZmRjZDc5MmExNTdiODI1ZmQ0ZTE5ZTE3NjJjN2RiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDAxMTk0MmU1Y2M5NGQ1OTIxNTBjNWRjMjlhN2QwYmZlNDM5Y2JmZDJiZmQyZjFkZGRiMjk4NTg0ZmZiNDE4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY5Y2Q5ZjE4ZTYzNTIwYjAyZWNiYzFjOWM0MTdlNTIwOWVjODBkNzE1MzAzMzA4ZmFmZWQxN2ZlYzBkMjU3OSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L853-L858",
+          "version": "repo-lines-v1:sha256:333325ebc941db75df9b0e6b35c01252ee402ec79c8c0865a61e71ed15dc3ba0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZlZTgxMjYwMTM1YTI3ODkwZTM5NDI5MWEzYjExNjI0MjJkZTAwZTVlZmUwNTE4NzMzNzkwOTA2OTIyMDE2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODAyOTZhM2MwNDc4ZjExMzFkMWMzNDU4MjRiMDlkOGMxMzBkODc2YWQzZDk3NzY2NjhkMjI2MTVjOTM1YjAzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ2MmZjZGJiZDE0M2I5YTBlYTE2MjcwNTZkOTQyOWFkYTg4MGQyZDA3ZTVmOTg1MzlhYmQ0MWVjMzlmZmJmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzViNzFlZGRmMWU2YmUwNDU2NWVhOWNmNzdhYzgzNmZhZmNjZjIwMjdmMWE0OTM5NzEyZmY2M2I2ZDM2OGVjZSJ9"
+        },
+        {
+          "resource": "repo://src/keys.rs#L557-L565",
+          "version": "repo-lines-v1:sha256:4bd5221212c796b426931cac34de841a2b6958d52aa5502f1a2f8ae787d374aa:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZiZmIxYzQ0MDA2ZDg2ODZiYTY4NTdjYzQ5ZWNlYjY4MmYzYThjMTgyMTZiNTk0Y2Q0M2IzYjNlNTYzYzE3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ1MmM1NjQzYjJkZWNmYzZlOGY5MGUxYjc5MTNlMTUzYTA2YWZlZWQ4NGViZDA2ODhmNzRlY2ZlNTQyODlmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRmNTM2MzMyYTE3MTFhMmI4ZDJjODI4YzliY2Q0N2ZhNTEwMTE3Njk2OWY1MGEzNTQ0Nzg3Nzc5YTA5ZDA5MyJ9"
+        },
+        {
+          "resource": "repo://src/keys.rs#L654-L654",
+          "version": "repo-lines-v1:sha256:3a626a85d69e0935dd6f218b84010bed76f773efb84e8ae933127fd3685bd472:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E2MjZhODVkNjllMDkzNWRkNmYyMThiODQwMTBiZWQ3NmY3NzNlZmI4NGU4YWU5MzMxMjdmZDM2ODViZDQ3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E2MjZhODVkNjllMDkzNWRkNmYyMThiODQwMTBiZWQ3NmY3NzNlZmI4NGU4YWU5MzMxMjdmZDM2ODViZDQ3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWRmZTE3NTFhZDYyNDhkZTE1ZjA5N2IxOTQxM2RhNjJkYmQ2OGZiZTExYWFjZjM0NWFhZTk4NmY2ODgzZmUwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNhNGFlOWY2N2UxN2RlZWVkNzNiY2I1ODBiNTU3YzkwM2JmODMyYWFiOTNhODJmM2ZlOGM5ZTBmMWU3ZGJmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_30a5dc2298254dc58ea371e35b887df9",
+      "statement": "`cmdline_keys` 是独占式的：`App::handle` 在 `cmdline.is_some()` 时先于菜单、模糊面板等分支返回，面板期间其他键位全部让路；它只处理 Tab（补全）、↑↓（历史或候选环走）、Enter（提交执行）、Esc（关闭不执行）四个键。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3610-L3612",
+          "version": "repo-lines-v1:sha256:06941ffcd949d3f81b8f34ea88112bb6afc1df5fbbeda19c418254e7f19504c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE2M2EyMWYwNTUzOGRkNWU1ZjRiNWJlNGEyYjA5MGQ0Njc4ZTkxMGM2MDEwMGM0NGE0ZGM3NzRkM2Q3NjdjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTljOTExYzk0N2JjZmYxNjIwZjYwNTE3ZWYyNDZhOTZjNjUzZmUyYWYzYTEwNWMzZDUxZWQ1NjI0ZDAwMGRlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNkZjI4MDc5ZTgxNmMyZTViMjVmMjUyN2MzMDM5ZmY4MWFhN2E0YjRjOTMyOGE2MjgxMzBiNzNkNDhhMmUyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDUwZDNjYjE2ZjcxNjUxZGE2ZWRjMTc1MzU2NTllYWMxYmZlYzY1NzRhOTBhMjU0ZjhkOGJlM2MyNTUyZjM4NyJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L3878-L3919",
+          "version": "repo-lines-v1:sha256:160574bd9d4155f05b4b0684ed400a2ed137eada430995af5e309fadb0d502df:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3Njc5MzhhM2Y4MTliYWNjNTdmZTU3N2Q5NjBjYzA5ODEyNmVlMDkwNjhiNTAwNDYzYjJiYTAwZGFkY2FjNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNGFjOWU2MGQzMGY3ZGM2OGRhODAxZmJmMmRkMjUzMmE5ZjBhMTVlZmZmYjkzMTYzOWZmZTBlNThjODAxYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzNkYzQyYjg5NzRmMTMzNGZjNjdmNDIxOGM4YjliYjY4OGI4NmFlMzk3ZDJlNDllOTFlODUyOTVlYmQwNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3Njg5NDZlM2IzNWM4Y2RlMjk3ZTYwOGE3OTllOTczN2YzM2MxNTM0MTBkMzY1ZmEzNmJlZjc3NmFlYzY3NDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aeb8b7a6809f4ddbabd88199835060a0",
+      "statement": "命令行的 `comp` 与 `recall` 是互斥两态：任何真实按键或输入文本都会清空两者；`cmdline_recall` 在 `comp` 存在时被劫持为在候选列表里环走，`recall` 只在 `comp` 为空时生效。历史回放索引与列表方向相反——`record` 追加到尾部，`↑` 从 `len - 1` 开始，越界时清空 `recall` 与输入框。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1733-L1778",
+          "version": "repo-lines-v1:sha256:df7565cdd632e9423b145782d0cbedf0c87546458255f6991f1d3e60fa397cdb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjOThiM2Y4MDQyYjUwODk1MDk1ZDJmZDAwNGZjN2E2OTMyM2NkYzU5Yzc4MzNlNzc1MGYyZGM1ZmFlNDNiMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzNkYzQyYjg5NzRmMTMzNGZjNjdmNDIxOGM4YjliYjY4OGI4NmFlMzk3ZDJlNDllOTFlODUyOTVlYmQwNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkN2IwZjdlNjQ0YTk4MmJhNTZjZjA4ODZlNjQ0ZTI2Y2JhMjIxYmU5MThhMDUxYWI2N2QxYmYwMTU0ODI4MGQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L3893-L3907",
+          "version": "repo-lines-v1:sha256:b717b839be6bb352eed374b81d1d7f1a398e3c7f4e5d7ab74395ef38c82dd629:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NTM1YmY3Y2JlZmJlOTZlNzkxNzFiOGZhM2RmNzJiMDBjZWNiNGQ0MWFmYTk4ZmI2ZjIxMGRiMWI4ODQxNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYjVjOTljNDE3NjdlNGM0OGQ3MTJjZGY1ODQxYjAxNzE2MGU2ZjZhZDI5ZDE1NTQxZjFiZWNmM2VlZDQ3MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlY2UyNDAzNjBjNDcyNjNjZGJmNzgwNGM2NTU2ODZjNDY4ZDc1ZTczNjJhMDEzZjI0MWYwYjRjNDFlNjgzNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhOTFiNTg5OWFjMDA4NTBmMGRmNWNlYWY1NjgwM2VlNGQ4NGIwMjg2ZGNiNDdhYWJjOTYxMzg0MzhlZGEzNzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66bb4a3a097c4dab8e001a5273971b0c",
+      "statement": "`Completions` 的模型是 `from`（替换起点）、`items`、`at`（当前项）：`new` 在候选为空时返回 `None`（没有候选就不画空框），`move_by` 用 `rem_euclid` 环绕，`apply` 先 `truncate(from)` 再追加候选——只替换最后一个 token，前面的内容原样保留。",
+      "evidence": [
+        {
+          "resource": "repo://src/complete.rs#L6-L27",
+          "version": "repo-lines-v1:sha256:0770e2f27d3ebf83fca25b19ed57c39b8672f23013d1d01d3a4a8f59aff7bd6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMDZhMTUzYzMyMjI4MzM1ODIxYWVlOWNiZTRiOWI4NDE5Zjg1YjcxNWI2Y2I1NTFmYjgwY2MyYWJkYmQyNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlZmE1N2Q5MzUyN2I5OTRhOWZlOWIwY2UyNzY2ZWE3YTY5NzNhMzc1NzM3MTkxYjg5MmI4MzhiOTFlMTk5MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlMTE1NGY0ODgyZjk1YmIwMmZiNmE3YzQ3NTg5NzJlNWE2NTcxMjk4YjMzM2IwOWZiMzdkNzk2NzA4ZjRlZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a00f2b0eb6d74189ab5f76df7678db69",
+      "statement": "`token_start` 是唯一判定 token 起点的地方（`rfind(char::is_whitespace)` 之后），并且「空 token 也是 token」：`\"cat \"` 的起点是 4 而不是 0，`\"doc\"` 是 0。",
+      "evidence": [
+        {
+          "resource": "repo://src/complete.rs#L30-L32",
+          "version": "repo-lines-v1:sha256:babbb914e22669f93d10fa7d09a36769413c8b6100ae3f62a79852f77a3a381a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTMzNzFmNzc0MDdlODAyMDQ5YjQzZjA0NzBjODg0NjAxNzZiNDEwZGUzMTE0NTFjNmY1YmEwMDUwNmIxZWFmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFlMjNlMGE0ZWIyZDMzMGUzZDg4ZDdkMTY2YWQyODcwNTI4Y2RiYTkyODBmM2UxOWM1NzI3NDM0MTk1YWM4MCJ9"
+        },
+        {
+          "resource": "repo://src/complete.rs#L66-L72",
+          "version": "repo-lines-v1:sha256:f8080780fb07720be6b6cdd186605789eb3fce0e59c9affa626927f83c3c8d06:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTlhMTBkODVmYThjNjEzZWRjNjdmYmMzNjYxMTM0ODkyMzljYTk0Y2Q3YmFmNTQ0M2EyNjk0NThjMWE4ZGFmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUwODhhNjkzM2E3MDBhNDljNDJhMzEzNzE1ODkxNzA5OGVkMjAwZTNjYTIxZWU2ZGM1NGJkODBhYTkwMjkxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRjZmUwMWQxMDMzMDBiMGI0ZDJmNjIyNDA1YWYyNmU5NmJjYWYzMWRmNmVkM2YxMzA3NmMzM2Q4ZDdjNmU5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdhNGYzZTU5NDdlZjM3MDU1NGJkOTAyNzFjMjk5YmI5NDgwMzE2NTVhODY0MjY3NGExMzViYTRmODVmMGVjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6457ac76fbad4b70928214953f725ef8",
+      "statement": "`paths(line, cwd, cap)` 只读 token 指向的那一层目录：按最后一个 `/` 拆成 prefix/dir/stem，`read_dir` 失败返回空 Vec（不报错不弹 toast），候选拼成 `prefix + name + (/ 若目录)` 使已输入前缀保留在每个候选里；`.take(cap)` 发生在 `sort()` 之前，所以 cap 截的是目录迭代顺序上的前 cap 条而非排序后的前 cap 条。",
+      "evidence": [
+        {
+          "resource": "repo://src/complete.rs#L34-L62",
+          "version": "repo-lines-v1:sha256:68ee94a9796f3a947fea939d5399cbdfe44ce02c8fcec02a2dd182871e481f34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNWNhMmI5OTBiMTBkYzExNjRkNGU0ZDJkYTIxMGYzNTQ0NDk3OTUyMjI4NzcxZmQ5MThhOWMyMDZmOGMyZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViODc4MjQwZDBiMmIyMGJlZjA3NDRhMzRjMDlhOWY1MmM0OWYzYWI2OTk3NjVkZmZlZDUwZWI1YzUxOWQ1ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MzgyMGY1MTgzY2IwYWMwNGFmMzI3OTZhY2NiNGI1OGQ1MmMwMWM5MGMwNDUxMjkyMmMxZWQzOTUyMmE5MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0Y2ZlMDFkMTAzMzAwYjBiNGQyZjYyMjQwNWFmMjZlOTZiY2FmMzFkZjZlZDNmMTMwNzZjMzNkOGQ3YzZlOWMifQ"
+        },
+        {
+          "resource": "repo://src/complete.rs#L86-L104",
+          "version": "repo-lines-v1:sha256:33fcdbb0436ab7458180c583d96b01abef9d8891c5f0adf905a94adf3510d0ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZWY5YjVhZDQ1NmQ1ZThmN2U1ZGUzOGEwZjU3ZDRlMDQ1Njk0Mjc2YWY0NjMzYTFhYTQ4MmMzZTA5YjY0MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_90d8e7c113ae46d6b3935b9f30f164fb",
+      "statement": "补全的 cap 由调用点给出、模块内无默认值：冒号命令行的 `cmdline_complete` / `cmdline_refresh` 传 64，打开方式面板的 `openwith_complete` 经 `open::candidates` 传 8。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1733-L1750",
+          "version": "repo-lines-v1:sha256:e8becc50e2a56855f363cd80844b932ecc8e48f04b83bbf2cee1a60866c2ce67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjOThiM2Y4MDQyYjUwODk1MDk1ZDJmZDAwNGZjN2E2OTMyM2NkYzU5Yzc4MzNlNzc1MGYyZGM1ZmFlNDNiMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NGEzNDUyM2YwOTM3NzNiNGI3YjViMzY1ZDJlM2Y2M2YyOGQ2MTU2YTg0YTdmM2RiNTc2MzQyODc0ZjM2NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzNkYzQyYjg5NzRmMTMzNGZjNjdmNDIxOGM4YjliYjY4OGI4NmFlMzk3ZDJlNDllOTFlODUyOTVlYmQwNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxYTE5MzQ4MzZmYjRmMzBmMDU1ZTFlN2YzMGY2ZGQ2MjcwZWE0NmM3Y2JiMDAwNzRkNzE4MjYxMzJiMzM1MjQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L1780-L1790",
+          "version": "repo-lines-v1:sha256:a040cd6e701e5e7b4ca99bb9f589edb9b95d7fafa8a14342b8c4f7bf1e7588cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZGNmZjk0MmY2NGRmYjg1YTc5ODU1NWY0ZjgxOWYwZjJiNDk3ZWFjZDU0ZTBlMWNkM2Q2YjE1OGMyMjZhOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NTM1MzU2ZjNmMmNlYzdlOTc2YWYwY2IxZjMyMjRmZDQ0YjZhMmI2MzIyY2IxYTlmMjYyNDFhYjZhZGNhYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhOTJkNGI0ZmExNWI2YTYxZWQzMTc0N2FhM2E4ZmFmZjJiYzIxMGFmN2Y4MzE5Y2NiMjhjOGY3ZGUzY2IwY2EifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L2176-L2190",
+          "version": "repo-lines-v1:sha256:5d6a6a51443707d7c53bf0c82f2c3c0708b9adef16cdb2f986bd3dcb21997749:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZTYyYWFhODJjODk3MGRhN2QwNjM4ZmMxZmI3NjRjOTRmZGIwY2E2MjYyNmJlYjgyZGQwYzEwYjIzZDRlYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODA2ZjE1NWM1YWMxYWUyNzIyY2EwNmYyYWM5Y2FkY2I4ODFiOTEyM2NiNjI0YTNjMTA0NzViNDQ0OWRjMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1MGJkNzE4YWZjMDc4YzA2NDFkYWE3NjU2MmExMjBhZGNjYWZlZmM1MDk5NDUxN2NjMWYyYzUzOWM5MzcxMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkMzYwOTlhYWY3MzdjOGQ5MDYzNTcxNTg3NWI3NWFlMTkzZWZmZWZlOTE5NjE5ZmFlYmMwYzBkY2FjZGIwYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f3fdbf8d47a4c428b8f534d4ee0830b",
+      "statement": "命令行面板只用 `complete::paths`，不做历史/PATH 分支；它的历史体验完全靠 `↑↓` 的 `recall`。真正带分支的是 `open::candidates`。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1733-L1750",
+          "version": "repo-lines-v1:sha256:e8becc50e2a56855f363cd80844b932ecc8e48f04b83bbf2cee1a60866c2ce67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjOThiM2Y4MDQyYjUwODk1MDk1ZDJmZDAwNGZjN2E2OTMyM2NkYzU5Yzc4MzNlNzc1MGYyZGM1ZmFlNDNiMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NGEzNDUyM2YwOTM3NzNiNGI3YjViMzY1ZDJlM2Y2M2YyOGQ2MTU2YTg0YTdmM2RiNTc2MzQyODc0ZjM2NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzNkYzQyYjg5NzRmMTMzNGZjNjdmNDIxOGM4YjliYjY4OGI4NmFlMzk3ZDJlNDllOTFlODUyOTVlYmQwNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxYTE5MzQ4MzZmYjRmMzBmMDU1ZTFlN2YzMGY2ZGQ2MjcwZWE0NmM3Y2JiMDAwNzRkNzE4MjYxMzJiMzM1MjQifQ"
+        },
+        {
+          "resource": "repo://src/open.rs#L57-L75",
+          "version": "repo-lines-v1:sha256:1a26ed56ef8379db466831fd119ea12a01d77dd675a340935926b098c1863a9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwOTU2NWVjYzRkMzhhMTIzOGYwOGU2ZmM1NTIwYjZmYTM0MzI3MGRkNWE4YWI1ZGMxOWU0Mzc1NmE0ZWE1ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NDgzN2ZkY2E5ZjliM2RiN2YyZDlhMzZhNTE3Yzk5ZDMwN2I0ZjNmZmU3YjdmNGFiMmNiMTBjYWRlNTI2MGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27fac09a4b9e4789bce2b3cbc9c84ece",
+      "statement": "`open::candidates` 的判定是「token 起点前是空格就补路径，否则补历史与 PATH 可执行名」：`complete::token_start(line) > 0` 说明正在输入参数，直接返回 `complete::paths`；否则先拼历史（按最近使用顺序、去重），再拼 `on_path_like` 的 PATH 可执行名（跨目录去重、凑够 cap 立即返回），合并后 truncate(cap)。",
+      "evidence": [
+        {
+          "resource": "repo://src/open.rs#L240-L262",
+          "version": "repo-lines-v1:sha256:101a5c6790c92ddcaca37c3debed7fdf4234c8e3fe4b6ebacd5afbeb8b73d88a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYzVhNjhiZDUxNGEwYzRhNGY3MTkxYWU2YTMyZDBlYmNiNjMzODRkM2M3OTUyZTIzZDA2OWMxOGUyMGRjYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ODA2YTI4YzkwMWIxODg5YjJkNThlMDA1ZWUyMDZlNWI4MTg0MWRhODAyOWQ0ODY2MDc1YzJiZmMxYWM5ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ZmQxZTNjYWU1NGQ3NTUxZTM0MGEzOTYzNmNmZjkxZTVjNmU2MjQ1YzdiNTU1ZmFjZGI1MzA0OTI1YzRmOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3ZjRiNjQyMmQyODRjZmMwYjBiYmQ0ZDQ4MzQ5ZGM2OWE1MjExNDIyZGVmOWExODMwNzhjN2MwNTlmMDUxZGEifQ"
+        },
+        {
+          "resource": "repo://src/open.rs#L57-L75",
+          "version": "repo-lines-v1:sha256:1a26ed56ef8379db466831fd119ea12a01d77dd675a340935926b098c1863a9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwOTU2NWVjYzRkMzhhMTIzOGYwOGU2ZmM1NTIwYjZmYTM0MzI3MGRkNWE4YWI1ZGMxOWU0Mzc1NmE0ZWE1ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NDgzN2ZkY2E5ZjliM2RiN2YyZDlhMzZhNTE3Yzk5ZDMwN2I0ZjNmZmU3YjdmNGFiMmNiMTBjYWRlNTI2MGYifQ"
+        },
+        {
+          "resource": "repo://src/open.rs#L89-L115",
+          "version": "repo-lines-v1:sha256:89b95ce967ccccd887ea711cc7f5371e36b036a1523cfddcf648d6f88fc06fc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjQyODI0ZTVhYmM2MWJiYjE3NTVjOWI5ZjYyNzE0OWYxOWYwM2E2YzNhMTFlOGZlODczOGE5YTlhNzdhYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MDk1MzllNGUxYzE4ZmZiZjk5ZDJmOTg0NWVlYjE0ZTU4OTliZjE3Yjk2Y2VmZjFiNTgxMzRmNjE0MzY4OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZDgzNzE4MWRkOTM1M2ExMmM4ZjMzN2VhYjhkYTQwOTNiYzViNGFlMzViZmEzNGQxMGZmNzE4MmJjOTM1OTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_50c981ae7c80430ba41695c8266a079b",
+      "statement": "`known(command)` 是打开方式提交前的守门人：含 `/` 的按 `Path::is_file()` 判，否则在 PATH 各目录找可执行文件；`openwith_submit` 因此有「空命令保留面板」「找不到命令 toast 并保留面板」「记录历史 + spawn + 已交给 toast」三条出口。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2226-L2244",
+          "version": "repo-lines-v1:sha256:ded86efe5ffeb4df538b2c5e028d0a5f203b6392e67a955694d621830826ee36:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYTc2YzdjYjhlZTIxMTE3ZWIwOTk3YzQwYzQyYTQxYzgwYTkwN2FkNjZmMWViMzAyZGE5MzdmMDZlN2VjZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNzk0MGZlZTcyNDZiYmUyY2RlY2Q2N2JkYzg4NmQ1OGQ0MWU0YWI0ZWZlMGVhMDNkNjY2MjU1NWYxOWQ4NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5ODVjOTFjODhlZGU2YjM0MWZhMmVkOTlkZGI4MWU5YjgyMGQ0OTQyODhhNGIyNmY1OGIyOTFlZjAxYTE4MzAifQ"
+        },
+        {
+          "resource": "repo://src/open.rs#L77-L87",
+          "version": "repo-lines-v1:sha256:277726f7b67cea0ef8c3eaee80c6e9e42da955fd3bd30a0a8fc9c4d4b70ced3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZDcxZjI0NDcwZDQwZTExNzI4NmY5NzFiMzI1ZGVlNDkxMWYxMTY1YzQ2N2JiODg1MDRkMzdmYmMzMDQxN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNDE0YmNiN2I0YmI2MjZjMWZmNzkwODUzZTVmZjE5YWM4YWUxNDRjNmM4YmEyNDRlNTdlYTdlNDhmNWM4OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NDRhMTE2MjA3NWQ0MGNhYTlkNDA5ODRmODc2ODJlZTU5NjgzMmZhMmFlYzJjMjI3NWRlY2ZiNGY2YzA1YjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcf50fef7ac548c9b9cb0d92731f5d0a",
+      "statement": "`open::spawn` 把路径作为 `$1` 位置参数传给 `sh -c \"<command> \\\"$1\\\"\"`，而不是拼进命令串，因此文件名中的引号、空格、`$` 不会被 shell 重新解释；每个目标一个进程，spawn 错误被丢弃。",
+      "evidence": [
+        {
+          "resource": "repo://src/open.rs#L128-L144",
+          "version": "repo-lines-v1:sha256:e0f660029f53dbc1348e7be7fca51d1cf60d255fd25a551c75fd8e9974649a1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ODEwY2M5OGJhZTU1MDBmZDA0NGZkYTNjOGY1YWRmMmE4MmIzZjczNjhiMTNlNjMxMjBkYmIxM2YyYWM2Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2MWIyZDVkNGNhYzRmOWY1Zjk1YTMxMTgwNTNkMzExYjc4ZTcxMGUyZDEzZDk0ODZhNDQzZTE5NzI1NzAwMDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eaf4802cfac04309afbc0f7391823118",
+      "statement": "`shell::spawn` 立刻返回一个 `Job`，真正的执行在 worker 线程里用单线程 tokio runtime `block_on` 起 `sh -c`，`current_dir` 固定为调用那一刻的当前标签页目录，stdout/stderr 都 `piped()`。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1704-L1711",
+          "version": "repo-lines-v1:sha256:2ce85c882c012e13959f69babb4b694f36be60eec553cb2b907a908ce20b8c65:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA4NzVjNDZhN2U5ZDY1OWIwOWM4NWU0YTJhZWEwOTg0ZjBhODBhMTM2YjZjOWIxMzllMDc1ZTVjNDkxMzdiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmMmZmNWZlZWM2MGY1ODdjOGZhZTRlODdmODA5YTY2MWNmZmVkNmI0N2FhZTVmNmQ2YTI2NTNhYTg5NTJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQyODZhZjliZGEyYmNlOTE1ZWUzYTBlZmE5YTk3ODcyZTRiNzU1N2M0MTYwMTUwZWVjMTcwNTg5MGQ3MmViZSJ9"
+        },
+        {
+          "resource": "repo://src/shell.rs#L47-L70",
+          "version": "repo-lines-v1:sha256:d58c43850a8bed5d24b65227108b1c98d9023870cf8520f9c9ef3d7ce1097be7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNGM1OTY4OTlmYmZmNDljYjdkNWUwMmQwNGZmMmYyNjUyYzA2MWJhYTZmMTA2ZjllMDBiYmQxMDkzZGNlYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMDM3YTUzZWFiODFiYjlhMTA0MTE1NDQ1NGY5MjgyNDYyZjVmZmI3MTBjYTE4OTc4NDllM2QyMWJlYWY2OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMjc1MDAyNzJjY2RlZGEwOTYyYjIyMWRkOThmYWVlZjVlNTBhNTk5MzdlNDYxYjk5NjViM2U5ZDlkNmI5N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_649c7244663f4400a745215564117a5d",
+      "statement": "`.process_group(0)` 让子进程自成进程组，这是取消能生效的前提：`sh -c \"a | b\"` 会派生孙进程，只 kill 顶层 pid 会留下孤儿，所以看门狗用 `libc::killpg(pid, SIGKILL)` 杀整组。",
+      "evidence": [
+        {
+          "resource": "repo://src/shell.rs#L63-L80",
+          "version": "repo-lines-v1:sha256:8ef0843dd8ff8869c04eb32fd6c1a289da2a1d40fb7062aa28a38c67b6fa4edb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNWYwNDJjMGIzNDQ0MDA5NTFkZmY5ZWNjMjk1NTk2ZGM0OWUzNWZjYzY3ODc2OWMwYTM3ZTU4YzI4NzQ5M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNTI0NDJiNDgwNTVlODUwMmNhNjMxNjAxZjgwOWIxMmE2MWMxZDI1YjQ5NmIwNzAyOGRiYzllMDRmNzU0YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NGMzNWIwNzU0MjY0ODBmYzE0MWZiYzNlMTIzMTlkMjc0OWM1MDM3NDA5NTJjNTc1ODFhYzAyZGExNjkxMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0Mjg0OTNjZmRjM2JjZTA5M2NhYWE0ZDBkOGFhMDVhYzI0NmY3NjZlNTc4MWVkNTNkZjE3ODBlZjdhNTViYjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8c20919b442407a8ecaba907d4c108a",
+      "statement": "看门狗是第二个线程，每 50ms 检查 `cancel` 与 `done`；主线程 `wait_with_output` 完成后把 `done` 置真使看门狗退出，若 `cancel` 为真则 `killpg` 杀整组。结果经 `mpsc::channel` 送回，`tx.send(...).ok()` 忽略接收端已消失。",
+      "evidence": [
+        {
+          "resource": "repo://src/shell.rs#L66-L101",
+          "version": "repo-lines-v1:sha256:c22a675b10a03e8563ee713e51a62f108694b41561c8dc2f526baa4198088c99:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiODM3ZTg3OWVhYzg5YzgxN2Q0NDIyZWE5NDcwMmIyNDk3N2NjMTYyZDc1N2JlM2JmNmJmNWM1NmM1OTAyMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2N2UzZTMzYjk4YmJhZDFlZjliZWJlYzdmZDQ0OGI5NGM2Y2NlMjQ3NjNkMTVmM2RmZjQ2N2ZjN2Q4M2NjZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b2f0d4a460e41959f4e56f61c5c5aff",
+      "statement": "`Job` 只暴露 `command`、`started: Instant`、`poll()`；`cancel` 字段带 `#[allow(dead_code)]`，因为当前 UI 没有任何手势会把它置真——`shell_run` 每次新建一个 false 的 `Arc<AtomicBool>` 后不再碰它。取消能力完整存在于 `shell.rs` 并被单测覆盖（`sleep 5` 后 120ms 置 cancel，断言 code 为 None 且 stderr 含「已取消」）。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1704-L1711",
+          "version": "repo-lines-v1:sha256:2ce85c882c012e13959f69babb4b694f36be60eec553cb2b907a908ce20b8c65:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA4NzVjNDZhN2U5ZDY1OWIwOWM4NWU0YTJhZWEwOTg0ZjBhODBhMTM2YjZjOWIxMzllMDc1ZTVjNDkxMzdiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmMmZmNWZlZWM2MGY1ODdjOGZhZTRlODdmODA5YTY2MWNmZmVkNmI0N2FhZTVmNmQ2YTI2NTNhYTg5NTJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQyODZhZjliZGEyYmNlOTE1ZWUzYTBlZmE5YTk3ODcyZTRiNzU1N2M0MTYwMTUwZWVjMTcwNTg5MGQ3MmViZSJ9"
+        },
+        {
+          "resource": "repo://src/shell.rs#L151-L171",
+          "version": "repo-lines-v1:sha256:0aed0a03ea3002b205a4ebb19d0b71715a48f2e11370dc49157a6a598e57ea02:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZGVlMDI1ZWY2NGE3YzczMzhjMzgyNTQyY2JmM2M1MTg4ZWJlZmE2ZDBkNjVmZTEzZDQyOTViMDY3OTcwNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzZmUwNmM3NjAwZGYxMjFjOTM4OWFmYmRmZjkzNDc3MzRiODc5ZTc2Y2E1ODQ3NTllY2MyNWU5OWRlNGVmMjUifQ"
+        },
+        {
+          "resource": "repo://src/shell.rs#L34-L45",
+          "version": "repo-lines-v1:sha256:50e288fc6e6a2f314d75f7e1f4f1051dbd11e95f725cd5394e1e08f9eadbbafc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlM2FjNjJkZTk5MDMyOTBlYWZhMTgxZDA3ZjBmMTY1ZDU1MDg4MTIxYTVmNmEzM2E2NDlkMjlmMzRkYjFkNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyYzFlMWJmYWYwMmUwMGZmNGUwYWRhNmY1YzJlNGY3Y2M5Y2JjODgyYzMzNjcxOWRjNDg0MGZiMWFlODM1YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxZWY4NDRjYjU4NmVkYjFkMTI2YWMxYmZiYjk3ZmJmMzA3OGM0YzM4NmI5NmI3ODRhZjVmNjFlZTQ3ZjVkYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ace6500c28c46bbbc09541a63abeced",
+      "statement": "`Outcome::lines()` 把 stdout 每行配 `false`，stderr 非空时先插一条空行分隔再把每行配 `true`；`true` 在绘制时用 `tokens.err` 着色，所以错误永远在底部、永远自成一段。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5359-L5372",
+          "version": "repo-lines-v1:sha256:9d17adc5301b94f328805871bbf48ac50c9db12d32d12af03bc95e5023967920:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Mzg4YjZiNTgzMmE2MmMzNjViZTZhYTFiZjc5NzQxZWJmMTBhMDJkMWE2MWUwY2ViMmQ1Yzg4Y2IxNDVjNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NzdiMDgwMzA0YjhmYzNkZTY3MWMyNTI3OWY1MWExZDk4ZDk3MDYzNTIxNGVjNTZjYmY0NThkYjhmMGVkZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0Y2JhNDBjODMwZjY1MjkwZTNiZGRkMzU1OWIwZDNkOTYyM2U0OWRkZDcwNjIxMTQ0ZThjMGNkYmI1N2VlNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMjBjZjI3MzM4MDcwNjBlOTg4ZGNkZTUxOWRhYjVkN2RiYTNlNTFmYzkwMzE4YmE3Yzk0OTRiMWUxMTA5YjIifQ"
+        },
+        {
+          "resource": "repo://src/shell.rs#L14-L31",
+          "version": "repo-lines-v1:sha256:fa285fbd79d7ed512ee022f5c7d00cb3d7470cb00a5fcda70c0f128422f56b95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MzVkMWMxMmQ5ZGJhMzMxZGRkNmY5MWQ3ZWRhMTQwZTdlNWQ3MjIxOTI4ZjRkNzUxMzg2MzY4NGE5YThjYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0M2Y1N2QyMDZlMDZhOTZkMTRhOTMxMmQ5OTY2OTE5OTBhYTc2YTE2Y2FhM2Q1YjcwOGM5ZTJiZjU2ZGNjYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMzRkMmMwMzY2MWYzMTRjMTNhZDllZGZmZjY1YjhjMmVhNzM1MGVhMjEzZTE0Y2NlODZkMjQyMGI1NTI4ZGIifQ"
+        },
+        {
+          "resource": "repo://src/shell.rs#L191-L199",
+          "version": "repo-lines-v1:sha256:a04cbf170c7d4bdeb7e4d7c20f65f30c4d0fce2655ca584ea6fe919002fa3cee:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1YjRmZDZiMTcwNGEzN2FjNGJiNDE0Y2EzZmY3ZjUxMTA2YWJhNWUwMTg1N2U5MzZkYjQzOWZlMDg3NjQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVhNDA2ODVmNTUwMDMwYmM3MzQ1ZDFlY2E4MzhhZGE3MjBiNGExMmUwNzdjY2NmZjA3MjliNzc2YTBmMmQ3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_90b0c38c5b1f4117ad34a455c50d7745",
+      "statement": "`shell_poll` 每帧（紧跟 `keys` 之后）对三种回答分别处理：`Ok` 清 job、push toast `{command} → 退出码 N`（0 用 Ok 色、否则 Err 色，None 显示「中断」）并装上 `Output`；`Empty` 请求 80ms 后重绘；`Disconnected` 直接清 job，既不 toast 也不产生 Output。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1713-L1730",
+          "version": "repo-lines-v1:sha256:f0a69773354cdf6cd77345359c8935db9bdc93a7185577c85c2840de2089717d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNTBlNmQxNTk1NjhkNjlhNmY1MGY3MzkzZWIxY2ExM2Q4ZWYyMmU4MWI1YmI5OTkyODRmYmYzZDQ5NTk5NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNGFjOWU2MGQzMGY3ZGM2OGRhODAxZmJmMmRkMjUzMmE5ZjBhMTVlZmZmYjkzMTYzOWZmZTBlNThjODAxYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0NDIyOTI5YWM5ZWUxYmI3ZGE2ODA2NmQ5NzkwMGE3MjFhNDRmYTFiMDI4N2RiNzY1MzFjZWY4NjBjZmNmZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3OGY4N2ZhN2I3YTA4YTY3MWExYjIwZGFlNzA0NGY0ZjEwYTFmMDY0ZmY5YzVmYjZjNzIxODRlYTlhODM0MDAifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7309-L7309",
+          "version": "repo-lines-v1:sha256:9515d9df1e0bf83857ef1f6efe011f5448e8b5a43529009d94b888643d2dc8be:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTUxNWQ5ZGYxZTBiZjgzODU3ZWYxZjZlZmUwMTFmNTQ0OGU4YjVhNDM1MjkwMDlkOTRiODg4NjQzZDJkYzhiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTUxNWQ5ZGYxZTBiZjgzODU3ZWYxZjZlZmUwMTFmNTQ0OGU4YjVhNDM1MjkwMDlkOTRiODg4NjQzZDJkYzhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjNjFiMjFhOTQwYmVlOGVhMGJjOTM4MjYxODc3MmQwZWIxZWU2ODdhNTNjN2RiNGEzZjIwOTE4ODYwNmIyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA3YTUzNmU1NTQwYmZmYjk0ZDQzMmIwYjZiY2UxMzAwMjhjOTM2OGVkMWQyZmJhMDEwZTlmY2JjNzNiZGE2NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c2569e7031549b7bd028dede462f0d6",
+      "statement": "Output 面板的几何由 `output_rect` 决定：高度 `(34 + 行数*20).min(area.height()*0.4)` 贴状态栏上沿；表头 `{title} · 退出码 N`（或「中断」）按 `code == Some(0)` 在 subtext 与 err 间切色，右上角固定提示「Esc 关闭 · 滚轮翻动」。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5336-L5375",
+          "version": "repo-lines-v1:sha256:55914beb35552ce0af10e742ab99e3cfbdf66918446cc7ebd14200a2d44b8faa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMjk5NGRlZmQ1M2Q3ZmNjYzEyMGZkYzUyYTU3ZmUxYjI5M2ZkZjUzOWUxMDgzODJkNGZjN2Y2ODk0MTRhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNTA2NDc4ZWZhNDZjNGI1ZDI4MDM5MzIyZTY0MDU5Zjc3NTgxYzRmNjdiODI5MDEzNDc4MmY4NmRmZDUzOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmNmRjMTIwYjgzMDQxYTRlNjJmMmU3ZThlNDg5ZDA3NWVhMGVkOWYyZGE4MjQ0NGJhM2IwZDg2N2ZkOTRmZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjYjZjYjlhZjg0MDdlZDlhMDcxZGNhMGYwZGE2MDJmZDc2NDIyZDM5NGEwODczZTI5NGUyYmZlYjg5MGMxODQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L6674-L6677",
+          "version": "repo-lines-v1:sha256:0f09a61d52357280c64bbf1e0c5ecf434b76867d1da087a4d8c6489b6848dd8b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWViMzhmYzM5Zjk5OTAxN2M3Y2NkZWQzYTQ4YjZhNmNmNDNmYzc5NTM1YTVjOTIzYzRlNTE5NjA3NGI0MmE1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY0MTcyYjI4OGNlYTExYTM5YjFkMmUxNzI5NzQ0NGE1NDQwMGU5NGRiYjNiYWU4NDEwMjZlZGJhNzQxMmI1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA4MjJiYWZkZTM3YWQ2YjBkNWU2MDgzNjZhNzBjNDYyNzM1YzdiMTU3N2RkMTdlOWY1YzQyMTY3NGQzOGZmYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ad831073cba4da1bd28b5c99de4cbe1",
+      "statement": "Esc 的优先级被 Output 面板占用：`App::escape()` 第一件事就是 `if self.output.take().is_some() { return; }`，面板在时 Esc 只关它，不清选区也不关别的浮层。滚轮归属上 `wheel_owner` 在菜单、标签栏之后紧接着判 `output_rect(...).contains(pointer)`，命中则按滚动量增减 `output.from`。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1683-L1690",
+          "version": "repo-lines-v1:sha256:4ce67e7b8a723b037424c84c3c9b7238d3985e2e7224ae333f680f51de56bfad:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI1MzViYTZmMGNkODEwNTY2ODJmMjc1N2ZiYjY5MmI4YTg3ZjMzMDlhZTE4N2E1NGE5MTdiZjM1NmJjNzdmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjczN2U0YmRlZTc0YWFjMjhiNWFlMGI1Y2YzMTJhMTFjOGZjMDJjNjFhMWNmOWU5Nzk4NzUyYjUzYmM0Y2UyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYwZmY0NmMyMTJmMjY0ZjcwYzM0NGRlZDkzOGQyNzg2ZGZmM2EyMGVlNTIyOWIxODgxMmMxNjg0ZmY2MWNhZiJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L4155-L4159",
+          "version": "repo-lines-v1:sha256:41f53193d54cbbfd1180bc4ec14aa78032cc56da83481094700a5481343216e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNlYjQ3YWFhNTYzNTAyODRmYzBjOWIxODYyOTk1YTVjMDRlNzFhOGI3ZmJlYWY0NzU2YzVkNzcyMmI1Y2UyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4MDZmMTU1YzVhYzFhZTI3MjJjYTA2ZjJhYzljYWRjYjg4MWI5MTIzY2I2MjRhM2MxMDQ3NWI0NDQ5ZGMyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWViZDM3NDg5Y2E1ZjgzYTZiMzIzYzY1YjFlYTgxZTA1MTRiMWMxZDMyYTFmYmIwMjdkNGVmYzUzMTllNDRlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUyOGZhMjJjMjVhYmVlYmUwMjUwOTg5YzZhM2VmOTYyMmVhYmY5YTczOWY5OTY5ZDAyMjYzNDZiMTY0Nzc4ZCJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L4199-L4208",
+          "version": "repo-lines-v1:sha256:24f0f919a2dc32318e34b8f3cfe465505995a4993ee851b3a0157b8621173624:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYTdhYmIxNDUyZWM4NGE1ZDhlYmU1MzI4YTAzNDMxMTcwNWI4NWI1Nzc0NWE1ZjIwYjU2NmJiYWFjYWNlN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMDJhNTk0OTgwNjlhMWJiMGIwNzcwYzNiNTUyMjNmNmQ0NTFiMDQ0MmUyN2EyZGI3ODdlMzJiODFlNjVjNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MzI1YWY3NDIwNGY5MTNkN2ZkOGYxMmViZGRiOTIzYTYwZjJiMDEwNWExZmJhNjc2M2E5NDk0ZDIzZjJlMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0525e79a1b2c41f1a22b262157ee847c",
+      "statement": "取消与失败映射成面板与 toast 的规则并不对称：正常退出是 `Some(N)` + 真实 stderr + 「退出码 N」；被取消是 `None` + 中文 `已取消`（stdout 被丢弃）+「中断」；起不来/runtime 失败是 `None` + `std::io::Error::to_string()`（英文 OS 文案）+「中断」。因此「中断」把「被 SIGKILL」和「压根没跑起来」混在一起，区分只能看 stderr。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1720-L1725",
+          "version": "repo-lines-v1:sha256:d695348f538dbbfc955b1f44f01ed049656f4e89538805fd27e25e18dd52f7c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTUxMTE3ZDIxNzQ3N2EzZDA1MmM4MWMwNTE5OWM2NDE4YjMwMzJmOWRiZTYxYzY0ZjU0ZTBhYTdhNmQxOGJmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE5Y2RhZTU1N2FiMmFjZjI0Mjc5YTU0MjFlYmFhY2YxM2E4ODZkN2RjY2U2YWYzZGYzYWNiMWJkZjVkNzkxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2NlODk3NDA1NzNiM2MxNmIyNTYxNTI3Y2VmMWJjODM4NjRjZGMzNDliZjBmOWQxNDYxNjEzYmVkNGJlZDAyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ0YmNiMzUwZTcwNGEyMDFiMjhlZDZjZmM3YmZlNzVkNzE4MDUwNzBhMWNiOGNmYTQ2MThjYTQ0ODI4M2NiZCJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L5345-L5352",
+          "version": "repo-lines-v1:sha256:7c972914f8492135ce3ed99b98f8c5c53443c5dd5d5ebec46d12c1854f72e999:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjYjU4ZDJmNjIyNTk4NzM0ZWM1OTYzMDViODFiNjBjZGU2ODU0OTk5YWM4YmY4N2YxZWNkMjlkMzFlOWU3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRiMWE4YTQ0YzAzZWNlZjA2ZTNkNWZmYjNlZmU0Yjk2MmRiYzI5ZjY0MzY5ODRlZjBkMTMwZDlmYTkyNWQ4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzgwMTgwOTIwOTVhZWI4Y2M2YWRlNTA0YTU2ZWY0N2NmOWMxZTYxMGQ2ZTFlNDc5Y2Y4MDE0ZDg4NWJlMDIxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVmNjhkZWRlZDQ1NmY4MDkyZGQ2NjNhYjM0OWYyNGVjODBkMDEzZmE2MmM2ZWIwOGEyOWY2MjE2MGJkMDFhYiJ9"
+        },
+        {
+          "resource": "repo://src/shell.rs#L88-L99",
+          "version": "repo-lines-v1:sha256:b69c1db0e10caefe93df31514eb6c6d46c3091fafedbaa79a9ebc73b66c377ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGI4OGEwNWQ1YjUzODQ3NjAyMjliZTYwNTcyZmU2MmIxYzI5Y2RjNTdlZGI1ZTY5NTFkYWE0ZmQ0NmM4MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwNjhkYzJhYzhhMGRiOGRiYjk3ODczNDNmNjkzZmE3Yjk2ZjJkNjVhMGE1ZmM3YWY0ZWYwY2FjNmU5YTVlZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmOTM3NjMwMWI2MTNlMzZiNzY5Zjk2NTFmMGJjYmZhYzRmY2UyZTA0YzZlOGY4YmYyZDgwZjNkNGNhMjlkYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a3ba18f68aa40c09ead1516e87a901a",
+      "statement": "shell 作业没有任何超时机制：代码里不存在 deadline，长命令会一直跑，状态栏持续显示「已运行 Ns」；要加超时需在 `shell::spawn` 的 worker 里补与看门狗同形的计时线程，或在 `shell_poll` 里比较 `job.started.elapsed()`。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5153-L5160",
+          "version": "repo-lines-v1:sha256:1a4031898825d826bd41729831f74a7fe2bc74a377c78ffb9492f2c2c9098b9c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWViOWNmM2Q4MGI4ODMwOGFkYWRkOTUwYmUyODFjMjg2YmEzOGFiMDM1N2RmNTg0ODY2ZGNhYTQwMDA2ODMzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmMmZmNWZlZWM2MGY1ODdjOGZhZTRlODdmODA5YTY2MWNmZmVkNmI0N2FhZTVmNmQ2YTI2NTNhYTg5NTJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU1YjQ2MGM3MjYwZDEzNjVhZjkxNTRmNTdjOTdjODg3ZmFjYzlkZmMxZDRhYjU4NTEyYmU0NTA0MTgyOTBhMCJ9"
+        },
+        {
+          "resource": "repo://src/shell.rs#L47-L103",
+          "version": "repo-lines-v1:sha256:c6d435a1dbc178d65951a7906c12332baf141714fb0be48a99bdd16a77946a07:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNGM1OTY4OTlmYmZmNDljYjdkNWUwMmQwNGZmMmYyNjUyYzA2MWJhYTZmMTA2ZjllMDBiYmQxMDkzZGNlYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2Mzg3NTRlY2MyZjllZGVjNDA4Zjc4ZTRlNmExNWI1Y2VlNjYyNmM3ZDUxNjI4ZGI5MWU1MGE3ODA0MmUwMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkODRhY2Q3MmQ4ZDljOGRiNDdlY2NlMmJmODMwMDVlZjJmOGMyZGRhNWZlNjQwZTUzOGUzMGI0ZGZlZTE4MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1edb14928554797807c62acf8e4017b",
+      "statement": "两个历史各有容量常量与形状：命令行 `shell.rs` 的 `HISTORY_CAP = 200`、`lines: Vec<String>`、新条目追加到尾部、超限 `drain(..len-CAP)` 砍头部；打开方式 `open.rs` 的 `HISTORY_CAP = 50`、`entries: Vec<Entry { command, at }>`、新条目 `insert(0, ...)`、超限 `truncate(CAP)` 砍尾部。两者都只存 trim 后非空的行，重复执行只把条目挪到「最近」位置。",
+      "evidence": [
+        {
+          "resource": "repo://src/open.rs#L31-L41",
+          "version": "repo-lines-v1:sha256:e2c25c0cdbc6cdfc1ec30d12260a431ee33543a9a2b187af178a480177105f08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzOWY0MTdiYWUyOGJhY2RlNjZlNjY3MzdkNDYzYWFkMTQxZmNhYmY1OTEyNDk2N2RkYzBkMjEwNTU2ZjU5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzZTRiZGM2M2MzYjA0NmYwMDI2NzQwYmQ1MTU1NTU1OGI4MWFhMTIwOWJiYmYzZTRiMWM4MjJlOTkyZGU2YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxYjQzNzc5MDZiYTdjNGE5MDgzZDc2ODJhMzMyMjY1NzU2MGViNjJiNGRmZDQzZDkzNTU1YzQ5ZDBkNGY5ZjcifQ"
+        },
+        {
+          "resource": "repo://src/open.rs#L9-L9",
+          "version": "repo-lines-v1:sha256:0ff654154cf71bb9d4b5ed1c6a8304e2e95b6c42fa3127559b27c0beedf38efd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmNjU0MTU0Y2Y3MWJiOWQ0YjVlZDFjNmE4MzA0ZTJlOTViNmM0MmZhMzEyNzU1OWIyN2MwYmVlZGYzOGVmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmNjU0MTU0Y2Y3MWJiOWQ0YjVlZDFjNmE4MzA0ZTJlOTViNmM0MmZhMzEyNzU1OWIyN2MwYmVlZGYzOGVmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzY5NGNhNjcxNTE0MTQ4ZDM0OTdmNWUxNzBkMDNlM2QwMGNlNmY1ODc4ZmE5ZDM2ZjQxNDNiZmY2NDczMjc4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM1MTJlZTQyZGM4MWI4ZWQ3MDVkN2VmMTMxZTQ2ZDZjZmQ2YmM0MmU3ZGE5MjMxZDYyNDM0OTUyZDE4OWRlNiJ9"
+        },
+        {
+          "resource": "repo://src/shell.rs#L10-L10",
+          "version": "repo-lines-v1:sha256:c58aab3b3df270d32e6b46289833308efd13daa76edbc5436bc06a6971c5180f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU4YWFiM2IzZGYyNzBkMzJlNmI0NjI4OTgzMzMwOGVmZDEzZGFhNzZlZGJjNTQzNmJjMDZhNjk3MWM1MTgwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU4YWFiM2IzZGYyNzBkMzJlNmI0NjI4OTgzMzMwOGVmZDEzZGFhNzZlZGJjNTQzNmJjMDZhNjk3MWM1MTgwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM2MzViZjlkYWNiNzllNGEyY2VhZDE1YmI4OTRlOTExNDI4NzljODVkYjVmOGM0MTZmMmE2OGZmNDU0OGM0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQzZjU3ZDIwNmUwNmE5NmQxNGE5MzEyZDk5NjY5MTk5MGFhNzZhMTZjYWEzZDViNzA4YzllMmJmNTZkY2NiYiJ9"
+        },
+        {
+          "resource": "repo://src/shell.rs#L120-L131",
+          "version": "repo-lines-v1:sha256:ac3a2ca8ec9051993c68e0ca9b235b1c071294bd7663fdd11337cac6593f5c82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMWE4YWU2MzM5YWQxNjljYWMzZTY3MjU1N2Q1MmNjOWI0ZDhlNGI2ZjQ4NWNmODQ2NTYxNDMwOTUyYjk1ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzZTRiZGM2M2MzYjA0NmYwMDI2NzQwYmQ1MTU1NTU1OGI4MWFhMTIwOWJiYmYzZTRiMWM4MjJlOTkyZGU2YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNGRlMTAzOTgyZTljMGNiNmFiNTg4Mjc4YTYwNzYwZDViNDJiZGUyNzJmYjU4MmNhNDg1NjYzNWM1ZGQyNGQifQ"
+        },
+        {
+          "resource": "repo://src/shell.rs#L174-L190",
+          "version": "repo-lines-v1:sha256:1c728d78f5f8b828b76b0dd893954e41b25059b3c1691835f984348edd47856c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYzQzMDlkZWQzNDJkNTMzNGZmZDBmMGUyNzFlNzM0ZjQ2MzVmYWY5NDNlNDA3YWMyNzk2NWFjYTFjOWVmNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MWNiMzA0NjRiNDMzODE2N2MzZjQ2YzQ0ZWZkMDVmYjg1ODE0ZmY1NTg0NmE3MDQyZTEyMTkxYWY4NWZkZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fef494e24bf4f929fbc09a63f69d01e",
+      "statement": "历史文件位置由 `Config::state(name)` 决定（测试钩子 STATE_DIR 优先，否则 `$XDG_DATA_HOME/crabhop/<name>`，再否则 `$HOME/.local/share/crabhop/<name>`），对应 `shell-history.toml` 与 `open-history.toml`；`save()` 与 `load()` 都是尽力而为——拿不到路径、`Config::ensure` 失败（0o700 递归建目录）、序列化或写入失败一律静默降级，不打断操作。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L113-L124",
+          "version": "repo-lines-v1:sha256:15147791cdbdaa824570778430f7cd0bc921545cc1cb4e25dbe16ea941d16407:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzODdlNDUwMWUyNDY0NDk5Y2QzZDJhYzRmNjkwODRlNzg5YjU2ZGYwMmMyMTFjNGQwMjIyN2E2NzI2MWE1NzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZTc3ZTY4OGVlOGI3YzIxZTZhNDFkNjljMjA1NDJmZTYxNmNhOWZjZTdmMWRjYTYzNzdlZWI1ODI1MWJmYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOWU2MjAzZjA0YzAxNTI5OTliY2UyODY5ZWY2YzYwM2ZhMDZmOWI0ZjNhODE1OWZjMGE5NjhlYTk4ODQxMzcifQ"
+        },
+        {
+          "resource": "repo://src/config.rs#L73-L82",
+          "version": "repo-lines-v1:sha256:bda5d16816aef14dcdd1eda873f5e62ae1723f245770e7ce50a85ac57fe8110c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YjJmZGQ3NjBkMDgyZjlhYWYxMDRhY2UwYjJmNTIxNDliMDVhYmU4OTgxNjNiNjM2NWY3MjRjYmI1ZTdjMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ODFjNzZmZTE3MmEzZTI3NTllMjNjYWQyYTlmMDJmMmFlMDhjZTk0ZDdlODExMmY1YTM4M2MyMGQ1ZTljMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMTlkOWU2NWQ5ZjQ3MGIxMWIyYjE3YzdiMTU4YWVhYjFiZmY5Njk3NDBiNWRjYTgxMTU0YmJiZmYzMTI2N2EifQ"
+        },
+        {
+          "resource": "repo://src/open.rs#L24-L54",
+          "version": "repo-lines-v1:sha256:fa0e7dfbdae8c4bbdbb1b6e1d677366b41febced8ea3663eedc4a29662cf51aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxOWZhNDhlNzBkZTM2MmYwMmQ1YzkwMmNlOGZkNzk5ZWZkZDczMmNhYWIzZmJlOWQ0YmJmNWI0NjEzZDJiMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZDE0NDBlMWMyM2JiZmY1M2JkOWFkZmI3NDI2Mjg4N2QwNWUwMzgxZGQ3MzAyOWYwZDcyMzk1MGIzYzI5MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ZDAzOTQzOTM0ZDQ2ZGJhM2U0ZmM2NDgyZTg4MGJiZGFmNDU3YjI0MzY0OTk0YmI1NjI4NWI5MjYyNjllOTYifQ"
+        },
+        {
+          "resource": "repo://src/shell.rs#L113-L145",
+          "version": "repo-lines-v1:sha256:d4d4b39635bfa802189cdd578411abcba7c678b0439715f70931f953382efdb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxOWZhNDhlNzBkZTM2MmYwMmQ1YzkwMmNlOGZkNzk5ZWZkZDczMmNhYWIzZmJlOWQ0YmJmNWI0NjEzZDJiMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZDE0NDBlMWMyM2JiZmY1M2JkOWFkZmI3NDI2Mjg4N2QwNWUwMzgxZGQ3MzAyOWYwZDcyMzk1MGIzYzI5MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8a6247c43fb42aa83dd4365626eaf37",
+      "statement": "历史是「记录 → 立即 save」而非退出时批量落盘：`shell_run` 与 `openwith_submit` 都在提交那一刻写文件，因此异常退出最多丢最后一条。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1704-L1711",
+          "version": "repo-lines-v1:sha256:2ce85c882c012e13959f69babb4b694f36be60eec553cb2b907a908ce20b8c65:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA4NzVjNDZhN2U5ZDY1OWIwOWM4NWU0YTJhZWEwOTg0ZjBhODBhMTM2YjZjOWIxMzllMDc1ZTVjNDkxMzdiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmMmZmNWZlZWM2MGY1ODdjOGZhZTRlODdmODA5YTY2MWNmZmVkNmI0N2FhZTVmNmQ2YTI2NTNhYTg5NTJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQyODZhZjliZGEyYmNlOTE1ZWUzYTBlZmE5YTk3ODcyZTRiNzU1N2M0MTYwMTUwZWVjMTcwNTg5MGQ3MmViZSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L2238-L2244",
+          "version": "repo-lines-v1:sha256:5f03cb9cd3eb6930ff08559681922ccb9729364f7bd798031aaa00e4cb87e7b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY1MjY1MGQxY2ZmYTQwMGRmNWJkMjBiNmNmOGYwNTE5YWFkMTQzOTg3NjU1MGNjNWVkNzE4N2M1Y2I4NmU3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk4NWM5MWM4OGVkZTZiMzQxZmEyZWQ5OWRkYjgxZTliODIwZDQ5NDI4OGE0YjI2ZjU4YjI5MWVmMDFhMTgzMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c048af391184e5a97ca74db3c1a8f8f",
+      "statement": "`App::busy()` 是一条有优先级的链：shell `job` 排第一，其后才是 trash_job、pack、tasks 与目录加载骨架屏。命中 shell 分支时返回 `fraction: None` 的 Progress，`status_bar` 因此画一条固定 0.45 填充的占位条，标签取 `rate`（shell 为 None）否则 `title`，显示为「命令 … 已运行 Ns」。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5089-L5099",
+          "version": "repo-lines-v1:sha256:6a6bb74473f95af7765851d1dbec42389c08240ee385974f9ce2f345fd429d6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzOTEwZmJhOTcwZmNiYzFmNGRkOWEyODMzMTBhZGJmZDNiZTJlZGJmMWEwODc0ZDJmNDEyNTc2NzNlZmI5YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZWQ0NTlhNWVmM2FhMDgxYTM1OWQyNTQ5ZTE1NDZiNDI1Y2NlNDZjZjZkZjE0YWYyODkyODVhNzU2YWRkYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExNzU1ZTVkYWVlYmY1OGI5MDYyODk1MDkzZTg5MDg4ZGIyNDc0ZjQ0N2UxYTA3MjM4ZmVjN2M5MTY5NWFkNjUifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L5153-L5183",
+          "version": "repo-lines-v1:sha256:e393fd34ccf90cf3d41dfbce72a58d894923a2ca68c01be40ee2a83924d10e4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYjljZjNkODBiODgzMDhhZGFkZDk1MGJlMjgxYzI4NmJhMzhhYjAzNTdkZjU4NDg2NmRjYWE0MDAwNjgzM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNDJlMWIxNWJiYWJmZmQ0Yjc3NTQ3YzEzNzdlZTg4NjE5MmE0NjRlZGFjY2U3OWUzMTU3N2Q0NGNjM2Q4ZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26da75cbbff340db9fe4659b9156ac5a",
+      "statement": "扩展这一块的可注入 seam 有四处：`complete.rs` 的补全引擎（新面板复用 `token_start` + `paths` + `Completions`，cap 由调用点给，新增候选来源应在外层拼而非塞进 `paths`）；`Config::state` + `state_dir_for_tests`（`OnceLock`，进程内只能设一次，多历史需共用同一临时目录）；`App` 上「一对 mpsc 通道 + `_dry` 开关 + `_for_tests` 取值方法」的模式（`open_failed`、`open_log`/`open_dry`、`terminal_log`/`terminal_dry`、`menu_note`）；以及 `shell.rs`/`complete.rs`/`open.rs` 的纯函数级单测锚点。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1050-L1080",
+          "version": "repo-lines-v1:sha256:8698632cbd39b2a2b3a43dd3a8c67e17724b7659e61c48392efe1a0efa9c3d7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDA0OTQ0MjNkYTRjMzU4NWU3MjcyZThjZTVmODg1ZGE4YTc5NmQxMzA2MzljOTYxYmRlZGNhMzZmYTYyYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkODNjZGM5OTUwNWMwNGJkNjU3MzAwZmZjODJlOTAwM2QwNzA1YTczM2E0ZWMwYjUzZDA1OTIwMmMxNTA3YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMTVlODZjZGYyMzFlNTgwZTRkMzJjZmI3Zjg0ODAyMWM1NmU1ZDJjMGFiNTgxYmU5NDJjYTVmNjg2ZWM1OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ODViMzg3YjJmYjYwZWQxMTljNGRlMWM5NTUzOTRlNzkwNjJmZWFiNzJjNDlkM2ZiNTRhYjg5ZjlmYjFkMGQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L390-L400",
+          "version": "repo-lines-v1:sha256:d26c7869cd906db135b50b20ae5e4de019280180021be8228c80f18d1958f8c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MzFhMGVmZTBlNGI4MWI5NTU0ZDM4NWU2OWM3MGFmYzhmNWJjZTA1ZDg4YTAzZjQzMWFkZGU3NzM1YjdhOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MDljN2M5MTA0NTYyN2E3OWUxZWIxNzc4M2Y4YWNjM2NhZTgxYWRlMjE3NjA2MDQ3ZjA3MTNkNzZhZDk5M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1N2JmZWQ0Yjc1OTI3YWY4YWFiNGIxZDkzZGZjNGYzMmI5MTAzMGRmZjYxNzEzZDQ2YjcwNzljZTBlYTNiYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4MzUzMDM5YTE4NmZmYTAzZDcyNTUxNWM1ZjEyMzBlNmNlYjNjYjFiY2M2ZmY2MDg5NGQzNjgyMDgzNzg0OGUifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7554-L7602",
+          "version": "repo-lines-v1:sha256:5eaaacfc903e8e1d85d517617f5fa709a7fb8cde30d9b8ddbc4b175b0906e1cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NDNlNTZkMmY2YjAwMWU4MDcwOTZjYjI0YzNjZTEzZTNhZDAyZmE5ZTgzNjIyYjQzNGRjMTYyZGI5OGNjNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZDBkZjg5MGVlOTk4Mzk0OTljZTkxZjE3OTJiODAzMDE4OTA2ZGIyMjU4NTNkZWY4YWJlN2E3YmI1MmQxMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyOWJmYjIxOTc3NGVlMTI1MDE3NDdjMzE3NDYxZDI1MTc0NTY0OTI4ZGEyNzEzMDEzYmMxNDkyMTdlZDYyNzUifQ"
+        },
+        {
+          "resource": "repo://src/config.rs#L155-L160",
+          "version": "repo-lines-v1:sha256:1c2091f4c4befa70c64a7fe6bac9dd51c06987a62ec1f2cecdfe360b9260aa72:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFjMGIyMmEyZTQwYzVhZThmZGU3OTFmN2ViODQ1MWVmZWEzMzQ1N2FhYjQ0YWQ1NzVkZjNiMjBhZjBhNWYwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZkNjJhMGRlM2EzYWM0OGZmNmVhZTg5ZGEzZWEwMGM2ZGRlNmQzOThiNTAxNTJhZDQwMzk2NmMyZmMzNzZiYyJ9"
+        },
+        {
+          "resource": "repo://src/harness.rs#L3114-L3118",
+          "version": "repo-lines-v1:sha256:848e68ac897966b37db65fa2ee56c03b6bb6bb5b155a53c9c1c33b6ea6c39496:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZjY2E4N2IzMzExMTdlMzZhMzEzZGExNjkzYmFhOTMzZTA2NjkyNDQ4NjA2MTUzNjljNjE1ZGVjNGZkYTBkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ3ODYzMzA2ZDFmNTk3OTU1MzgzZjdmZTFmYjFlMDFhMmExMzQzMGI1ZDhjYWJlYTdmMzZiZDJlYWMyZGIzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA4MmFmYzNlMWQyZjQ4NjQwMDgwNmFlNWUwNDhkZDZhNjk0NGI4ZDkwMTE4Mjg2ZTBhODczOWUyNjNiMjM0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJlYmM4MzFkNGMwN2JhZmQzYjI5ODBjYzE2NmY3N2JiY2RmYzFkNTYxYTRlYjMxN2FhMDAxMzMxYzRlZTE3YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed4294a9c976449ab8a511fef0ebff30",
+      "statement": "`Action::Shell` 没有任何 harness 级测试：命令行面板（`cmdline_keys` / `cmdline_complete` / `cmdline_recall`）与 Output 面板的绘制只被单测的零件覆盖，UI 级联调需要照打开方式面板的写法（dry-run 开关 + `rehearse` + 轮询 `replay_done_for_tests`）自建。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3878-L3919",
+          "version": "repo-lines-v1:sha256:160574bd9d4155f05b4b0684ed400a2ed137eada430995af5e309fadb0d502df:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3Njc5MzhhM2Y4MTliYWNjNTdmZTU3N2Q5NjBjYzA5ODEyNmVlMDkwNjhiNTAwNDYzYjJiYTAwZGFkY2FjNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNGFjOWU2MGQzMGY3ZGM2OGRhODAxZmJmMmRkMjUzMmE5ZjBhMTVlZmZmYjkzMTYzOWZmZTBlNThjODAxYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzNkYzQyYjg5NzRmMTMzNGZjNjdmNDIxOGM4YjliYjY4OGI4NmFlMzk3ZDJlNDllOTFlODUyOTVlYmQwNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3Njg5NDZlM2IzNWM4Y2RlMjk3ZTYwOGE3OTllOTczN2YzM2MxNTM0MTBkMzY1ZmEzNmJlZjc3NmFlYzY3NDAifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7554-L7568",
+          "version": "repo-lines-v1:sha256:1f54815a08e9264f8c1dd986ea89343dde52b34249103f2232b8a191212fa8e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NDNlNTZkMmY2YjAwMWU4MDcwOTZjYjI0YzNjZTEzZTNhZDAyZmE5ZTgzNjIyYjQzNGRjMTYyZGI5OGNjNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhODRmMDgwNTc4ODk3ZmRlZGUwNjQzOGI0ZDlmOWUxNjU3ODU3MTFjNjlkMjBlMTQzYjRiMTY2MGUzNDY5MWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZDBkZjg5MGVlOTk4Mzk0OTljZTkxZjE3OTJiODAzMDE4OTA2ZGIyMjU4NTNkZWY4YWJlN2E3YmI1MmQxMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwNTMwNzZlNWJhOTRhM2FhNDQ0NzdkMGZlZmMxZDNjYTBkYzYzMjYzNjM4ZDY5ODQwODM1OTFmNGM1OTRlOGYifQ"
+        },
+        {
+          "resource": "repo://src/harness.rs#L1349-L1390",
+          "version": "repo-lines-v1:sha256:155970833898bb2fc1e8fe51cd1ff58e31b57af5591f8060379d07abd2257aa4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4OTE4Zjg5NGQ4ZTgwMDMyODc1ZWVmYjc3NzkyNDk5MjZmODE2OWZiYjYzZDUwNjJiMTM2NjY4NWFlN2RmMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTU2OWY0N2ExMTMyNjFiZDlkNzg2OGE0MTM5NmQ3ODQzN2VlOTE2MDNkOTAyNDMyYjM4YjM2YTMzOWQ1MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmOWFkNDYzYmU3MWM1ZjQyMDk0NmFmYmYwN2QwZmU5ZjVmMTFkYTgyZjFlOTQ5MDNjYzMzOTVkOGMxYTBiMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0Nzc5NjY5YzBlZGNjZWNiMGQxZDMwNjU2Zjk4N2Y4MWRjY2FlNWJjNmMzY2VhMzI3ZGViMjU5ZGNjNmZiNDAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-08T09:22:58.504Z"
+  }
+}

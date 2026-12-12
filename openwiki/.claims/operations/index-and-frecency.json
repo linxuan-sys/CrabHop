@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8a260967bda2f3bf247baf130de33cfe1fc7f2b1614305fc651257a5d7d10a89",
+  "claims": [
+    {
+      "id": "claim_22dbda4910e04e568ba530f1549e1253",
+      "statement": "书签以路径为索引、以名字为身份：Bookmarks::add 按 path 去重并返回已有条目（含原名字），而 get/remove 按 name 查找与删除，名字来自 path 的 file_name。",
+      "evidence": [
+        {
+          "resource": "repo://src/book.rs#L41-L63",
+          "version": "repo-lines-v1:sha256:6505f89e2d41df8626586a251e41291aee5c86ba3d9ba1b127e163a47fae4e98:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZjI2NTU1NTBhYjAwZWM0NWE0OTVmOTY0ZWRkMDA3YWVlNzkwMjE4NzJkNDA0M2E4YjNkNWRmMjhiYzMyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQifQ"
+        },
+        {
+          "resource": "repo://src/book.rs#L67-L69",
+          "version": "repo-lines-v1:sha256:e2fbba06f24f22788308682f25fb1ebd8632496cd053ab6664decf439cf30ccf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmViMTIyMzYxNjAxZDBhY2ZkODIwMGNmMDBjMjM0ZDZlNTdlY2FkNmU4MTI1ZWYzZTMwNDc2YjgzYzI3ZjA5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZjNWQ4ZWM3ZDUzYTkxOTMzMjU2NjNkYzBlN2NiZmJkODNlODdkZjc3ZTFjOTY2YjY2NTdmZTY1Nzg0MGUwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2JjOThkNmIwZGM0OTJjNTAxNmRmMTA4MDVhM2E1NGViOWMxODRhNWE2MTM3ZTdmNGJlY2ZhMGMyMjA1NTBkMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb2aed8d298d4411a02f388d7a8ac16f",
+      "statement": "书签的加载与保存都是静默降级：读取失败、TOML 解析失败、取不到 state 目录、建目录失败、序列化或写入失败都退化为空表或本次不落盘，不向调用方报错。",
+      "evidence": [
+        {
+          "resource": "repo://src/book.rs#L21-L39",
+          "version": "repo-lines-v1:sha256:ef34d22f30a2c7a1b1805a91faef3e980a216c00fc5f8882bd96e8cd90ba57e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxOWZhNDhlNzBkZTM2MmYwMmQ1YzkwMmNlOGZkNzk5ZWZkZDczMmNhYWIzZmJlOWQ0YmJmNWI0NjEzZDJiMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzY2VmYmNhYzk0MTBmMTc2ZWQxNjJjZmNjYzJkOWQ0ZjM5ZmFhMjY5YjQzM2M3MmUxMzhkNTdmYjAyZDZlYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNjViNzM0NzBlZWFhZWE5M2ZkOGMzYjlhYWExOWU0Yjk1ZTlkY2Y5ZTYzMTg2MzQyZjlkMDI3NTU4OWU1MTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7e5414442f74fd883f5ed0ea419453c",
+      "statement": "frecency 打分用 14 天半衰期：decay(score, age) = score * 0.5^(age/HALF_LIFE)，HALF_LIFE = 14*24*3600 秒，因此一个半衰期后分数精确减半、两个半衰期后减到四分之一。",
+      "evidence": [
+        {
+          "resource": "repo://src/frecency.rs#L100-L102",
+          "version": "repo-lines-v1:sha256:4b0dd03211f9db55fb515982edd9c2205dc65e3059c0f772659755b4438e3cbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlYWY4ZDY2YzhkYWViMzBiMGFlYWIzNzIwN2MzN2UzNmE0YzA4OGE4MWIyZjg0MTgzZGU2ZjU5YmI2MzExZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2YyMjNkOTRjMWY4ZjZjNGNhMmIwY2JhZjA4MjZlMzY1NmNiNDBhY2E1ODBmYWViZjRhZWE4NmRkM2UxNmNhNCJ9"
+        },
+        {
+          "resource": "repo://src/frecency.rs#L8-L8",
+          "version": "repo-lines-v1:sha256:58dc09f2860229aa5b09cdb3fa1ad4a00e2c28785606d54b1e01bc1f47e02b7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThkYzA5ZjI4NjAyMjlhYTViMDljZGIzZmExYWQ0YTAwZTJjMjg3ODU2MDZkNTRiMWUwMWJjMWY0N2UwMmI3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThkYzA5ZjI4NjAyMjlhYTViMDljZGIzZmExYWQ0YTAwZTJjMjg3ODU2MDZkNTRiMWUwMWJjMWY0N2UwMmI3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM2MzViZjlkYWNiNzllNGEyY2VhZDE1YmI4OTRlOTExNDI4NzljODVkYjVmOGM0MTZmMmE2OGZmNDU0OGM0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFjZjBhMDAwMjM0ODFmNzk2ODNmYTY3MTA3NTIxYmNjMjFkZjgxNDcwNmVlZTJjZjcyNjllMjgwY2Y2NmU4YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fb19ca0daa04ad3b53b56b287b015f5",
+      "statement": "Frecency::visit 对已有条目做 score = decay(score, now-last) + 1.0 并把 last 推到 now，对新路径插入 score 1.0；条目数超过 CAP = 500 时立刻 demote，按衰减后分数升序排序并 drain 掉最弱的尾部（被砍掉的路径下次访问从 1.0 重新开始）。",
+      "evidence": [
+        {
+          "resource": "repo://src/frecency.rs#L48-L60",
+          "version": "repo-lines-v1:sha256:4de2f6feb5d18662d901c2291b76a933060d52fa665180ffd1c96c292186860c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYTQ0MmFlMWJhZmMwZGQ2ZTY0ZTg2YjM5YWMwY2JkNjhlMWNlYjRjMWQ5YWM1NzVmODM4MDE0YjYzM2E5NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NTZjZDJjOGQ2NTg3MDRhZmJhYWRlNDkxOGU0OTBhYTVmM2FhMDM3OWViODMxOGM4M2M1ZTYyOWUxZmQ3MzgifQ"
+        },
+        {
+          "resource": "repo://src/frecency.rs#L9-L9",
+          "version": "repo-lines-v1:sha256:a9afedaedc680b9ea4c50602244b264f79f9980183bdcc72c28875bac7cdf7b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTlhZmVkYWVkYzY4MGI5ZWE0YzUwNjAyMjQ0YjI2NGY3OWY5OTgwMTgzYmRjYzcyYzI4ODc1YmFjN2NkZjdiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTlhZmVkYWVkYzY4MGI5ZWE0YzUwNjAyMjQ0YjI2NGY3OWY5OTgwMTgzYmRjYzcyYzI4ODc1YmFjN2NkZjdiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc4NDQ5ODgzYzc5ZTljOTY1ZDI4NjM3M2NjYzQwZDQwZWFhZjVmZGIyNTIzYTFhYmFkMDNkZWM5MTUzMzkwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM1MTJlZTQyZGM4MWI4ZWQ3MDVkN2VmMTMxZTQ2ZDZjZmQ2YmM0MmU3ZGE5MjMxZDYyNDM0OTUyZDE4OWRlNiJ9"
+        },
+        {
+          "resource": "repo://src/frecency.rs#L93-L98",
+          "version": "repo-lines-v1:sha256:278099b9e568578d4c58047bb5d26d3d48f7a8bd7124a7a8201b96c48edae480:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUxOGEwYjUwMmYyNjJlYWRhYzUwYmQxZTI0MjhiODY2OWM1YWI5MjA3ZGJkN2U0OWM2OTA4YTFhYzE3ZTgwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZThjMTJiZDk5OWQ1MDZiMWI2MTBmYWU0ZWE4MDViZGJiNTNkNWNkODIzNDNlOWZiZGVjNDU5NmZhN2Q5Mjg4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZmNGU5NWYwNGNiYjY0ZDA3M2YwYzQzYTEyODUwNjhmZDE4YzdhNzMyMjQ0YjhlMjNmN2RiM2ZlYzk1ZDc2ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca449385cd6c4d32887ecc2da1474276",
+      "statement": "磁盘上存的是原始 score 与 last，衰减只在读的时候现算：ranked 返回按 decay(score, now-last) 降序截断的路径与分数，recent 按 last 降序截断，两者都不修改自身，因此反复打开面板不会累积衰减。",
+      "evidence": [
+        {
+          "resource": "repo://src/frecency.rs#L73-L91",
+          "version": "repo-lines-v1:sha256:38e44ef4465e1b8389b80b972cfc0dd6dae304faef33b4bfd0ce9af2eb0b74f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZmYxMDZiNzBlODgxNWRjNDM4M2M4ZTU1MGJhMTEyYmJkZmVlNjNkN2NhMTc3YzFiZTJkNzg0NTVlZjdiMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMjkwZDJiMGIxZjk0NjFhODMwY2JjNmY1ZGM2ZDQ2NzE0MjI0NWYyM2ZiMTQ5NTVkMTA0YTgzNjM5NDg5MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZGU0MzZjYjA5ZjY3M2ZjZDU1MDRmMWQwZGQ2NGJmNjQ0M2Y4NjIyOWQyN2RhZTU0Y2I2NzlmOGIzMTU3YjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce77b5f25e5743c99a44eee4876e6f94",
+      "statement": "Frecency::remove 按路径移除并返回被移除的 Entry，put 先 retain 掉同路径条目再 push，因此撤销删除能把原始 score 与 last 一字不差地放回去且不留副本。",
+      "evidence": [
+        {
+          "resource": "repo://src/frecency.rs#L127-L141",
+          "version": "repo-lines-v1:sha256:5a716d6ec02b555e678f5d6f7f31ffddeae8490248c186b6dc2b2bea7f8ade42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZDkxYzk2OTUxZjliZTRkZWE1ZDQwMTNkMzA2MjJhY2Y1MWIzNGQ0ZDVhMmM4MmUyYmYzYTcwYjQxYWZlM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5Y2Y0OTdlYjA0ZGYzMDAwMjgxOTlkMzEwOTQyMWRhYjk5N2JiYWU4ZDcxY2M4YTdiMmU2NDM3N2U3ZTcxMjYifQ"
+        },
+        {
+          "resource": "repo://src/frecency.rs#L62-L71",
+          "version": "repo-lines-v1:sha256:eb33f77858216c0e43a6c2c78705251f3664509c00c1ebbd665717a7e4b51759:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTFhNWNlMzVmOTQ5Yjg4OTI4Zjg5MWQ0YjUzMTNhZGFmZjUxNDM1MTU1MDRhZjc1YzY4NjYwYzllNGNlZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllZjVjOWVmMzI4NTBjODEyYTQ2NzlmODViZDdjZjY2NDVhMjY2YmNhMWFmNzRjODc5YjE2NWUzMTg5NWNmZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9db7ce94f49429aaf6230e1fce90a39",
+      "statement": "App::frame 每帧比较 self.visited 与当前标签页目录，只有目录发生变化时才调用 frecency.visit 并立刻 frecency_save，所以任何进入过的目录都会自动进入 frecency 而同一目录在一次停留中只记一次。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L7323-L7327",
+          "version": "repo-lines-v1:sha256:0d7bacf59b513ea41b185a32a7cd5eecaf75010ee65f654468f461bcbf5c2abf:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkZTQ2YTc5NWY2OTNlNzg0OTUxZWZkMjg3MzZjZTlmODk3MzczOGQ1ZjVlMDQ4ZjUyNmJiNGVhMThkZDJkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYThiZWJmMWZjNzQ2MWRjNmY2N2E3ZjcyNTAxYzJjMTczNzE3MjdiNmM0ZDk2MDY5OWVlMDc5OTE4ZjZjYTVlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWJjMTc5YThmMGUxNzJiOTJlOTU0ZDBlNTJiNmZlODYzMDA1MjI0YzM3MjQyMjY4ZWQ1NTYwMmE3OTE5N2ZhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgwZWQxYTQyNjkxYzY3NjJlY2MwNWUxOGEyM2ExYzdkZWE4ODBiMzA3ZGFiYWU4MDhkMmIxMTdlMWU0ZThjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d83e8453b87e4df8aa7c23efae6933cd",
+      "statement": "索引面板的行列表由纯函数 index_rows 拼装：先全部书签（zone 索引、payload 为书签名、broken 标记路径不存在），再取 ranked 前 12 条进 zone 高频、recent 前 12 条进 zone 最近，后两区用同一个 HashSet 跳过已被前面占用过的路径，因此同一路径在面板上只出现一行且去重方向是单向的（书签优先于高频，高频优先于最近）。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L6790-L6843",
+          "version": "repo-lines-v1:sha256:bf65651897e90c513f8f76810e1d96941d4e39c7ddef590efbd10e6a2d82fd37:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMDVmOGMyNTI0NzA5ZTIzYjA0ZWUyODVlOWE3MWVlYmRlMWRjYWMzY2YxNmNlZTEyNjRiZDkyNDFkNmViZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2ZTFiODgyY2YwYWUwYjFhM2U4NzA5NzU0ZDgxOWU5NWMwZDc2MjYxYjg0MDhlZjNmMWNjOGEyYjI2ZDU4YzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkOWI3NGY1YWQ3ODgxMDVhMWQ3MGUyZWZjZjAwYWIyY2I5YjdlZmQ2MGRkOWU3MzIyY2I4NGE0OTU3NjMzZWYifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7829-L7856",
+          "version": "repo-lines-v1:sha256:d8591fd06bdca40369a93935b434e3955d2aa9a2f9e3b4c2167d4c78e86c0e76:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjMzNkYjFkZGFiZDllMzQxM2M3ZjA0ZjViYzhmODMyZWUxZWFmYjc5YzMxZWQxNWVhNGY0YWEwMTMyYTk2NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZTNlY2Y0OGNmMDBmNDRiOWU2MjdjZDk4MzY4ZjA4OWNjNTFlNTNkMjYxYjI4OTgyZjMxODIzOGQzZjk3ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMWJiN2FmYjdjN2FjMTYxN2QwMGYyOGM0MWEwZmE3YjdmNTdkZWIzYjk2Njk2N2RjMDNiOTI1ZTQyMjhiZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiYzNkNmMxOWE3Y2FlMDU3NGFmODU4MzI1NmY3MWFiYWM2MjBiODcyY2Y5NDA1YzA0NTFlMmI1NGMwZTM3YzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98c8ca9de75941acb3f6b1b4bc94b965",
+      "statement": "index_save（Ctrl+S）把输入框文本与当前目录交给 query_enter 判定：Go(path) 保存该路径（可以是文件，go 会 reveal 它），Missing(path) 只写行内提示并返回而不保存，Selection（空串或纯搜索词）退回当前标签页目录，随后 bookmarks.save、带 Undo::BookmarkSave 的 toast 与 fuzzy_rebuild 依次发生。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3114-L3166",
+          "version": "repo-lines-v1:sha256:ab0577f1e229146a8a7574cb085b6d41350a3f8c9f45ef50916bc223455a986b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwODVhNWM5ZGY4Y2Q3YzY4OTY3N2MyODQ0MTUyMDEzODY1NmQwZGRkNTA0YWFkNGYzNjY1ZTc3Y2U3OThlOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNjJlZDAzOTZlZWRiMjdmMTMzMDQxZTkzZGMwOWFjMTMzN2UxMGFjZDU5YjBmMmI4OTBlMjNkZjYyYzAyMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3Yzk1Y2E0N2M0MmJmMWM4ZTRlZDEwOTZhY2Q3OTkwZGUxZWUxNWQ4NDM4MTczYWVkOWMzY2VmZDk5NTdhYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3ZGRhMjAyNDI4NTk3MzBiMTkwNTRlNzM4ZDFhYTg0YWM4YTZjZTExNjk3MjkyZmRmOGVjNGVhNWU1NGU0YTQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L3163-L3191",
+          "version": "repo-lines-v1:sha256:6852fadbee255c5f31c513f9afe0347600290ec4b1a2e197e794f3d4e45aa892:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MmEzZDU3NDg2OTQ2YzE4MzU5NTI1YjA2YTcwMzA0YzI4ZDNiMjNjN2UzNDA0MjMxNmU4ZGM1NmZhNTkyNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMTUwMDg0NzRlY2Y0NTU5ZDlmODMxNDllNzI2MmM3ZTNiYmQ0ZGExYmFkM2U4Y2FjMTdjZmMyYWZlYzg1YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZjRkOTBmODFkY2Y5OTVhZDE3Zjk2NDQ5NDIyY2YyMDFmNjI4ZTMzMDBmZTkzZjE2OWQ1MmFiNzE2MGUzZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_13e9920c9cd4417fac23b67e131a0b6d",
+      "statement": "index_delete（Del）按当前命中的 FuzzyPayload 分两支：Index(name) 按名字删书签并保存，记 Undo::BookmarkDelete{name, path}；Path(path) 按路径删 frecency 条目并保存，记 Undo::FrecencyDelete{path, score, last}；两支都经 note 把 Undo 推进撤销栈并挂到 toast 上，最后 fuzzy_rebuild 刷新面板。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2344-L2352",
+          "version": "repo-lines-v1:sha256:f080c8a90b00ebfbfc844c117a33fa02351384836e73e207e89a848bd2fc7f4c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjkwNTVjMzVjYTQzYjYyMzBlZjBhMmFjZmUwZjdmYjZiYjJlYTRhODU0ZGM3MzlkZjljN2U2YWY1MzA5NjhhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmMmZmNWZlZWM2MGY1ODdjOGZhZTRlODdmODA5YTY2MWNmZmVkNmI0N2FhZTVmNmQ2YTI2NTNhYTg5NTJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Q0MzY1OTdjY2M1OWM0MzcwZGM2ZGQ0YzdlNWM3N2IzNWZiYTI4OTMzNjI3M2UyYmUxOTgyZTczZWEwOTcwOSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L3128-L3161",
+          "version": "repo-lines-v1:sha256:88d9361a155e870055d8148258e764cbc6ce2c2241c71d1a6818094ea1545cdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NjAzNWNkNTI5OTBkODk0NjRkYjQwN2NhMTkxZjMyMjZlNDNlZDg1ODRhZjA5NDRhYWJlOWNmOGYwYTFiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyZTNkMTBjMjJkNmI2NmY2NmFlYzAxYzc4MjgwNzAyMDVjYTA2NDZkYzQ0Y2QwM2VhNDBlMDY3YzAyZmIyZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5e4fd08423d456889fe80bd555a734b",
+      "statement": "run_undo 的三条索引分支都以「改内存表 → 写回对应状态文件 → fuzzy_rebuild」的形状复原：BookmarkSave 删掉该书签，BookmarkDelete 用 put 放回名字与路径，FrecencyDelete 用 put 恢复原始 score 与 last。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2281-L2299",
+          "version": "repo-lines-v1:sha256:4107469fbf6a311deba2307e4a6af597e12d8bb5f995e1a6205623b6acd2c551:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMTE3MmM1NmIyZDgwNTcwYzUxOTEwYTZjM2E2MWZlZTQyNjA3MzM1ZjgzYThiNjdiMTRjYzg5ODhiOWQ2MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZmI4MGQ1ZDc0ZTE2NWZiZmVjZDExMDY5ZjFhMDE4Y2Q5ZDU4ZjY1YjAxM2RjZDIwNGM0MTA5YjkwY2E3ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzMmFkNzdhODdhMmZlY2Q2ZTY5NTdiNGU0Y2ViMWFhNDZkZmMyMmJhZWEwMzFmZGJjNGVhNzQ5MDJlOGNlODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_309d95080e5b4f3fb8c083df6d405889",
+      "statement": "query_enter 依次判定「看起来像路径（含 / 或以 ~ 或 . 开头）」「~ 能展开」「相对路径接 cwd」「词法折叠 . 与 .. 后用 symlink_metadata 判存在」，任一步不成立即返回 Selection（当作搜索词去打开高亮行）；折叠是纯词法的，不询问文件系统。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L7043-L7083",
+          "version": "repo-lines-v1:sha256:a345eeb860d37bc4c8ef712521bd27ca38232dbcf2fbf2985ad732a894c0a43c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MzhlZmM1MzMxODc3MjVmMjE0YzY5Yzc4MDhmYjkyNTA0ZjlkNzBiMmFjNTk5MTNhMTI1MWEzMTNhNDVhZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YjJhMGM0NDAxNjBhNTNkYTRkOTY1ZDA5N2JjNmMyYzU0YWJhOGFjNWQzM2JhMWIzODA2ODdjN2FkZGQzODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7994502a9fc48918e63df62f4663201",
+      "statement": "路径不存在时不弹 toast：fuzzy_enter 与 index_save 都写入 fuzzy.notice（文案「路径不存在：<显示路径>」）并直接返回——回车不跳转、Ctrl+S 不保存——该提示画在面板页脚、用 err 色、存活 NOTICE_ALIVE = 2 秒后自然消失。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3173-L3179",
+          "version": "repo-lines-v1:sha256:df875365747b2345ae085d2b1ecf4b3bf41d82e04dd6b0ace087de5ff512fc51:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk5ZjU0ZDkyYzQxYjQ3MDg4MjFlMTJhNzA4ZjE0NGVjZTdiZDZjNTIxYjQ0MGU2ODczYmQ1ZWRlOTMxNGNlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4MDZmMTU1YzVhYzFhZTI3MjJjYTA2ZjJhYzljYWRjYjg4MWI5MTIzY2I2MjRhM2MxMDQ3NWI0NDQ5ZGMyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMyNmRkZThiNmVmMTZkZDQyNmJhNzk2ZGFlZTM2MWJlOTRiZDQ5OTk4OTNmOWJjYmJiMTlhNWVkODIyOWY5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQzMGU0YjY1ZjBjZGY5NzM5NjYyYzBlZmZmNDE3NjNlMmI3ODYyN2U4Mzc0MzVhMmM3MjNjMzExYWFkN2YxMCJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L3496-L3506",
+          "version": "repo-lines-v1:sha256:db0402607ca9c15656893f360c3499f9a134f47e665567bb4c3d10b9d2358e28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMjllZTRiOTgxZmM5ZGZjM2Q0NDJlYzFlM2MxMzk3NTg4NDhmM2YyNGNhOWY4YWI4MWU3NmUwZDZiYmNmNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYzc2MDIwYmFlNzA1NzdlNjRiMzMwZGNhODNmZGYyNGYzZDc1OTNhMDE1NGQ4YWJlYzZkYzYzZjU4OTdmZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiMTkzYTE5NTUwNDExOTk4MmViNzNjYjJjZDI1MmU1ZTg0YmNlNzg5MGIwMjBhMzBhNjNlYWE0MDY4NzcxZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMThiN2QwNjcwOTE1Zjg0YTQ1ZWU0YzA5ZjAxOWVlMGM2NmEyZDIxMTkyYWY5MWZiM2ZjYjk0YTU5MDk3NjUifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L5751-L5772",
+          "version": "repo-lines-v1:sha256:83488cbf0971ba3f7d66b207af22b310bee0c1086adb836707a79afac9e83695:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYTUwNTI4YzQ5YzdjNjM2ZjEyODNlNzgwMzA3NDQxZjI2N2U1NDY5OTI5MTA0ZTZmNWMzZTFmYTU1Njg3M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2OTZhOTY1ZTkwNTIzNmFlODNjNDJiZjY2NDNlYzA5MzEyOWZlMzkzMGQyNzU3MzdjZjYxODY5MjgyYzUxM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZWJhNTFhOTFjODI1NzBlNDhkMzJkNDRjN2IzNmFkNTc3NWZhOTY0OGJiYzhlZjAwODczNzczYjVmY2UxOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2YWU5OTVlMmNkMGRmY2JmMTFkYTZjNWQyM2Y5ZWU3MjZkZWE2MDRiNDg0OGVlYjM3ZjUxMzJhNmRjY2JhYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_832b3135f10945a2897f63fd7fae4a60",
+      "statement": "fuzzy::filter 是纯函数：空查询返回前 CAP 条且保持传入顺序（score 0、无命中位置），非空查询用 nucleo 的 Pattern（CaseMatching::Smart、Normalization::Smart）做子序列匹配，收下分数与命中字符下标后按分数降序截断到 CAP = 200。",
+      "evidence": [
+        {
+          "resource": "repo://src/fuzzy.rs#L6-L46",
+          "version": "repo-lines-v1:sha256:3296afebf4cc3b4249fc69a7ae44b0d2c5d76429355a69c0a8701a15dec6d644:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YjUyYmU3NTM2N2E3ZmY1NTg4ZWViZDNkNTI3ZmNkN2MwOGUyMWQyOTFhZTNhZmE5YmVhZjQwNzhjMDZlYmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMGYzOTcyNzg0NDliYzRlNWYyZmU2ZjRlOWI0NjEyZWU3MWY1ZjU1ZmZhYjNiYjdjMjU5NWMzNTM2ODM2ZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZjA0N2IwMzdhZGJkYzhjZGFmNzAzYjIwOTYwOWM4MzliOTFkYmNiMGVlNDhmMmFiZGFlMTRlMDUwOTIzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccff4a7893b747bcab50278ff6eb69cf",
+      "statement": "索引面板只开放两个门：index_door 只把 (S, ctrl) 映射为 Save、(Delete, _) 映射为 Delete（F2 改名、a/A 添加、裸 s 都已不是门），且 fuzzy_keys 在焦点判断之前处理这两个门并 continue，因此无论键盘在列表还是输入框，Del 与 Ctrl+S 都不会被当成文字输入。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3965-L3982",
+          "version": "repo-lines-v1:sha256:07dd3ade96a5a69581fc42eb662a80ffb78c9a596dce9ea72117527a10dc96db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYzM0ODBjN2UwNTMwZDYxYzA5MzA1MDM0NTE3ZmMzNDQ3ZWEyMzE5NGQ4YmE4MTg5NjU0ZWFjZTc3MDc2NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkODdlN2I3MGVjMzk2ODI2ODkwY2QyNWNhMmU4ZWEwYjdhYjkwMzI5Yjg5YzBhZTU3NGZmNjYzZGY0MTQxMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiMWFhMjMxMjYxMDBkYTIzMTBhYWZhYmU2NTdmYjc1NmYxMGNhMTIwMzQyYTIzYjdjMDY0MDIwZjcwZWJlYTQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7035-L7042",
+          "version": "repo-lines-v1:sha256:692ccd5843f119f9f37560ae5c16ff6ffe19085341b09a94930bef13a7da6648:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNmZWUzMWEwNDUwOTA0ZjA1Y2EwZDgzYjJhNWQzYTQ1NDY4NTcxMTAwYTUwZjBjNGQ3YjQwMmE4NmRlYjgwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRkMDM4ODYxNDY5YzRhZmUzYzdmMjA1NzZmMGVkODcxYmJhYmM5MzRiYjhjZDA2OWI3ZDlhOTk1YjAzMzc1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM2ZDg2OGFmMzY2MDRiYjVjODAwNDRhNjljYzFjNDY1NjdiY2MwNGIzNjRmY2Q5MmVjOTUwZDlmMzBmMjFlMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_73b900d8c1a34c57b6bff0e76b3023a3",
+      "statement": "fuzzy_rebuild 只在 FuzzyMode::Index 时重建行列表并 fuzzy_refilter，其他模式直接返回；它被 index_save、index_delete 与三条 run_undo 分支调用，是改动书签或 frecency 后让面板立即反映新状态的唯一刷新点。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3465-L3477",
+          "version": "repo-lines-v1:sha256:d59164af65b467a3d33fa8c91b02aade892abfe64e5bdd99d3864c5aa9a5ff92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNWNkNGY2OTM4ODg5ZGFjMDhmNTEzNjJmZDFhNjk3NzhmMDg1NDc4YjU4MTgzYzQxMjFiMzk3YWM5ZjZkNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhNGJkZTcwOWY2NjA2ODVmZDUzYWU1NDA4ZGFlMjk0YjNhNGJhOThmYTA0ZDJjYjkyNzgxNDk4Mzg0ODg1NDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1ec66397b6844ed9a02985ecca94fca",
+      "statement": "索引面板有三个等价入口（键位 i 的 Action::Index、cd --interactive / plugin fzf / plugin zoxide 归到的 Action::FuzzyJump、右侧竖条顶部的索引按钮），打开索引会把 self.help 置假，而点击帮助按钮会 fuzzy_close，两者共用同一个右侧侧边栏槽位、一次只开一个。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3193-L3196",
+          "version": "repo-lines-v1:sha256:17af09a15e0e742aedc0c42b370ce45496433178538c1d2c81b77365c4788cba:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWNkMzc3MTc2MGJlNGVmODg4ZjQyOGJjYjY0ZmNhMzJkM2E2ZjZiMmZjODZiNDZmM2YyZjJkZTM3OGRkMWFjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc5NDZhZTYzY2M2ZDlmYzY1ZmRmZTY5MzI0N2Y2OTZiMjMzZmEwYzI1YjFiN2I0M2IxMDY3Njc1MzljZDAxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTExNTAwODQ3NGVjZjQ1NTlkOWY4MzE0OWU3MjYyYzdlM2JiZDRkYTFiYWQzZThjYWMxN2NmYzJhZmVjODViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYwMDQyZjdiNDQwY2FiNTNiY2RjNTQ4MzQ5MWQyMTY1ZTA0NzEzZmY3Y2FiNGU3MGFlZDE0Mzk5YjA0MDgyMyJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L5568-L5586",
+          "version": "repo-lines-v1:sha256:f771394cc5ea2d55dd6c3d3010b6c21c5651594e0979477f46fb1abfc3376bfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NDMwMTE5ZTFlODhiMzdmMTI1ZmIzMGUyN2U4M2UwYmU5Yjg0ZThiOWRhNGUxOTY0YmM4YjczYzk4NGQzOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYTc2YWYyMWQ3MDgzMjVjN2YzOTg3MjIxYjFiNTcwNDcyNmY5NDkzNjIwYmU0ZmNlNWE5NDgxNTMxYWNkYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxNTI3ZDIwMmM3MGQ2Y2E2MjY3ZjNkY2U3ODQwOGJkYTdmY2M4YjkwMWJkNGY1YzA0NzNjZmQ3OWZkYmZmMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L830-L840",
+          "version": "repo-lines-v1:sha256:6158108f951fbd073811c0fcb938729b9bcca6a0cbdd44cea4cae28851510be8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NzFhN2Q4MjE5YjJmMTE3ZThiOWI5OWU1NGNkNGRhNzk3ZTMyYmJhMzcxY2Q0MzI1ODgxODgwN2YwNWU0OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYzc2MDIwYmFlNzA1NzdlNjRiMzMwZGNhODNmZGYyNGYzZDc1OTNhMDE1NGQ4YWJlYzZkYzYzZjU4OTdmZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2NDRhYWRmMjJjYWU0NDRlM2MwNjBkMDA1OGJlMjY3ZTI2ZThiM2FiZTk2MDAxNWEyYmExZGY5MTJiMDNhYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYjliYzY2Mjc5ZDNhYzhhMWQyZjUwYTVjZmY2ZDM1MDg5YjdhY2NkNTk4NGMwZjVhNzcyZDU5OWNmMzYzMGQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L860-L860",
+          "version": "repo-lines-v1:sha256:7a7d176c64b73f98a45581c01320dd11600c0ecf603f66d1be7776951f3a751b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E3ZDE3NmM2NGI3M2Y5OGE0NTU4MWMwMTMyMGRkMTE2MDBjMGVjZjYwM2Y2NmQxYmU3Nzc2OTUxZjNhNzUxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E3ZDE3NmM2NGI3M2Y5OGE0NTU4MWMwMTMyMGRkMTE2MDBjMGVjZjYwM2Y2NmQxYmU3Nzc2OTUxZjNhNzUxYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTliMTk2ZDk5MjIzZWEyODYyZjM5ZWJiZjA4M2RhOGQwNzQxYjgwNmUxYjc2MDMzNGZlZGNiYmE5MjM4NjhiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2U5NDZmZWZkNTAwNDJjYTQ4YWQ3Njg1OTM1MzFjMmU0NTFlZTYzOGM2NGFiODYzMTAxNWUyNTY5MTUzOGQyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d90574c208d244e1a2a63b65fc2a8796",
+      "statement": "索引侧边栏的宽度由 App 字段 index_width 决定，初值 380.0，拖左缘 grip 时夹取到 260.0 与 max(area.width - RAIL_WIDTH - 200, 260) 之间；该字段不被帮助面板另设，两面板共用同一个宽度，且不进 config.toml（重启回到 380）。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L5599-L5605",
+          "version": "repo-lines-v1:sha256:3a0951d45b3e90bd2f58a4eb4cb6b0140b924b3851344167b51be832bf4f44c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE4ZGY5YjJkNTkyZTA0MGE4MzAyZTExOTYzMzdiZWUyY2MxM2U0OGM0ZjE3MmVmM2MyODZkYjNmNjc5YTk1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk4MTU3NjViNmNjNjAyMTI3YmQ0NmMyZTFjZjJkMTU0ZGQ1NDRlOGU3NmQ0Y2UxOTRjNTQzNmNjODIxNWYxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjIyZjBkZTljODVjZWE4NmFmZmE4ZWY5Zjc5YTA2MTliYTU4ZmIwMzAzMDI4ZWQ1OWViMmU2ZDQxYjUwYzZiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2IzZjFhNWY5NzUyNDkyMGMwNmM5ZjRmNDZmMjE3YzFlM2NiZWViZjJiNTU4MDI1N2Q0ZGM4MmRlOWY1MmEzOSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L5641-L5648",
+          "version": "repo-lines-v1:sha256:f59537cbea69c3a541bfc5015c6f560d92e6f9671cbf0efe76f0b9e1b7b9319f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODk4YjYzZDhjYmQ0YjMwNjk0ODg0MmMwZTRiYTcxZjM4ZDI2NmEyNjJlNGIwNDExNzgwMWYzNDRmODA3ODcyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIzNDEyM2RlYWRmMjUzMjRiMzA1MDBlZmNkNzk3MzRmNDk4Y2VkOWFjMjk2MDk1NmM4YTQ2ZWQwNjQ0OWJkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU4MzdmZmViNDY0NmJmYWEwOWZhYzEwOGM0NWY2OTAyNDQwMzM2NjY3ZmRkNGNmOTM1N2NjN2RmNDMzYzUyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRiMGMzNGNjODFhZDExNjIzNjhhOGRjMjRhNzEzNWM4MTQ0ZTczZDk0MTRkZTkxNThhZjRkNmM2ZWNkMzg3NSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L6189-L6202",
+          "version": "repo-lines-v1:sha256:e1137bc32d55feae63c8e0e282fe1f466c65d1f0ace1c7cba76539610155b70c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZmJiYTgyMDE5NjU1ZmU2ZjczOWRkYzFiZjI3N2U5ODU1MDUyMzhjMDAwMTVjZjYxOWNhYWNmODlkMjc5YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OWNjNTQ4NmNiNTdhYzE5NTFhNTZlMWRmNDJjYjFmODJhOWRiYmI4MWI0YTkzZDg2YjVjNTRhM2NiNzI2NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5ODhlZDkxM2JhYjUwZTdiNGZiZWJjZmQxM2MxNjYwN2UzZDI2NWQ3ZTBjN2QzNDJlYTQwNzA2N2IzZWVlYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5MmQzODRhYTBjMGE4ODI4YzcwOTI3OTBmZDFjN2FhNjg2M2NjZGJjNDE5MmQ0NDM1YzU2ZTQ4MTljZTVmZGIifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L621-L621",
+          "version": "repo-lines-v1:sha256:c2a9c532f3b63d9b1ec04e9415a50ad1af7af37b67ad1dce9424041fd9396049:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJhOWM1MzJmM2I2M2Q5YjFlYzA0ZTk0MTVhNTBhZDFhZjdhZjM3YjY3YWQxZGNlOTQyNDA0MWZkOTM5NjA0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJhOWM1MzJmM2I2M2Q5YjFlYzA0ZTk0MTVhNTBhZDFhZjdhZjM3YjY3YWQxZGNlOTQyNDA0MWZkOTM5NjA0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRhODg2MDJkMjJmZDkxN2RiNzUxNWZmMGI1Zjg0MzZkOWMxYTY1YzVkYzZjMGU4MjQ4NzAwNTVjMzU0Y2QwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI1NDA2MTc5ZjcxMjhmMGY1ODg5MjQzOTY5NDNhNWY0ZjA1Y2YxZWE3OGE5NWVjMmU0ZjBhMGQ5ZmE4NDU4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_308856fbad64456fbbe3f2bd20978b7b",
+      "statement": "索引相关状态文件的写入全部静默：frecency_save 只取路径后调用 save_at，save_at 在 ensure 父目录失败时直接返回、写入结果用 let _ 丢弃，因此家目录只读或磁盘满时只是这次没存上，不产生提示也不影响界面。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2134-L2137",
+          "version": "repo-lines-v1:sha256:e514e0837bbd68ee75e3fefce6191aa2aefa428f75fe6da818efc3cb2b61f227:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE3OWNkNTk5MzgyOWNhN2FlYTNhZTNhNWM3ZmZmMGJiMTNlMjlhYTczNDYxNDg5ZjkzODg3ZTRlMTM0YTdkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE1ZTc3YTc3YTgxMWI1NDE2YmFmMDIwZjU3NDEwNGNlODg2NDk2MDI3ZTgwN2U0YmU5YTIwZWNlNjgxY2U1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhiOTE5NWM2NmQ4MzBmYzU1ZTM1MTI1ZDI4MjVjMGRkZWFkOTA0NjUyMDk2MWY5YWRjNDhjM2I0YjQ4ZjRhMCJ9"
+        },
+        {
+          "resource": "repo://src/frecency.rs#L36-L46",
+          "version": "repo-lines-v1:sha256:5bfa7b6ad7661227315f72aac2d9cc557df23286f702c47fcc1b4bbf5f1d6dee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MjZkMjJjOGE0MTcyMDlhYzM1MjU0NWM5ODFlOWY4ZmY1ZGRjYzhmMTEzZjVjZDI1M2ExZjg1OGU0MmY0Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMDFhOTBjMzVmNWY4NTg1OGUyYjg1OGNkNDMwNDYxOTIwNWI2YWQ3NTRiOThlMzM1MDQyMmMyMGQ0NzQ0NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmYzU1NGY5MmZjNWViNmZiNDBkMDM3MzY0YjhjYjljNDQ5M2VkMjkxNWNjZGM3YmU5YTg2ZDM1NDJhOGQ2NGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83064f793ad445bcaffa002fd9d28102",
+      "statement": "端到端测试钉住两条索引回路：the_index_panel_deletes_a_frecency_row_and_the_undo_brings_the_score_back 断言 Del 后文件少一条、邻条仍在、u 后 score 9.5 原样回来；the_index_saves_what_the_box_holds_and_not_its_parent 断言框里是文件就存文件、是搜索词就存当前目录。",
+      "evidence": [
+        {
+          "resource": "repo://src/harness.rs#L2345-L2412",
+          "version": "repo-lines-v1:sha256:96c5e5defceda2f63e9b748fb7826ebf0635ef35e5e8174bbcf319be23baa663:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNzJlYzFiZGU1YWZkYmE1YjczNzBkMmEyZWE4OTk5ZTNmMDg0ZDEzYTU1ZTg0MDZjZWQ2MzFlZjY2YWNhNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMjhmOGEzYTVmYjI2YjFkM2M4MjQ4YTdlYmVhNGRlYTA2ZjJjZWEzZDY2ZjFjZjNkY2RiODMwMTFmMjg5MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkifQ"
+        },
+        {
+          "resource": "repo://src/harness.rs#L3113-L3166",
+          "version": "repo-lines-v1:sha256:3a2a58bddfe77b77e395a967ca5a77cce82e100de40306c3235845e3f09ca612:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTU2OGI3Mzk2ZWMyYWMxZDAyNTQyNzE4OGVhY2FjOTIwYTQwNWQ0NzU2MTc1NzM1ZDcyZWU5ZmY4MzkzNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlZWVlNmI2YmY1NWI4MGE0N2RjYWJmMWZhZWU1ZDNjYjRkNmNjOGFiYzgwNTgyN2QyNTI5N2YwODUzYjM1YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-08T09:22:58.504Z"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:22c015f2cf7ef1dae2eb94bebcd5424daaa9f11945bce024803a9a6e43929a94",
+  "claims": [
+    {
+      "id": "claim_009687f6ffaa44c2a192a1ab440c5201",
+      "statement": "设备能力通过 zbus 的 blocking-api 直连系统总线上的 org.freedesktop.UDisks2，明确不产生子进程、不调用 gio mount、不经 shell；因为阻塞 API 不能跑在 UI 线程上，App 用「std::thread::spawn + mpsc 回传 Answer」隔离。",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L47-L50",
+          "version": "repo-lines-v1:sha256:50d578c3b8409ae4ff3b8921dcd9e285e4472e60088b12eedbff9644272a951e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkxNDJhODE5N2RjMjMzNTlmZWRlMjdmMTNiNGY0MmE4Y2E3ZTY5ZjAzODFjOWIyNDY0NWRmYzdkY2ViYjVhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjY1ZGMyYTMwZjI1MDBiOTU4ZTU0Y2VhMDE0MWUzNDc5OGUzM2JjNTk0YjAyYWE2ZDM4NzViZTBkMmExZTQ1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWU2OTRhY2M1YTE0NjhmNzRkNzg4MDIyMTc5OTVlZDE3YzlkNzhmMmI0MjgxZjQ4ZjQzNTg5YjI5NmVhZTg0NyJ9"
+        },
+        {
+          "resource": "repo://README.md#L71-L71",
+          "version": "repo-lines-v1:sha256:1f58545c89444f9f596cb0d7c8dbf57e4b7d09077f6ca05cdec74b17df249e8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY1ODU0NWM4OTQ0NGY5ZjU5NmNiMGQ3YzhkYmY1N2U0YjdkMDkwNzdmNmNhMDVjZGVjNzRiMTdkZjI0OWU4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY1ODU0NWM4OTQ0NGY5ZjU5NmNiMGQ3YzhkYmY1N2U0YjdkMDkwNzdmNmNhMDVjZGVjNzRiMTdkZjI0OWU4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZhM2U2MzA5NWY4Y2VkMGFlZWUxNTMxYzM1Zjg0NTdkNTI1MTY4ZThhZGI1MGMxNjRiMGU4MDU4OTRhMzkxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMzMTQ2Y2JiNTM0ZTU4ZWZkMGY4ODI5MTJhYWJiMTRjNWVjYzlmYWRlYTdkY2E1ZDI0MDJhYjhhMzZiOGY1YSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L3219-L3233",
+          "version": "repo-lines-v1:sha256:c8c69863a1e39d0a13b923c8fddb462a0cbe692200a7f62036e71c6eeacafd94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODA2ZjE1NWM1YWMxYWUyNzIyY2EwNmYyYWM5Y2FkY2I4ODFiOTEyM2NiNjI0YTNjMTA0NzViNDQ0OWRjMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NmNkYzFhZTFkYjQ5ZTM1ZWEyYTgyNTY1NTgxNmI2OWFiOTVkZjJkOGZhNDQ0ODlhMmIzNGU3ZTc4OWQ0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxMDU4MzMyYzkxNWFmMTcwMDM5ZTRmZjQ1OGZiZTkwZjQ2YzlkZTczYzU1ZTI0MWI0NTJkOGMzYjQwMmM1OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMmFmOGU0ZDhjZTE1ZjY1MWI0YzY3MmYyNzk3NWQ5MzFjZDA1YWM3ZWE2ZGU1NjE4MTQ4N2E1ODdmZDVkNDYifQ"
+        },
+        {
+          "resource": "repo://src/mount.rs#L126-L138",
+          "version": "repo-lines-v1:sha256:cdde2443bc0dc0a8e9dff91bb165bda715b6b99a2c0a3948661a31779bd86774:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNzA4MTE3NWFiZTU5ZTMxYTQxMjQ3YmYxNGM4NjcxYjRjOGYxZjViOGY2ZmNlODUxNGFhMTU2ZjM2MmRmYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0N2E4NmU1NjY5MTAwMDQ2MTMyMjJkNmI2ODE3YmZjMDg1ZjE1OWFhMjEzY2M3NGNmYjAzMTk4MGI2Zjc2YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MzQ3OWQ5Y2NhNTRhYWM4YzQ2MjVhNWVmYTkxYTQyMjA0YjU5ZDU4Njg2ZDFiYjZiMzRmZGRkYmEwYWNjNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzZWRmNmViMTA2M2VkNGQyZDUxOTM3MmFmOTEyMTcxOWNlMTA2NjhmOGRkYzc1NzQ2ZmY4MzM3ZDZmOWExZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fbe29f8e3e74bbbbf3f1dc5cf0fdabd",
+      "statement": "mount::list 用 ObjectManager 的 GetManagedObjects 一次取回全部对象，仅当对象带 UDisks2.Block 接口且 IdUsage 等于 filesystem 或 IdType 存在时才成为候选；Filesystem/Drive 接口缺失分别退化为没有挂载点与不可弹出/不可移除，任一属性转换失败都落默认值而不会让整次枚举失败。",
+      "evidence": [
+        {
+          "resource": "repo://src/mount.rs#L128-L165",
+          "version": "repo-lines-v1:sha256:bc6cc5ca388537240ab701659d50cf2b8695087568cd16d44a865921aaea5d9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwODUzNTJiMmQ2ZjBmNWYxYzg1NjQyMDA3ODMxYmQ0YTlmZjE1YTAwZTIwZmQ1OWE1ZTE5YjBhNTQ5MWZhNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmNWVmOTc1YjM2NDRkY2YzYzRmMjg4NGI2MmQzZDBhOGE5OTRiNGNmY2FhZDI2YTI2ZDIwNmM5Yzc3YmU2NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4NjVlOGIwMDY0MjI5OGFlNmUyNzRiNDhiMTc0YzFlYzUwMmE4NzhhZTAxZjdiNDBiNGQ2ODc4MzlmZDdkY2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_caf2952ac8254c5f94d8b890711d7d8e",
+      "statement": "device_from 是「什么算一个目的地」的判定：node 为空时用 PreferredDevice 顶替，node 与 mounts 同时为空则丢弃，mounts 为空且 fs 为空（未挂载又没有文件系统）也丢弃；label 为空时回退为 node 最后一段，devices_from 随后按 Device::order 排序。",
+      "evidence": [
+        {
+          "resource": "repo://src/mount.rs#L85-L117",
+          "version": "repo-lines-v1:sha256:76b5dfe918bf42492e37261eedceb0d4145cb3f2234f815e4037e4737aa453b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZjhkNWQxMGNkOWQwNTMxYWY1ZDg2MmZlZjI3Nzk4NDA4ODNhYWZlYmI4ODVkOTVkOGRjZDQyYWEzMzg4MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyN2YwMzBlYTMwOTFhMDAwYzAyNjIzOWE2YWVlYTQxZDE5M2JkYzgzZmYzNDQ3MTJjMGQ3ZmM2NWY0YTM1MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNjE4MGJhMDhhMGY1YTZhMDQzYmJkOTMxM2EzMmRlODk5MGEwNTYwOTg2NDY3ZTZiNWYxYjY4NmNjMmY2MzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fae34e77c224e6fb35fe37f4f81a6df",
+      "statement": "Device::badge 给出三态加中性态：已挂载且 ejectable 为可弹出，已挂载为已挂载，未挂载但 fs 非空为未挂载，两者皆空返回 None（表示这不是一个可去的目的地）。removable 被读入 Device 但不参与 badge、行文本或排序。",
+      "evidence": [
+        {
+          "resource": "repo://src/mount.rs#L153-L161",
+          "version": "repo-lines-v1:sha256:236bfa105f7dd15232a653521fc84fbe95c9887643584de57dae5af344e1e000:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y2ZjRhNWI0NmYxMmFmMjAyMTYyN2EzN2EyMTkzY2Y5ZDRiZGZlMzNkZjZkZWVlZTgwMjZhOGMwYzZkNTIyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEyYTNiNzZlMTJjZTE1Mzc5ZDA1ZjI4NjlkYzQ4MzJkZTc1ODkwNTNiNDliZmYyMzdlNDI1YzcyMzc4MDE1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDk3ZjIxZWViOThlMDZkYTgwNDU0OGNjZGZkZTE3YWNkZWIwYmU2MGU2YTJlZjI0ZDgzYjdhZThiZDlhZDZlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWRkM2ZhMTk4MmQwNWFmZDI2OTc0OTRjZWI5MmIxYjM3MTVhNTQ4OTBiNjQwYjVkNTg5ODU0MGRhOWU2ZmU1ZCJ9"
+        },
+        {
+          "resource": "repo://src/mount.rs#L20-L31",
+          "version": "repo-lines-v1:sha256:9ed932536fae8ed2288d0590068d9a02700ad9d48d1ac4e6b0b10d95e984a4f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmZGU4N2FlODE3NmMwZGRiMDU2NmYzNmYyMTZhMTA4NzIwOGFiMTYzYjgxOWJhMzlkZWYzOTZkM2NjYjcxMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4M2I0MTgxZjdiODk3OWQwNjQ4YjIzNDgzNjgyNjUyNjZhOWVmNjQ3M2IyMzJiOTkzZGZkNDg1NjI0MTIwNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YWM1YjNlMzIzMzU4NGRlMWRhODRjODFiMThjZGNmYzIxNTc1OWMyZTY5MjQ0MGMxNTM1NzRlOGQ5NGY3ZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7fe8a03579d4cdda626272293cd9e54",
+      "statement": "Device::row 产出面板左右两栏：左栏为 label 与 node，右栏依次是 fs（非空时）、crate::list::size 的容量、badge 文案，并且只有 Badge::Mounted（不含 Ejectable）才追加第一个挂载点路径。",
+      "evidence": [
+        {
+          "resource": "repo://src/list.rs#L142-L150",
+          "version": "repo-lines-v1:sha256:84fccb6deead4e284c1e647e3a9c90f4b0289731578997b8404191575a45d287:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIxYWM2ODM2Y2MyMTAzNTgyNDg3MGUwZDQxZWE1NDQyOWU4MDI3MzMxNTg3MWY4YzM2MzM0MDQ3NDJlNzM2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODhkOTNhOTkxMGNhNzhhM2FjYzQyNDg0NTk1MjU2ZDQwZjI3NjRjYzY4ZjY1NjVhOWE0NjZjMGY3OGVhY2M0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFkMDE0MWI4NTFkN2ZhMjM2OTA1MDE3NWI4NmFiNDQ3M2YzMjhmM2U0MmM2OWNlZDRkZWE5MWQzNjBmZmFjYyJ9"
+        },
+        {
+          "resource": "repo://src/mount.rs#L33-L53",
+          "version": "repo-lines-v1:sha256:0d926e2347b7ea9e1d5a417bd40d2c30355db2df2cd9d7d8ffea7303d2b15770:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMGMzZDAwMWYwZDQ1MWJiNjg0NGMzN2Y2MDZhMTZjODgzZjhlZmNiMmFiZWVhMDcwZWU0NDQ5Zjc1NDIxNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjYmJhODU3MDI4NGIwODM1ZTI3OGViZDc0ZjY2NzM4NmMyZjNlMDgwNzA1YTI1MmE4ZWMwMDg3NTZlOTQwZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNGZlYjZjZGE0MDAyOTE5ZWY3NTI0MmMxNTZhZTFmZDE0M2E3ZDViNGE5M2E5ZWQxNDcxYTMzMmQyZmJmYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5ad4bbd11c243d4981654af0449a357",
+      "statement": "Device::order 让已挂载的排前面再按 label 小写排序：Mounted 与 Ejectable 同属 rank 0，Mountable 与 None 属 rank 1，于是面板默认顺序是「挂着的按名字」后接「能挂的按名字」。",
+      "evidence": [
+        {
+          "resource": "repo://src/mount.rs#L290-L308",
+          "version": "repo-lines-v1:sha256:6afb57cfb5b20e74d0f6d2c4fab9be0772579dddb076d48e03205b9d3973abdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMDE5ZTdkNDI0Yzc2NGMzMWRhOWQxYWY5NTNmNDk1MzAwODg3YjE4NmU2Y2QwMDVmZWU4NDRjN2Q3YzlhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5Yzc2NGNkOGE4NmY2NjU4ZDZiY2Q5NGIyMTViYmEyOTYxMDU0MmQ3NTMwYTcxYjg3OGIyZjlkMjNiYTdmZTYifQ"
+        },
+        {
+          "resource": "repo://src/mount.rs#L55-L61",
+          "version": "repo-lines-v1:sha256:397263d82dd6bb993530451a1a32b01229704bfbdf2ab4e28ee42cb0e2699293:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkwOWYzNjk4NDgzMzAwOGMyZGU1NzRkYWFlZjZjMGZhNmM0NzEyMDkxMWY3M2FlZWRhNjA4OGYyNTNjZDFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJjZTZmODE2NzhhZTM1M2YwNWMzNzExMDk1OWY4OTk1ZmE5NWJlNGUwMTllNDAzMDYyOTgyNzI5M2M2MGJiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc2MjRjNWYzNmIyYWM4YmJmMzRmNTQxOGU3YTc2MjE4NTAzNDkxYjZhZjZhZTkyNGM1MjBhMGFjNjgxZjY3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1cf30cf6b254ccbb4863c9926840f17",
+      "statement": "device_of 用最长挂载点前缀反查设备（按该设备最长挂载点的路径组件数取最大），因此嵌套挂载点赢得过根设备，而没有任何设备声明的路径退回根设备、空列表返回 None；remount 与 jump_to 都依赖它把当前目录翻译成所在设备。",
+      "evidence": [
+        {
+          "resource": "repo://src/mount.rs#L119-L124",
+          "version": "repo-lines-v1:sha256:9a391c7972a3136447b7efa8e2fe21f41fe88bd2ddcfd65fdc4253355f041ca7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUwZWY2M2VkY2RmZDk2ZTJkMzliN2I1Zjc1YWU5YzU1YWY0MDY2YzQ4MDBkMTNiMDAzZGIwNWY3NDdlMzkwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjgyYzEyZDQwMjUyNjA3MzA5ZjA5ZTdhODZiMzIwYjU2MTUyMTYwZWI2OGJlM2NkMjY5N2NkZWZiY2FiNzVlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY1ZWY5NzViMzY0NGRjZjNjNGYyODg0YjYyZDNkMGE4YTk5NGI0Y2ZjYWFkMjZhMjZkMjA2YzljNzdiZTY2OSJ9"
+        },
+        {
+          "resource": "repo://src/mount.rs#L310-L325",
+          "version": "repo-lines-v1:sha256:f032953027ba6dfc7585e6aeb9a5642d843398b67f23c7bf198b47e07611ea01:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYzczZjQ1ZmJmNWFjZTcwMzk4N2JiMjQyYzU4YjIxZmQ0MDI4YzRjNTdmYjlmMDJiNTE1MmM1MzhkMjEzOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_511a906b09be4ec9836591cd22a8aa86",
+      "statement": "mount::mount 调 Filesystem.Mount 并返回挂载点路径（选项字典恒为空）；mount::unmount 调 Filesystem.Unmount 且仅在 force 时插入 force 选项，eject 为真时再读 Block.Drive 并对 Drive.Eject，但 Eject 的 Result 被丢弃——弹出失败不会让卸载报失败。所有 zbus::Error 经 wire 统一格式化成 String，可直接进 toast。",
+      "evidence": [
+        {
+          "resource": "repo://src/mount.rs#L167-L206",
+          "version": "repo-lines-v1:sha256:92e5cf964e9384a0aa2f95ff5c38650a4edd610e0c3729deae3354b44c7587e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YzQxNDdlNTdiZjE4MmM1NzVmZTRjN2Y1NTg1MjQ0MzY5Njg2NDViMjFmMWUxYTY0ZmVlMzBmZTcwY2NhODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYzhlZWE2MTIzMzgzMDcwYzVmMTJkZWMzMmEyODk0YmZlYjBhYTk0ZjJiMmQ2YTBhMzQ3YTU5ZmY3MDQ5MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNTNmMGQ1YjNhMjJmNzc5YjI5MWU5YWQxOTIwZDM4MmEwYzg3Y2IwNDlkZWM4ZWJlOWY1ZWZhOWJmMjQ0NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2NGJhZTFkOTE4MGFjYmRiODI5NTEyZmEwZmMwZjM4MmRiY2Q4OThhZTA5ZjY3NWM5MWFjMWVlMTQxYTNhOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d279ff99e3ee4e2f8660770fc33c1efe",
+      "statement": "App 只有一个 device_job: Option<DeviceJob> 槽位（DeviceJob = 待办 DeviceDo + Receiver<Answer>，Answer 为 Devices/At/Done 三种回答），因此同一时刻只允许一个设备作业在飞：新作业直接覆盖旧作业，旧 rx 被丢弃后其结果永远不会被消费也不产生 toast。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L155-L161",
+          "version": "repo-lines-v1:sha256:9f69bb33b1d4e7d865a2a946e7655e38988cb8ed06c9d3e3b87a7dfd98a11b11:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI3MWQ2ZGFiMWQ0NDA4OTEyMDA2NTY4NmIwMDBhMDZiOWFlYTFhNWVhZDZjZGZhNWJhOTUyZmE3OTQ0ZWJjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM4MjlkOTBhY2Q5YWEyZGQwY2E2ZTZlOGQ3MDI1ZjIxMzg2NDIxNzU5M2NmY2JmMWM2MGE2YWI4MjdiNmI4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDE3NzM3ZTM2ZTJiMjFlMjdkMTFmOTBmZDA1MWIyN2U1NDhjYjAyNjhkZTY5NjA5MTFlN2VkMmY3MDIyMjdhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFmYWRlODA2ODgxYzY1YmE0NTUzYzA4MjQxMDRiMzY4MjY3ODRmNmQyMWVmNzdmZDY1ZGE3MzhiNjZjOThlNiJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L3242-L3246",
+          "version": "repo-lines-v1:sha256:b0dfb76bbb41b32bb12a5bd1da0a7963e0baed82e3c192e49e258253800d2ef1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk2OWJmYTAwMjU0ZjFiNWNjZDczYWUwNzYxYzczZTg3ZGNkMTM1YzZlZjI4YTQ0N2E2YzQxZDQ1YjU0YjFjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZjN2VlOGU1ZGZmZDMyNGMwODg4N2E3Y2Y2MDhmYWU3YmZjN2MxZGIyNTNjMGI3NTc1MmExYzI4YjAzZWRmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDc3MDFjMjc4ZGYyZDk2NjIwZGJiZGEwNmNjMTQxYjU5ODBiN2YyYmMzN2ViM2JmMWQzNGZjZTY2NzRlOGY2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWYwMjY4ZjNjNjQ5OTMyNGY2ZTRjMTcwYzMxOWY4ZjY2MDBiNTQ4MGNkNDY2YjM4MzI0NzcyMTE2ZjM0NTZiZSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L417-L417",
+          "version": "repo-lines-v1:sha256:dd091a99f36c3fdfa31867c849f2d90c70f44f03e2a1a087bcd885a1edbe8feb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQwOTFhOTlmMzZjM2ZkZmEzMTg2N2M4NDlmMmQ5MGM3MGY0NGYwM2UyYTFhMDg3YmNkODg1YTFlZGJlOGZlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQwOTFhOTlmMzZjM2ZkZmEzMTg2N2M4NDlmMmQ5MGM3MGY0NGYwM2UyYTFhMDg3YmNkODg1YTFlZGJlOGZlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBlZjAzNWUwZDM1NWJhNjRhZTBjOGFkOTJhYWU2ODNkMTAwMWM4NjJkYzZjNGFlZGMxNTkzYTc0MTdjOTExYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBjYmMwYzc5ZjA0NGY0MjlmZTA1NWM3ODliZjljZDlmY2NiYWVlMmQ5ZDRkMmE0NThhYmRiYmRjN2IwNzY1YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_148c7f2f1653458b81cb0ebe2d507fdf",
+      "statement": "device_poll 每帧 try_recv 一次：Empty 时 request_repaint_after(80ms) 保留 job，Disconnected 时静默丢弃 job；取到答案后先清空槽位再按 (Answer, DeviceDo) 分派——空列表优先于模式给出「没有可挂载设备」warn，Devices(Ok) 在 MountPick/UnmountPick 下打开面板，At(Ok) 在 MountHere 下只出 toast、其余一律 go(at)，任一 Err 变成 err toast，最后 request_repaint。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3238-L3278",
+          "version": "repo-lines-v1:sha256:f087bdbf6a57c608bf725a741032d95e952ae0b1192702a84f82141d4d5bfc92:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNTJhMTNmMzYzYzRiZGI3Y2ViZmQ4MDRhMWIwZjhlNjZlNTNhNmQzODdiNzg4MmZhNDI5YTAyNzU0NTZhYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4NTJiMGQ1OWZiYzkxM2E3YzllYTBjNGM5ZGY2NTZjN2Y1NGE4MzMwMzZhZGFlNDRlZTBhNTk4MzgwZTM1NWMifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7310-L7316",
+          "version": "repo-lines-v1:sha256:ada1d57c9eb27c448f1a22a00c268f3e412161890199c56a3db7cbdfbd2719a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMzMWNkMTFjMDk1MTg5Y2NhMTUwYTdjZGI0N2NmOThlNDEzMmVhNDIxMjk3OWE1YzA5YzFjMGEyMmRhZGZlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhMDkzYTAwYzlkNDgyODlmZGEzYjRkM2MwOWQ2YWZiYjMwMzdmY2MzMmRlODMxM2FhN2RlZDc4OThjODE4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTRlNzg3ODQ0N2Q5ODU4NTJlMzY5ZDk0YjY5NjFmNWE1YjUyZjIzMTAzMjkyZjgzYmQ4NjczMjQ2NDVjZDdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE2ZWZjMmQwY2QwMDdlNWE5ZDBiMzY4Mjc5Nzk3N2IwYzdiYTM0ODdjODliOTk4MWExZGZjNzA3NzgxNDIxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b19cbce46ec4088ac89e563dc5f33ff",
+      "statement": "device_panel 把每个 Device 的 row() 装成 FuzzyItem（payload 为 FuzzyPayload::Device(id)）并以 FuzzyMode::Devices{unmount, force} 打开居中浮层；该模式比其它模糊模式多一行底部提示，Enter 或双击行走 fuzzy_enter → device_on(id, unmount, force, false) 发 Done(unmount) 或 At(mount)。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3280-L3295",
+          "version": "repo-lines-v1:sha256:7da70b9eed4e39f6734211fe7e2ec3b8b1ac19871267413c767a054933985b8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5OGI5MjNjZGVjNGQyMTUzNjI2MzUyYmExMjE3NWVlZDM0ZjE5OWU5Y2YxYmJlYzE0NWZkZTQ0YzYyMzQ3ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NjUwYzgyMDE5ODI4Yzg5MDI1OGVlOTBlOGU5YWNkMzZmZDQ5ZTgwMDRkZGEyNTdhOTBjODg3MjczMGQ1ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzNkYzQyYjg5NzRmMTMzNGZjNjdmNDIxOGM4YjliYjY4OGI4NmFlMzk3ZDJlNDllOTFlODUyOTVlYmQwNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1YzE5Mzc2ODZmMDk5YWIwZjkwNTc3NjZiYzgxMWJlYWEzZmJiOWFhNTQzZmM3NWUzMmU0ODI1YThhZWUwOTgifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L3520-L3525",
+          "version": "repo-lines-v1:sha256:21d29ee65effe4a980d86ba8b100eadfd0c5dd6ecc3ddfad8c11c872af9760aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M3NmY4Yjk3MWU2YTYxYTExYjVjNmZkNDAwMGQzZGZjYzk4MzBiNjk0ZDViOTFkYWI5NWYzNTNiOTdmNWYxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhNzFiZThjNjI2NjNkYmUxNGZkMDk4NjA1OWIzNDE2M2MzNmJmOGViNTQ1NGQzMjYwN2UxYzQxYTE2NjUwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM5YjUzZWM2MmVkOWI2YzYwNjg2NmUzMDY5NjRkMDZkNGVjNTE2NDJjOTljNTFlZTY5MGE2ZGJhNTMxNWE2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZhMTQyZTkwNTc3NGU4MjUzODQyMmMwNjBjMTVlZjFkNGUzZGFiMjk5NDU4ZDFmYWNiYWU4OTc4NjNhZDM4NyJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L5620-L5630",
+          "version": "repo-lines-v1:sha256:b53317aefcfd84f413c858c7a5fc3e792c483dda55f2465325adf7fb6dc25d93:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNTNmZTIxYTQzZDFhYTNhNDI2ODllMmZjOGIxMzBhYzkwMGYwNDJlNmRmNGE1MzNmMTFhMDIxOWIwOTlhMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZDRjMjc0Y2M5YWNkNzNhM2FmYTQyNzQ2M2I3Yjg5MmViNzEwNTk2YTIzZGQyYTBlMTljODIwZDgxODUzOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmYzRkYmE2YzhlN2FlODhmZjc0ZDBjMWJhN2Y1ZTk1OGFiZTRhMjdiNGJmMTNiNDBmMjNhNmVjNTBlM2IxMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZjE0NjdhMTQzZmU4YjY3NjUxNTdlZDIyYmI0M2U1MTQwODU3NjI3M2ZjNTFkOTFhZGJiODdhZjQ4ZjY4ODkifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L5741-L5752",
+          "version": "repo-lines-v1:sha256:3140502accaae2066964d2069bdc71c0b3c6719b1770d08ecc0abd2c6269c757:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0M2YyMGVmNjg3ZTNiMjA5OGY3NGE1M2Y1MjZkZTI4ZmNlMDBjZjE2MDE3MTdkNzAzZjY0MDJiZmU1NjcxNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmODA1MzljYmI2ODBiNDQ3MmVjNjcwNWJhZGU5YmM0NTMwNDkwZGE0MmYyNmNkNDIwYWI0YjgzNGJhMTMzOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzMmQwMTUzNDE1Zjg1MDZlZGEwOTgzZDlmNTg5YWM0MTMyOTkzZjQ1NjMwZThhMTg3ZGJjMDRkNjVjZDYzYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMWMzYjdmOTA4ZWE4NDZhOTRkMzc3OGIyNzNhNzI4OTM4NWYzMjk0NDgwOTg5ZGEyYTE2NmZhNjI5YTA0MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54730529119e42879c66a63c6daa13a1",
+      "statement": "device_on 先 fuzzy_close 再起线程，并用 DeviceDo 记住本趟语义（unmount 为 UnmountPick{force}，否则按 jump 取 MountPick 或 MountHere），然后推「正在挂载/挂载并跳转/卸载…」toast；MountHere 只可能由这条面板路径产生，keymap 永远不会给出它。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1260-L1278",
+          "version": "repo-lines-v1:sha256:550e01157116f19dabf036e8f3a0a903e962ea20f80f84b8ad568ce64d3f5931:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNDU0NTFhMzFhYTEzZmNjZmY1YzRlYTVlZjU1M2FmODJjNWZjMTcwYTI0NzdmZWY5M2RlZWUwY2M4M2VhOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5YTExOGUwYzllN2FlOTMzNjc5ZGViZGY0MDFlNDY1NzkzOGU5ZjU1YzQwMzI4NjMzYTFlZTI5ZmM3YmRmY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NTc3YzU1MjZjMDI0MzhkNWFlZmMyNzkzZDFlZjRlNmI3YjM4Yzc3NjI1NTNkMjIzOTE1OWU3NWZjZjczYTAifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L1291-L1313",
+          "version": "repo-lines-v1:sha256:117ec4dbac80d54ad7afa38174cff1a7d7c49f71bc21b119dc87e05e379eec8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZWJhMjdlNmZjNzU0NWFmMTJhYTBiMTMzMWJjNzFjYTU3MjE0YzJkZTFmMGNhOWQ3Nzk1ZWQ1ODBhNWU1ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YzE2NzJiOWU4MGEwNDAyMWU5ZjNjNWNmODk4YWU3ZTk5ZGY0NmM5NWEwNjM0NWJhNzY3ZWI3YzQ0MWNkZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_141b71efdf22414697e026e88324f1e7",
+      "statement": "keymap 一侧的 gvfs 族由 keys.rs 的 gvfs_action 解析：取 run 的第 4 个词映射 select-then-mount 到 MountPick、select-then-unmount 到 UnmountPick（--force 用 contains 嗅探）、remount-current-cwd-device 到 Remount、jump-to-device 到 Jump、jump-back-prev-cwd 到 PrevCwd、add/edit/remove-mount 到 Uri(\"添加\"/\"编辑\"/\"移除\")；plugin mount 是 DeviceDo::MountPick 的旧别名。默认 keymap 只把 M 绑到 plugin mount，其余拼写是留给用户 keymap 的入口，改子命令名会连带解析失效。",
+      "evidence": [
+        {
+          "resource": "repo://keymap-default.toml#L90-L93",
+          "version": "repo-lines-v1:sha256:4cd5ff3e29170993c0e95c872bd31ac2022216c6963b948fcf4862afdb8deefe:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJiZjQ0NGMwM2RmMjY5ZDg1OWNjMTYyNTlkM2Q2ZThiYTNlOGUzMTQyZTlmZjkzZTdmYmVjYTUxOTVlOWI0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRmZTJiZDlkNzhjOTE4Mjk5ZDk1Zjg4Nzc5MGQ1YWNlZTk0MGYwYmFkZWNiZGQ4ZmVmNDdjMjEwYzJlMjcwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTczNzRiMDcxZWVkZGQ3Y2IwYzEwYzI1NzVlZDY5Mjc4ZDNlM2VmOWExMzY3NTE1YjAxN2NjZWE4YjEzZjBkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBmNmVmODZhNjBhNGVmMTVjZWEyOWIzZDMzNmUwZTgwNzIyMTA0ZTQzNTY5ZDcxYjlmOWU2NDc4M2FkZGQwZSJ9"
+        },
+        {
+          "resource": "repo://src/keys.rs#L1064-L1074",
+          "version": "repo-lines-v1:sha256:faf7efde98b96a64eb02f693820d040960026f4aafa72dcfda301144f6446936:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjODNlZmRlYTdkMmIyMzQ3ZjRjNzg5Y2YxMGYwNzczMGU1MDhlYzVlMWUwOTlmMDIxZDc0ZmIyMjdlMGRlMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMWViMTQxYWM0MzdjYTIzMTgyZDQ0N2E3NDFlYWFkMDI3YWUzODkyNmFmYzE5NWYwYTFiOTE3NzdiNjY0OTQifQ"
+        },
+        {
+          "resource": "repo://src/keys.rs#L567-L580",
+          "version": "repo-lines-v1:sha256:2b8486e4bec8cb93c380370618851b89e2a30e03d63df1de22187eff05e0d203:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiYWJhZjQ1MzRjNTY4OTE5YTA5ZDNmNDcxNjAzMWQ0MDY2Y2EzNzAwMzYxYjhkZGRlNTcxNWFkNDllNTc5ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNGUwZWE0NTdhZjIxNTJhMDAzMDdhODAzZjZjZDM0YWUzYzgyMzA2ZGQ1YmRlMTFiZWYyYzJjNTJlMGI0MDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MGI0ZTVlODIyMDMyZTU0ZTk2NTk4YWY3MjUwMmM3MGE0ZGMxZTQwYzE0N2Y5MGZjZDRjZDRiNWY2NTdhZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MjMxMGUzMzVjNjFkODUzY2JmOGJjZjBkMWVlZjAxMzkwZDlkNDRkMTcyZWFjNDQ4NWFjMDUzNTBlZDA1YWYifQ"
+        },
+        {
+          "resource": "repo://src/keys.rs#L645-L655",
+          "version": "repo-lines-v1:sha256:7aff9ad5c2d1381b72887e1157bf89a2ed74932cb68d92a6707f0496a5c7b769:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZjhlMzNkZDU2Mjg0MzYzYzZkZWZlOTM5MTFjMjE0YTJjOTBjMmMyNmFhMTViMGUzMjg1ZDMxMTgwNmI0YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZDQ0Y2JhN2VhNjg0MzI1OGY4YmExZmZmZjMxOWY4NDRjMzk2NWI2ZTNkZjRiOTdjZjBlMzdkOTc4NDQ4MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxODc2YTY1YmY2NDNkZTcyNWRkMWI3MTAxNTYwNWVhMDhiOGNlMmFkOTU3OGE1ODJlYTQyMmE3YTczNmE0YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ZGQxNzZmZjA5MTA4OWM4NTlmMTU5ZDQ0Y2IzMjFjYzg4NGNkNjEzNDY3ZWEzNGYzNGUxNjJhN2VkNzE4YTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_227ce21f5b304f1f902910391a87b9fe",
+      "statement": "面板打开后的字母由 app.rs 硬编码的 device_door(key, shift) 分发（p 挂载、m 挂载并跳转、R 重挂、u 卸载并弹出、U 强制卸载并弹出、g 跳挂载点、a/e/r 走 Uri 占位），只在 FuzzyMode::Devices 下被 fuzzy_keys 先行拦截，未列出的键返回 None 落回输入框；它不在 keymap 里，修改需同步 DEVICE_HINT/DEVICE_HINT_UNMOUNT/DEVICE_HINT_URI 文案与其单测。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3980-L3988",
+          "version": "repo-lines-v1:sha256:dc50d7d392d0c0774f683b7bd10283116d3bfc5336ec15a85ba4b3d44010f11e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4MDZmMTU1YzVhYzFhZTI3MjJjYTA2ZjJhYzljYWRjYjg4MWI5MTIzY2I2MjRhM2MxMDQ3NWI0NDQ5ZGMyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ2YTcyYWEyYzUwNDcxNGJkMGVlMzg5MGVjNjBiYTRhZmI2OTczNGM0YjNjOGIzMjI1ODQwMzU0Y2NkOWJhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk2Mzk0MTA0MTA5ZmQ5OTllNmY2MzgxMDAwNzg5OWE4NjAxY2ZjOTE5MmMzMjBiZWY0NmE5YjQ2ZmRiMTQzMiJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L42-L44",
+          "version": "repo-lines-v1:sha256:b1cb3f0799fca1394b4b4c1b51c065e9d9a21c5c3c3265445969c7fd2f67f116:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I4NjEzZWY4MDdlYTg2OTY3MmRmZjZhMDMyYjA5OTE3NmUyNjFiZGQxYjdkOGQxMThmM2RkMWY4MTlmN2M2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzN2QxOGU0NjFiY2I0ZGYzZjkxNjgxNzJmNjU0NWZmMDc0NDViYzMxMGFlYmJkNjM0OWU2MGI2NTBkMjk4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDI2YjY1OTY1OGY5ZDAwNmU4YzY1NzFlNWRhMGU5NTBkOGM1MTYyMTVjMmRkYmNiNzY0Y2M4ZDFkMDllZGNiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQyNmE4MGEyODI5MGVjOGM4NjNiYmQyNDNiODZkYTMwMjc0NGRiNTgwYjExYWE1YjFmNWJlNDBiZTBhMWFlMSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L6911-L6922",
+          "version": "repo-lines-v1:sha256:359b73810c8f37856f9d5edcd9898d3b0bcd4e31009e6d235ab2302630fd218e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MmZiNGYzMjdmZmRhN2M3MTJjOGE0MTQzOTY3OGFhYTRlYWI2N2ZlZGMyMGQxYzEzZGYzNjEyYzQ2ODcxZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhM2I5N2RiZWJmYjQ0Yjg0NTg4MTU5NjcxYWEyMmVhNzNmYTkwMDI4ZTk4NzUxMGQ2YjQ3ZmRmZTE5ZDA5MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ODM2NzM5MmZiODg5OWY1NzhkNWJkYTllNDIwNmFmZTdlNTYwMWRiNDc3OTBmNDdhNjBhYWY2Njc2MDZmOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzYzhjODdlNTc4NGY3YmM2ZDRhNTJkNTQ5YTdkZjQ3MGY5MmExNGNiYTdkNzkxNWI5ZWFjZWM5M2Y2NjUxNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60346d7990304652b1cc51e6035575ee",
+      "statement": "remount 与 jump_to 都在 worker 线程上以起线程前快照的当前标签页路径为输入，先 mount::list 再 device_of：remount 在确认有挂载点后执行 unmount(id, force=true, eject=false) 再 mount(id)，jump_to 直接取 mounts.first()；两者都返回 Answer::At 因此都会被 go(at)，缺设备或缺挂载点分别报「不在任何设备上」与「没有挂载点」。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3219-L3233",
+          "version": "repo-lines-v1:sha256:c8c69863a1e39d0a13b923c8fddb462a0cbe692200a7f62036e71c6eeacafd94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODA2ZjE1NWM1YWMxYWUyNzIyY2EwNmYyYWM5Y2FkY2I4ODFiOTEyM2NiNjI0YTNjMTA0NzViNDQ0OWRjMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NmNkYzFhZTFkYjQ5ZTM1ZWEyYTgyNTY1NTgxNmI2OWFiOTVkZjJkOGZhNDQ0ODlhMmIzNGU3ZTc4OWQ0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxMDU4MzMyYzkxNWFmMTcwMDM5ZTRmZjQ1OGZiZTkwZjQ2YzlkZTczYzU1ZTI0MWI0NTJkOGMzYjQwMmM1OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMmFmOGU0ZDhjZTE1ZjY1MWI0YzY3MmYyNzk3NWQ5MzFjZDA1YWM3ZWE2ZGU1NjE4MTQ4N2E1ODdmZDVkNDYifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L3263-L3270",
+          "version": "repo-lines-v1:sha256:8737b70ae141d4a896630d3cd3655d5452142165b5a91af3192caf19bcc1f970:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE4NDAwMmQwMTM4ZTk1NDA2MjVjZDUxYzMyNmM2NTI5YmQ3NDNhYWI5NzA2MDAwNjBjNTg4ZGJhYjVmNjY2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDVmZmFjN2Y1ZTA1NGI3MWM5N2M1Y2Q4ZDMwZGMyODk1Mzk4NTM0ODJiZTZmN2Y3YTFhNDI0ZDM3MjU0ZWE5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGViYTBhZTMwYmJmZWZiYjg5NmU4NzU0YTY5ZjQzZTM3N2ViYTUxZmUxMWJhMDI0N2ZiNmUxNWY4NDE1NjcwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Y1OGVhZGVhYmRhNTUzNDdjYTBlODhlMDQ3YTE2Y2FkZDRkNGNjNDBkNjYxMDM2ZDA5OWMxYjI1ZDE5NTkxOSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L6847-L6866",
+          "version": "repo-lines-v1:sha256:879ad3544d4bbb1e5dd9dca08b4aef8b02b0e77ae7835ab02d28baedb7bf068f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNDcxNDI1YmI3NDhkNjEyNzBlYjdlOTNlNzlkYzZiY2IwZWFkNGRkNWYzYWI5MGE2NzViNTgzMmQyYWRlN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMWYxNDVhOGMwYWQ2ODdjNTJiZjgzOTQ2NmZhMTA2NGQxNzI3NWI0Mzg3NjliYmI2NzZlMzQ5ZGNmZTQ4NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOWI3NGY1YWQ3ODgxMDVhMWQ3MGUyZWZjZjAwYWIyY2I5YjdlZmQ2MGRkOWU3MzIyY2I4NGE0OTU3NjMzZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4ZjU4ZTFlNjk3OGNhMDM0NmQzOTM4ZGRjNGM0ZTQ3NGY3YWYxNTYyMzRlMjRiYjA3MzhkNjUxNmIxYzJhOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47e0a311e9a64428802f1c233f32185b",
+      "statement": "DeviceDo::Uri 是明确的占位实现：三种远程挂载编辑只推一条 warn toast「GVfs 远程 URI 的…暂不支持（handoff 留记）」，没有对话框、配置写入或 D-Bus 调用；DeviceDo::PrevCwd 则完全不起线程，只是记下当前路径、travel(true) 走标签页历史，路径未变时 warn「没有上一个目录」。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L3211-L3218",
+          "version": "repo-lines-v1:sha256:d024f7b8dd88fa0c23574d652aa43ba7dab2960f0b67087fa33583576718bf99:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA3MTRlYmIzNmFjOThmYzNlM2ZlNTUyZjQzOTk5NTU1NDg3NGY1NDk0ZmY5YjY3YWU5MTU3ZDE0MTQ4MGQ4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAxMDk0Y2Y2MmFhNjkzOGNiNmMyNmYxMDU0NTMwYjFmZmE4NDAxODRlODBiNzQwNGU5OGE0MTE3ZGVkZGEzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzliOGE2YWNlMmQ5ZTI2NmMwYWY0YjllMDM5YjJiYzhlZGJlMzFiOGMxZmFiNjQ1YWFiODRhMzNlZDQ2NGYzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFkYTU2NjkwZDg1NzQ4MTVjOTEzM2M3ZjhlZjZkNWQ3NTBmNWMzNGE4NDA1ZWI4MzY5M2YyM2Q5NDliOWI5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1caed4999524045bb9d70313160afeb",
+      "statement": "设备展示规则的安全网只有数据结构层（mount.rs 四个单测覆盖 badge 降级链、裸盘过滤与 label 回退、排序与行文本、最长挂载点反查）和解析层（device_door 与 gvfs 族单测）两级；mount::list/mount/unmount 一次都没在测试中跑过，仓库也没有 tests/ 目录，D-Bus 调用形态只能靠真机人工验证。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L8095-L8108",
+          "version": "repo-lines-v1:sha256:b5f4bd4d5b5751486e15f2393807eabf70aec874a3acbbabe875a950fcfdb9b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmZGQxYzliZGY5YTU2ZDJhMWNkZDhhNzZmZGY5ZjE3YjU1ZTMzMThjN2UzY2NhMDQ0N2M0YzRhZWExOTAwNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4ZWQyYTRlOWMzYzQ4ZDI5MDVmNTgzYTk1OTg4MzkyYTVlYzYxMzJkNDlkM2U0YTA3Mzg3NDA4ZmE2MjJhMjcifQ"
+        },
+        {
+          "resource": "repo://src/keys.rs#L1064-L1074",
+          "version": "repo-lines-v1:sha256:faf7efde98b96a64eb02f693820d040960026f4aafa72dcfda301144f6446936:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjODNlZmRlYTdkMmIyMzQ3ZjRjNzg5Y2YxMGYwNzczMGU1MDhlYzVlMWUwOTlmMDIxZDc0ZmIyMjdlMGRlMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMWViMTQxYWM0MzdjYTIzMTgyZDQ0N2E3NDFlYWFkMDI3YWUzODkyNmFmYzE5NWYwYTFiOTE3NzdiNjY0OTQifQ"
+        },
+        {
+          "resource": "repo://src/mount.rs#L238-L325",
+          "version": "repo-lines-v1:sha256:89b41fd83222dee5dbdc57e9b915f11ae27eb48bb443603c492e4b2d57d9fe1f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViODc4MjQwZDBiMmIyMGJlZjA3NDRhMzRjMDlhOWY1MmM0OWYzYWI2OTk3NjVkZmZlZDUwZWI1YzUxOWQ1ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-08T09:22:58.504Z"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "updatedAt": "2026-12-08T11:47:01.259Z",
+  "command": "update",
+  "model": "workbuddy/deepseek-v4.1-flash",
+  "status": "interrupted",
+  "language": "zh-CN"
+}

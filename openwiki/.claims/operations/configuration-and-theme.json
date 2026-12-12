@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:af242fe061ea71c190dbfa98ca751f94c20204af0634e3dd26db64cebffc51c1",
+  "claims": [
+    {
+      "id": "claim_84265c9ddc7641fc9688d2f72a8f71c6",
+      "statement": "配置/状态/缓存三条路径全部由 src/config.rs 解析，各自先读 XDG 环境变量、再回退到 $HOME 下的惯例位置，取不到基准目录就返回 None，此时调用方既不读也不写：Config::dir/path 用 XDG_CONFIG_HOME 或 ~/.config 加 crabhop，Config::state(name) 用 XDG_DATA_HOME 或 ~/.local/share 加 crabhop/name，Config::cache(name) 用 XDG_CACHE_HOME 或 ~/.cache 加 crabhop/name。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L46-L90",
+          "version": "repo-lines-v1:sha256:e378404c69708673c11f4ea15c11e1a674b20a8a36fcd4afb4ab86e4a08b7851:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZTllNmFhYzczZmNhNWE2ZGNkMGUzOTliYmMwNTIxNTU5MWQ2ODFiNzU3ZmUxYTQyNzE2ZGQ5ZWM0MWU5ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YmJhYTExODhjYTIwYzdjOWY3ZTlhYmQzYzcyYjMxNDc1ODk5ZjA1NTg2ZmVlYmQ3NmEyMGRmODEzNmU3NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiZjJjZmJhZDk3NzI2MzU0MzcwODJkMGY5MDY4MDgyNDdmZWRmN2IxNDVjZDliNGVjODA4ZGM3MDM4NDMyMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca501dbee1cf405ea8330d7d04480b87",
+      "statement": "Config::state 与 Config::cache 形状相同但语义不同：state 存放用户数据（bookmarks.toml、frecency.json、open-history.toml、shell-history.toml），并提供 state_dir_for_tests 的 OnceLock 覆盖钩子；cache 存放可重建的预览产物（preview-text、preview-img），且完全没有测试覆盖钩子，测试中的缓存写入仍落到真实的 $XDG_CACHE_HOME。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L154-L166",
+          "version": "repo-lines-v1:sha256:cfbb5f280f7700124a5ec61ab5bb89b0340561e2be0acecfa912e95c868162aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMjNiZjM4NWQ2MDdkNTU0ZTkzMDY0YzFlMWMxYzU0ZGJiMjc2NjVkMjUwNDhmYjcyYjc1ODM4OTY3ZDcwYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MzNiNThhZDAxN2MxMmI4ZDkzODkzMjk4N2JjNjU0ZWFmZDM1ZTIxYWQyNzIwNDEzMjMzZjI1MGRiZjYzZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+        },
+        {
+          "resource": "repo://src/config.rs#L73-L90",
+          "version": "repo-lines-v1:sha256:cf0583f4d313b0b9a8030a5afdb6e834d6bb2712a9dd3717eda75c3df2832b7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YjJmZGQ3NjBkMDgyZjlhYWYxMDRhY2UwYjJmNTIxNDliMDVhYmU4OTgxNjNiNjM2NWY3MjRjYmI1ZTdjMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ODFjNzZmZTE3MmEzZTI3NTllMjNjYWQyYTlmMDJmMmFlMDhjZTk0ZDdlODExMmY1YTM4M2MyMGQ1ZTljMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiZjJjZmJhZDk3NzI2MzU0MzcwODJkMGY5MDY4MDgyNDdmZWRmN2IxNDVjZDliNGVjODA4ZGM3MDM4NDMyMmIifQ"
+        },
+        {
+          "resource": "repo://src/frecency.rs#L24-L40",
+          "version": "repo-lines-v1:sha256:9c97c8ef3c528123e465610e892d3b5de0bac8c1cdbc693eeca26f828a0fb8c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDg2NjlhNTQ4ZDQyMjg1ZDAzYzRjYzg1MTBkZWQwNmZlYzE5OWRjOGU3NGQwNGZmMmVjNTcwM2JmZTE1ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YzkxMWM5NDdiY2ZmMTYyMGY2MDUxN2VmMjQ2YTk2YzY1M2ZlMmFmM2ExMDVjM2Q1MWVkNTYyNGQwMDBkZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMTg5YzVlNzg3Y2ZiNWRlYmIxNjYwYTM2NTcwMjdmYzBmMWUwZjQwMzUwYmEyNmUyNDQ5ODI5M2EzY2Y5ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1NGQxZTZlZGUyNDUxZDViZGQ0YmRkMjY5NmZmNzk0NWVkZDQyZWNkYTBiODQ2YWNlMGNjN2MyNzUwMGQ1NjcifQ"
+        },
+        {
+          "resource": "repo://src/preview.rs#L1917-L1930",
+          "version": "repo-lines-v1:sha256:8f230b589635e7a9bdbffc74eb8a8232f09818b290e4b8d9bc5ec6a5aaee3de7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MGMzNDIyMWNiYWI5N2I4ZjcxZGU4ZDUwZGYxNTg2NTFlNWRmODlhZjViNjVkMzA3NzI0MGNmZTY0ZmFiNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NmYyYzZjOWUwNzk3MDY4Yjc5N2U4Yjk2NzExMzk2ZGQ2YTU1ODFjYmRkOTM1ZmRjYmFmOGVmNzBjOTYzYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5202dd7b997413da2d3f3effbc87be3",
+      "statement": "Config::ensure 是唯一的建目录入口：已存在直接返回，否则递归创建，并在 Unix 上把目录模式设为 0700；状态文件与预览缓存的写者都先调用它，失败即静默返回。",
+      "evidence": [
+        {
+          "resource": "repo://src/book.rs#L22-L40",
+          "version": "repo-lines-v1:sha256:ebdbb7ca6d82757f307b80927fb8cdf173d82881e37b7ca6354300753244bf0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMDllNTMxNzhmZDVjZTllOWIzMzlhZTNhNDUxMDY3YmU4ODU3YTI5OTFmMTgwNDE2OTcxMmM4OWIxMDc5MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NmExOTc4ZjhmZDdjZTk5OGZiOWFlMTA0YThhMDk2Njk4NWRlNTZkNGMwOTNlM2VjMTM0MmZmYTBlZWI3NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYjE2NTc0NWEwYTEwYTI5YjNlOTg2Nzg0YzRjOTJiOWRmNjBjZTkwMTQyNDlhMDI2Mzk5NzVhNTNkN2U4OWIifQ"
+        },
+        {
+          "resource": "repo://src/config.rs#L92-L105",
+          "version": "repo-lines-v1:sha256:72ac31b06cf90ebb7f820ee61fc4400fccbada7be5f287712df6dd7ff5263127:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNzc4Yjk5ZjA2YmRiMTMzMmMwZmNhMjg4MjQ0NmRhOWMzMWNkNGQ2ZDI2ZTI5ODA5M2M0NGFjZjcxMDVkNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYjg5YjkxMjFhODQ5YWJjZTkxMTk5ZWIzMjEyODE4OTY3YmZhYjYyNzg3NTlmMTVlOGI0NWZkMDgzMGU3MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1YjI0MzQ4NmRiOTUwZjE0YmNkNzA5ODU5MzVkZjI4N2MyYjMxZjU2ZWU3NGU4OTk5NDVlNTIyYWFlM2MxNjMifQ"
+        },
+        {
+          "resource": "repo://src/preview/img.rs#L259-L270",
+          "version": "repo-lines-v1:sha256:ff707a5acfc827cab998734ebc66dcf16d2fb1cece7f8c56c5a4aab8d88c2fa1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhM2MwM2U4MGJiMGIxMTc5NGRmZmE3N2M1MGNiMDE2MDFhZjRhMDdiNzMxOTQ0Zjk1YWZlNTA0NDBmZDc1NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmOGFmYjRiNGMyZjhkY2IyZmU5ZjcxYmZjNmJmYTI3NzE2YTFhZjFkYzExMDIwYWNjMmQ2NmZmMDE5NzU5MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMzAxYzM5YWY2ZjZiODdhM2MwZWMxZDIyNzg1MjI5NWNkNDY2OTgzZDBjMWI2N2VhNGE5MWFiNWU3YWI1YjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3cae4aebee88455088d1d58948d14305",
+      "statement": "Config::mimeapps() 取的是配置基准目录的上一层再加 mimeapps.list（即与 config.toml 同层的 ~/.config/mimeapps.list），因为这本账由整个桌面共用；而 freedesktop 缩略图走自己的 ~/.cache/thumbnails/<name>，不在 ~/.cache/crabhop 之下。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L62-L71",
+          "version": "repo-lines-v1:sha256:be97776999fbb5be3d7ae44b678a6ff6b24903c8050b9e80aeb4255cbe2851d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NTcwMWZkM2M0YmUwYjgwZDFlMTNjMWI5YzU0NmUxYmUzN2Q1ZmYzYTI3NGQyMzAwNTFjZGRmMjg4MTUxMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzODcwZGI5YTEwMWJjNTgwMWY2MjcwZjBmMDRiOTE4NmI5M2E3MDRjN2Y2ZWQ4OWU5OThkZThlYzAzZWM3ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ODQ5MzAxYTI2ODA0NDhkZWUwNmM1OTg3MDZmYzY3ZWFmZmRhOTI1OWVjODViNjg3NmNjNWM1YTdjMWUyMzIifQ"
+        },
+        {
+          "resource": "repo://src/preview/thumb.rs#L203-L211",
+          "version": "repo-lines-v1:sha256:4fd191bcd944669d1e018ac783a31996f58c9aeb9ff16f381bf9684d7497c8ee:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ViODdhOThlMGQwNjI4YWJhZTQwZWQ1YjUyMDMyZmI3ZTc0M2FmOTYyYzUwZTFlMDYyNzlhNmYxZWRlYmY2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDExZmFmMGJiMDM1NWQ2ZDQyOWY0MDhiZjAyNzJmMGEzMTRhZTVmNjljOGE2YzNhNmEyYTVhNWEyMjU1NTYyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffe5242aa9f44ccba92d8a97a6132c63",
+      "statement": "config.toml 只有 [columns] 一段三列比例，三层都带 serde(default) 因此缺的字段保留出厂值；Columns::shares() 把三个数收成数组后整体校验，任一值非有限或 ≤ 0 就整体退回 SHARES = [1.0, 4.0, 3.0]，而不是逐字段夹取。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/config.example.toml",
+          "version": "repo-file-v1:sha256:ab4c7321f540133cef29df1795c16ec047ef8feaa432d6f3a2fa77d97b08de25"
+        },
+        {
+          "resource": "repo://src/config.rs#L172-L181",
+          "version": "repo-lines-v1:sha256:c890f92d6e4886c7ba0a15ed5bafb6c41b85ea224271e8f083ff86ca166a0feb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZTFlYzQ4Yjc0YzkxZGM1ZjIwYTZhNzFjNjZhM2I0MWJhOTczNmViMjdmM2ZhNmNkYzQ4NmMxYzAxOWI5MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZGVlMDI1ZWY2NGE3YzczMzhjMzgyNTQyY2JmM2M1MTg4ZWJlZmE2ZDBkNjVmZTEzZDQyOTViMDY3OTcwNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZWNhZWYwYTNiYWVkMjQ3ZmVlN2RjNzk4MmIyNzI4ZTdhOWI2NmNhMTE4NjE5NjI2ZDk4ZmFiOWUxN2EzN2MifQ"
+        },
+        {
+          "resource": "repo://src/config.rs#L5-L45",
+          "version": "repo-lines-v1:sha256:a1a9a4da45817bf69dc345bdf4cf1174b056ee7ec8a9c680a65f58bed7efe5b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MDc5NGE2MDA2MzNhZTY5ZGFlMWYzOThjYTk3ZTc5Yzg3NDc5ZDFjNjE3MDg0ZTRkMTgyODZmMTlkODFjMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZWU5YzY5NTkzZmM2ODkzNzg0MGFlY2YyYjgwNGQ4MDRkMTY3NThiMjgzOTIzMDA5MTU4MGUzMGNhZTJhN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczOTZlNzkzYTM1NDBmOGQ5ZTVjNmVmMDIzYTBkODFmM2ZkNDE2ZTRmOWExY2ZmMDEzYTQzNDJjNzZkYzU5ZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f209d41219f48c9848309f06708b9ac",
+      "statement": "Config::load() 把文件缺失、读取失败、TOML 语法错误与类型不符一律等同为「没有配置文件」并静默回退默认值；Config::save() 则用 toml::to_string_pretty 序列化整个结构后整文件覆盖写，因此拖动列宽落盘会重写整个 config.toml，手写注释与未识别段落不会保留。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/config.example.toml#L1-L9",
+          "version": "repo-lines-v1:sha256:ab4c7321f540133cef29df1795c16ec047ef8feaa432d6f3a2fa77d97b08de25:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA2NDk1N2I2OTk3NWExNWM2ZmI5MmZmZjFlNjFlY2FkMDZkOTVjNTgyMmE5ZDU4M2FlNmQyNTBiZjVkMmU3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdlZTRmNWNlYmVhYTFjMTcyZTNlZDQ5MTZhOGQ3YTc2MDE5MTI1M2U0NjcyOTlmNWE4YTkzZTRjNTk3N2JiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/config.rs#L107-L127",
+          "version": "repo-lines-v1:sha256:1108af0446043b8cb40285bb2a611e34c4423f18918a9b32aa56a34487665026:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxOWZhNDhlNzBkZTM2MmYwMmQ1YzkwMmNlOGZkNzk5ZWZkZDczMmNhYWIzZmJlOWQ0YmJmNWI0NjEzZDJiMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYzYwMDMwYWQxNzRiZjE4ZGJmODgzNDkzNzNiOWFlZDZhMzEwZGI4Y2I3NTA2YTEwNTFlZmRmZjAyYTViYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMTE5NDk3NjBkZDI0MjNjZDQ2YTgwYmY4MTY3MGUwZjVmZTJmOGYxOThmZWE2YTRhYWQ2YmIxMmIxODEzMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0642120f2a5e4fe1af6cd3207a695e10",
+      "statement": "列比例只在拖拽结束时落盘：拖动分隔条期间每帧只改内存中的 self.shares，drag_stopped 才调 save_columns() 把三个数写回 config 并保存，双击分隔条先复位到 SHARES 再立刻保存；保存失败只 eprintln 一行，不弹 toast、不改 UI。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L4996-L5007",
+          "version": "repo-lines-v1:sha256:33636473a75df6c7062b444dd039e0efb4d642815c1dc1c784895a83ecdd70e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMmU2Mzc5M2I4NDRkMTU4ZDk1MDkzNzM5ZjE5ZDM1ZWUwZDEyNzEzNDcxYTVlNmMyNjg4Zjg5ZmFhM2UwMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyNmIzY2MyMmYwZDJiYzgxOGE4NThmYTEyZDQzNTBmMzRmYTc3ZGExMWY3MzgxYzBmMzk2MzZmYThkNjUxYWYifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L5184-L5192",
+          "version": "repo-lines-v1:sha256:34560b9e1361f8a2ee0383566f63a2ce10856c04bebb62970cac809d6b93a0c9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWMzZGIyMWEzZjliMDg3YzkxYTU5ZTZhNGNlM2MzODE3NDRmNWEwYWVmNjEzOTRkOTdjY2IwNDdjZDY4ZDBhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdmMGUzMDNmMWY4NGQwNzYyMDc1MTE0MDZhMzk2YWUzZDU4ZTBlOGZkY2ZiZTExZGNmYmM3MWJiMDc2MDExZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTRlZWI0ODVmYmQxZjkyY2U0MWFmYjU1Nzk1NzZiYzlmOWNhYjU3YTA4ZTNlNTRhOGRhZjFmNjc2MjNhY2EzMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fdf5f415c0841cbb3374b00437148c4",
+      "statement": "theme.toml 不走 serde 反序列化，而是手写的一趟 toml::Value 遍历：以 Tokens::MOCHA 为起点逐字段覆盖，因此部分文件天然合法；未知颜色名、非字符串值、非 #rrggbb 格式各自记一条 note 并跳过，非 TOML 则记一条 note 后立即返回出厂配色。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L113-L148",
+          "version": "repo-lines-v1:sha256:ffd195f3b09d12edc3fbda0cd037a3e91265ef167ec7bd9766525bf5254a7a91:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4N2UwMWE0YmQzYTZjNTlhNDVjYWYxYzliYzdkMWQ0Y2ZkYTEzZDI0Mjk2MWRkZmI0MjkwMjk1ZjMyNjQ2NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMGY0ODU0ZTUxZjQ5ZDFkY2I0MTdhYjRiZmNkOGFiZGZlZTgxZDExNTQ2MjExNmYzM2U3ODA1NmIyMjlmNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiZThmNGUyMDhmMzI3NjNjMmI5ZGNjNWNjY2IxMjgyZDFjMjNhNDlhMmRkNzM0ZTFjZGYzOGRmZGZmMTg3MzcifQ"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L289-L309",
+          "version": "repo-lines-v1:sha256:d2a3f2ba50468a5be5c9b527df6ddb00ceb8787c2794fb646f089686a258f315:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZWNlMjk3MTg3MTI1MGMxNWNjYTFiNTk5ZTU5YmJjMTZmM2NlN2U5OTkxMDdjYjZlNzc0YTViODczMTRiZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMzNiMTBjOGRmYjMxNWQ0YTZjODU4Y2RjMjQzMmQ3MTZiOTAxYmIxYTc5OTQxY2JlZjk2ZDFmZWU1OWZkMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58a6e631dc8c47c9a52a978d28422c6e",
+      "statement": "theme.toml 的三个列背景支持按位置的别名：left/parent 落到 mantle（左列）、middle/current 落到 base（中列）、right/preview 落到 crust（右列），另有 22 个按用途命名的令牌。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L150-L179",
+          "version": "repo-lines-v1:sha256:6cba60707134000b89a3835c4b6a84e0a47fe27025d5ab63b70b71dc41b001be:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MWYyYmVmODI3OTY0ODcxNDc4N2YzMjI0NDBlMWYwMWMwNDVjOWVmZjkzNWI0NzNhYmQ0OGZiM2UwMGYzZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzMzQwOWYxZjljOGRhYzVjZDBkN2U2Y2Y1MTllNWIyNjQ4NmU4YzcwZTVjYzAwNGQ3NzA4Nzc3NTM0MWYxZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNzVmOTYzZGIzOWQxOTAyNmM1M2FiMzVhZDkxMDlmYjA1NDRmMzYzOTJmNDQ4YjA1YTM1NTFjZWNjZTdlMzcifQ"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L311-L317",
+          "version": "repo-lines-v1:sha256:af750da5eb9f9a04e995fd08fe02bc19dbe410ff7b3f68d038756b92759cd276:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk2OTlmOGU5YmU0YTVhZTdhYTRkNDk0NzU1M2U0OGE5N2IxYTkwMzBhN2JjMzNmZjgwYjUwZTZlNmI2NGQ3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA4MmFmYzNlMWQyZjQ4NjQwMDgwNmFlNWUwNDhkZDZhNjk0NGI4ZDkwMTE4Mjg2ZTBhODczOWUyNjNiMjM0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk4NzFmNzFmMDI0N2I1NGQxZmE2MGNjNTBhNmQ0ZjYyM2E4OTBmNzQ2NWJiZjlkODIzZWZiOWJjNzZiMDQyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3efb5ce85ba54652b64985273a7d2325",
+      "statement": "packaging/theme.toml.example 就是完整出厂集，单测断言它解析后零 note 且与 Tokens::MOCHA 逐字段相等、[colors] 表长恰为 25，因此改任何出厂颜色都必须同步改这个示例文件。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/theme.toml.example#L1-L24",
+          "version": "repo-lines-v1:sha256:c4e257f801a45b25051e9bc5d081a2d0ccaf165d3160c74b0707e5d0db4f4464:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZDE0NTg5NzVlNWVkNjI5YzY1ZmFmOWRiMmNlMmI4NmU1YWIwYzkyYzE5NDZhYzZmMDk1N2JjZTQ4MzBkZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YTM1NmRjYzhkNGRlNDFjZTljZDg0MjI1ZDY4MDI3NTZmZTJjOTUzMjY3ZGMwZjk4MjNlNmY1M2RhMzQ2M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwZmU4YWVhZTM1YzlhNDQ1ZWFjOTY2MGM2N2Q3MjNhNTAzYWExYWY3ZmY5OWRlNWY4ZGY0ZjUzNDhjYTVjNGMifQ"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L268-L278",
+          "version": "repo-lines-v1:sha256:d0a79c840755aacfa3f209bcd4449aad6b39075f9703dd909c2893936b525f56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZGVlMDI1ZWY2NGE3YzczMzhjMzgyNTQyY2JmM2M1MTg4ZWJlZmE2ZDBkNjVmZTEzZDQyOTViMDY3OTcwNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjY2E4NGRjYzVkN2E4OGMyZjlhMWZlNmY1ZDVhZTM3ZTdiMmE4OTRiZDdkMjNjNTVlMjk3MjljM2NkYzhjYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10c1cfd856714f0cbcca9eb034fb274b",
+      "statement": "字体与颜色走两条独立读路径：Tokens::font_path() 会再读一遍 theme.toml 只取 [font] path，并展开开头的 ~/；[font] 段坏掉时全程 ? 短路、不产生任何 note 只是静默不换字体，字体文件读不动才打印一行 crabhop: font <path>: <err>。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L191-L194",
+          "version": "repo-lines-v1:sha256:c63d1b08c66bd51d52d4f6584ad3024ab84b2530f4302b0e2834daba65464225:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4NmZhMGYyNzc3MTU2YzEwZDViNjFhYjk3OWE0YTNhNjI3MWViODJkNWQ5MzdkNDZiYmJjMDIwZTk0YzMwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGEwNzZhODY2MjlhNmRiYWFmMDljODA1ZTU4YjMzZDMzMWU1N2Q2YmQ5MDg4NWJmZGQ2Nzg1MDZlODVhOTExNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZhY2U3OWZlZjQ1ZDAzZmU4OWI3NWQxYjZjNDQ2YTNkNGNjNjM3MTU0NjU5MzA3Njc1Y2FjY2Y5OTI2YjgwNyJ9"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L255-L263",
+          "version": "repo-lines-v1:sha256:199925ccabf94af57bccde978134a6a1389744e6b205bc34d22510b9568727f6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM0ZjAxODNhYWM3OTgyM2ZiOWUzNjY1NDQ2ODNmNGExMDM4NjhkYTQ2N2E2OGJiYmMyZjgxOTlmMzhkZGEwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZkNmEzYjYzOTc1MzdlZDdmYzcxMzI5YjA0NTI2ODkzMzJjZWJlMzI5YWUyYmQ3YjE3ZTA1ZjNlOWYyMWNlZiJ9"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L320-L325",
+          "version": "repo-lines-v1:sha256:03c712dd8a21121780dfdcd0a9e7f20b08e9cb214518e470cfbe66d297e2c8ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU0M2Y5MjMxNTEyM2ZhMmE5NDAxZTMwYjNjY2I5NzgyMzA0MjIwN2Q1NWQwMmFmYWY1OTlkZGFiMDEwNDc1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA4MmFmYzNlMWQyZjQ4NjQwMDgwNmFlNWUwNDhkZDZhNjk0NGI4ZDkwMTE4Mjg2ZTBhODczOWUyNjNiMjM0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a35fe134339b40039a0b5e18e727feef",
+      "statement": "用户字体被插到 Monospace 家族的最前面，内置的 Maple（nerd 补丁版）留在它后面，因此用户字体缺字形时图标仍能回退到 Maple 而不变豆腐块；install_with 同时重设 Body/Monospace 的 FontId（16pt）与整套 Visuals。",
+      "evidence": [
+        {
+          "resource": "repo://src/tokens.rs#L200-L253",
+          "version": "repo-lines-v1:sha256:7da1c8cb61c229815fc67efe6bdbb8f0ede82e1ad4c3383f5ab57e3a9a45fcb6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNzQzNDI5Mzk2MTNlYzVmOTc0YzY0OTI5NDFiOGZiY2YxNjJjOGQ4N2Y3ZTJkZmQ5MjAzYTM1MjlkMzBmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmZWEwNzcyMjc3ZThlOWVlYzUwZjc5ODkzYjQwNDdjYWJmNGFhYzEzOWIyMWUyZjVhYzExMzUyYWI0MGU4NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyOWU4YmQzZTBmM2ZmZjM3NGEzOTdlOTdiOTUzYzY5M2ZhMmMzODFlZDM2ZTA3NzM5MjJiZTQ4NTU2MjE2NzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3706782f9c1f40acb553ff8ef3496c4d",
+      "statement": "theme.toml 热重载的监听链路是：notify 的 recommended_watcher 以 NonRecursive 挂在 Config::dir() 上（因为编辑器保存会 rename、盯文件会丢 inode），回调按 file_name() == \"theme.toml\" 过滤，命中后 sleep 200ms 去抖再经 mpsc 发一条空消息并 request_repaint，监听线程随后 park() 等待。",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L44-L46",
+          "version": "repo-lines-v1:sha256:265dc2a30f2500b958e54cea0141e34798e33bc594b02aa6d3875be0d2a1e451:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc5ODBjZDQ2YThjYWU4OThhNzBjNzk2ZGJmOGIwOTY0N2VmNjM3M2E5OTA4MWQ0NDRlNzM5ZjJlOWNkYjY4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk2N2IyZGUxNzNmZjVmYTRhN2Y1Y2Y2MDc5OTIxYmEyNzMwM2JhOGMzMmRjZTUxYTkyMmI2ZmEyZDBlY2YyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc1ZWIzNTE3NDJkMmIwYTNjN2U0MjVkMzZiYTMzZmY3Y2ZmNjJmYzAyNjZjODgxMzdhODI3ODJlNTg2YmU4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMwY2M4MzlmMTg5ZDE3NWRjZGE3MzE2YjliYzYyZDUzNTUwODYzMmFkZTU1Y2M1N2FhMjA2YzkwOWI1NDZhMSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L530-L553",
+          "version": "repo-lines-v1:sha256:a45f66cab0b297393fbe1a6c2f82db2448b4a9af48aeeedcdb0eff69fdeedecb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MmJiYzJkNjE5MDg2ODI1MjYwMGU1MDQ3NjA0YzY3YjA4ZTRkOWZmZGRlMTJlZTVmNTRmZGJjNDMzNzU3ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4YmE5MzhmYTdkMDkxNWFkNTU1NDIyMGNlNDJmMGZlMzJiZjI4NDNjZDgwNWQ4NWRkYjVjNmRmZDNiYTVhYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzN2YwY2I0ZTI5ZTg3MWY5NmQ0YzVlMDFkMmE0NzcxYTZjOWMxOGU1OWM5YWI0OGYyZjlhYTVkZDdhY2E1ODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb4db90a80c24fa2b26e293d0cb972b5",
+      "statement": "消费端 theme_poll 每帧先 try_recv 判有无消息，成功后把队列里剩余的消息也排空，然后只调一次 Tokens::reload() 重读并解析 theme.toml，notes 逐条 eprintln 到 stderr，接着换掉 self.tokens、调 Tokens::install_with 全量重设字体与 Visuals，最后推一条 Kind::Ok 的「主题已重载」toast 并 request_repaint。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2722-L2743",
+          "version": "repo-lines-v1:sha256:a4fbc12e06ddfa420eb57827130adb6a90946a481098a8e91cd2fda3c270d1d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMjgxYmQ2MWQxNTI4ZjFkY2JiY2IxOTY5ZGE4MzgwYjEwZGVhYTA4ZTdjMTZmOWVmNzFkMDZmY2I0N2Y3YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2NmY0Zjk4YWViNmY0YjMyMDg4YTEzOTRlZTQxOGQ3OWY2ZTE0YjdhNDRhMmViYWQwZWVjOThmMzliY2FhZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNGQ0MTQ0NGVlOTdmZWMyNGQ0Yzk0M2I0NzczNmQxNzg3MzlkZGU1ZjUxYmJmMmVlMGIzOGQyYjE1MDlmOTAifQ"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L96-L101",
+          "version": "repo-lines-v1:sha256:f80f0e89efd2f7de236b00f995d214842ab308e443677174e8a7fed17facc5eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRkMjBmODY2N2IzMmFjZTZlNjUzMjBkZTBkYWNkYTIwNjI4MjkxMTJmNmZlOGQ0ZDY4NTI2YzFkZGIzZDMwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUwYmNhYjIyNmNhYWVkMjQ0NGE3ODJhYWU0MDFhYTg3MTFlZTEzOTcxZjBhZjY5ZGRhNzkxZDY1MWQ4MzZhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2E1NzMxZjRkOWM1YTIwMDI0NWZhODk3YzdlMDA0N2NhZjM1MjgwOGJmY2E1YzVmMGZhYmJlMDc5OWFkOTgxOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1f510a4105c486a971c2630841e3a44",
+      "statement": "热重载只覆盖 theme.toml：config.toml 的列比例与 keymap.toml 都只在启动时各读一次（Config::load()、Keys::load()），不存在外部改动立刻生效的路径。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L518-L520",
+          "version": "repo-lines-v1:sha256:94567d146a3ce0b4d978f2a25c75bf27c6d7a07d255627d6cc7eb5224fe89b87:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzODEyYTkyMjQ1NTVjN2U0MDNmYWFhZjYxMDI2YmVjYmZhMzcwNDBjOGRmMDM4MzI0MDg3ZjE0M2FhOGUzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIzZTdmNmY0ODhkMjVmODQ1YjczMjQ1NjE1N2Q0ZDU4MTA5YzA3M2FmNjdhMzJmOGFjYjgyNThhZmYyNTA4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODAzYzdhNDY0YTU4N2I5MmFmN2U4OTE3ZTQ5NTUxNGEyOWU2ZDljMDkyOTdkYWQ5OGY4NDkxYTAxNGNmODZkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDBjOTMwOGY1NzEwODllYTY1MzBjZjQwZjgwZTg2MzJmNjliYzBlNTU2YmQ3M2FjZmJkNzgyODYyNjAyNTc3MSJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L559-L562",
+          "version": "repo-lines-v1:sha256:3487e7519f99586f7598479480b55dc793252dbfbc1038f129e8b84b34eb727b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRkZGVmY2MzYTgzN2FlZjAwZDhiOTdmZDYyY2Q2MjZhODMyMzZiNDM3ZWEwNTY1ODdmOGZhNDU2ZmQ3YTYwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRlMzdmODhmNjU4NWUzOWJhNGZhNTAxZGQ4MzM4Yjc3YjZmM2U2MWYwYjIwN2E5Y2NlZTE5NzM0YTI0ODljYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGY1ZjJlZmE0MmRmZjE3NzFkNzEyMGM4MTM1Mjc3MzRlM2VkOWY0Mjc1MDdlMTk1MmEzNmMzOTQ4NWRiNGI1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNkZDc0ZTY0MGY2YTU1OGJkZmRkY2NlYTkyMTE5ZjU3ZjNiMmNjNWFhZDExMjQ2NDg0ZmEwNmIwMTFmMDRjYSJ9"
+        },
+        {
+          "resource": "repo://src/keys.rs#L262-L267",
+          "version": "repo-lines-v1:sha256:389534b6771bf21224789c2f34b43c68d113180f14fb6897d78d280598a5e5af:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY5NDUyYzYyZjE0YjQwMmQyODI2ZWZlMGY1MGM2MGQyMjBhODEzODk1MWNhZjliNTRkNjQyNTIzOGZiNWU5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBjZDFmYWRmNTU5ZjcwNzkyZTljZWEwNWVkNGQwNmUxNTVmYjc2N2NjMzZkZmEwN2M3YzExYzY4Y2VmYWRkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjllMzlhODhjZTZhNWRjY2I4NWIxZmY1YmRmMjVhODZiZmYwMzhiNDQ3MjRhODIxNTNhZjM1N2U4MWQxZGYwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQyYTlmMGZkYzIwYjMyZWM2YTc4NjMzOGVjNTg4MGFhYjNiYjI5MzViYzUwMWUwMzljZmI1MTdlNDdiNGNiZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_449c9c2487004e7490d1402e957583c4",
+      "statement": "keymap.toml 的读取绕开了 Config::dir()：Keys::load() 直接把 HOME 拼成 ~/.config/crabhop/keymap.toml，既不读 XDG_CONFIG_HOME 也不受 config_dir_for_tests 钩子影响；文件缺失则用 include_str! 编进二进制的 keymap-default.toml 作为 Keys::FACTORY，解析后无任何可用绑定时也退回出厂表并留一行 stderr。",
+      "evidence": [
+        {
+          "resource": "repo://keymap-default.toml#L1-L11",
+          "version": "repo-lines-v1:sha256:0992d4f30f9e88491d4f6063cb21b52a970890f4d7396f51236dbb041d7988f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMjhlYmQ5NmQ4ZDBlODM1MDhjNTA3MzEyZTBlNDU0NDA4ZDdjYmIzNjIyMGY5NmE2NTIyYWMzNzFkZjE3NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NWZjNWRkZjJiNTYwNjNjOGU0MTYwOTE5ZjYxZGI4ZGQ4MmRhOGQ1MDMyMGY4YTUwYmFjZjQ2MDMzZDQxYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMmM4YTFjZTE0MTY2ODQ4NmYxZGY4ODI4MDUyZDkwZDlhNDc4M2RlMGFiZjcyYzI2YWJhYjg4OGFiNzgwMWEifQ"
+        },
+        {
+          "resource": "repo://src/keys.rs#L251-L274",
+          "version": "repo-lines-v1:sha256:cdef2709485d81da8d812c691a9b4463d760e839dd4bc3480ea4e492e03ead34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZGI2NzY5YTAzZWQ0YjNmZjRkMjlkODM3ZDU3MDAzZTZhZGI1YjkwN2VhY2Y0ZTg2YWI2ODdiNTIwOThmNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllZDcyYmJmYzg5YzJkNWE1ZWEzNTA2OTMzNmI0ODllZjIwMzFkYmM4ODFiOTg0M2NlYTYxYTE5MTVlODY3MmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a5211bae8054e8d9de40b3abb2746e8",
+      "statement": "出厂文件在仓库里、用户文件在 ~/.config/crabhop/ 并整体覆盖前者；scripts/install.sh 只复制不覆盖——config.toml 用 heredoc 直接写且带 [ -e ] 守卫，theme.toml.example → theme.toml 与 keymap-default.toml → keymap.toml.example 的复制各带 [ ! -e \"$dst\" ] 守卫，packaging/config.example.toml 甚至不会被安装。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/install.sh#L50-L68",
+          "version": "repo-lines-v1:sha256:0880d97444f276824cb837fc77fa4f85b0a6d861ef1a1010ed9168bcb3628b8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNjhhMjc2ZGNmM2Y4NDQwMGYxNGY2ZTBjMzRjNThhNWFhZmZjMWUyMWY3ZDdlMmY3OWM1OTdjOGRkOTIwMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjY2E4N2IxNTgxMmZkYTk2ZDBiY2Q1M2VlZDFmMjBkMzhiNzQ4Y2M0NmMxMDQ0NzJkNTk5NmM0Mjk1NWY4ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NTMwYWMyMjcyNTBkNmE2NzRkNTExOGQ3ZDQ3MzYyNjY0MTc5ODNlYzE5MGM5ZDU5NmJkNTRiNzIxNGE4YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjOTQ2ZWUzM2UwZDQ2YWQ5MmI3ZTUyMTMwY2ZmZmI5OThkYTE2N2ZlYjhhNjlmMmIyOWM5MzAwNjg1OTFmM2MifQ"
+        },
+        {
+          "resource": "repo://scripts/make-tarball.sh#L30-L32",
+          "version": "repo-lines-v1:sha256:88553da3261c87032f4619d6854f7a3217973251c752cc6795a460604e348720:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQxNzczMjUyMmRlN2Y0Nzg3YjljZmU0MGNmZTIzMTI1MmQwNGQxZTBiM2FjZTJmN2U4N2RiYjMyOTNlNTViYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU5NDAzODljNmQ1MmRiNjYyZmQyZjU3OTlmODg5MDRlZDdhOGU3MTk1OWVjMmE4MWMwNDQ2NjRmM2Q0MzQxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmMyZGU4ODdjNzJkMjQ5MDUyNDk5ZTY3OGU2ZWIwYzI5YjkyMzk3ODY0MTNkYjBhNjAwYzY2YmY0MTA4MWUwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRkNTg2ZWNiNDVlMzM4ZWIwN2YzY2FhMTY1NTBmZDY2ZGUwMDAzYTQ4NzZhODkyZTBkNTQ1ZWFhZjRjZjNiMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_568db9c7210f46ee9d3fd3ede3f6b980",
+      "statement": "配置层的失败反馈渠道只有 stderr：所有 note 与错误都只打印一行（crabhop: theme: <note>、crabhop: font <path>: <err>、crabhop: config not written: <err>、keymap: ...），从不弹窗、不阻塞启动、不改退出码。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2734-L2738",
+          "version": "repo-lines-v1:sha256:4e12d6ab3842ca3f9b56e35ed6ea056100c800c486c851926a47147329b7e026:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAwMmUxMTdhZThmNjMwNGVjZWUyYzUwMTZmZGI4NDdkMjg4ZWFkZmI1ODFkMzEwY2FkZWUxZTkxNzcwN2MwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVhNGNlOTIwMDg3ZDg4NDJlZDJjMTdjMDU3MmU5NjMyZjI0OWM0NDI3MjI3ZjY1ZjBkNWIyYjU2NDIxYTg1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZmODNlZDJkYTU4MTBjNTEyOTkzNGRmM2E5NTI1MTc3YmNmMGRjMTFiNWRlYzNlZGI2MTc3YmYxMjBmYzRjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjJkMmRiMTlhMDRmZGE3NDBmOTczZGY2ZDFkNjk5MzgzMjA2NWUwNDNkZDQ3ZTYwNWQyNDQ5NGVmMmJkMzNkYiJ9"
+        },
+        {
+          "resource": "repo://src/app.rs#L5189-L5191",
+          "version": "repo-lines-v1:sha256:6807c2e5a9849250aeb3e3da51934d6a3a377cbc63799eaeb1976f5e0c2709b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhlZDcwYTEwYTE4OGZkZjk4NDk0YjJjNGRmZWExY2Y3MjBhYWEzZDBmZjc5MDA4M2Q3NDU3MTA2OWFlODFjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFhODIzNzJiZWMzY2EwMmQzYTNkMmUzY2M2ZWUzNmJlMGU1MDNkNTM5YjMzZjIzOWVmYTVjYmZjNWVhOTdlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjIzODMxMjAwZDNmMWU3YjdiZDA5NDEzYjBkZTJlMzBmYjM0NmUzNjJmNTYwYzg5MzMzMTkxMmIwNGNiOTRlYSJ9"
+        },
+        {
+          "resource": "repo://src/keys.rs#L270-L273",
+          "version": "repo-lines-v1:sha256:90c52b600f0cb107e5113162de8d2d1aa8cd308155f183736fe42b7ed2e6f732:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU4YTg4MWJmMDBiM2NlYzcwYmY4YmExMzU1ZjJiYTFhZGZlYzI3NDRlZmUwN2NkZmE4Mjk2MzA5NDRmZDcxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNmMjkyN2JhOTc2NWQzZDI1NDgwMjU2ZDIwNmZlY2E1MGY5NWRlMThjNjYxYjBlODM3OTc1NzhiMTUyZjRiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk3NWQzMjdiNDQ2MWJkMDljNzA0MTliYjE0MmI3ZWM3ZDAxNzhjNTM1ZjllZmY5Y2I2ZDc1MzBmMzFmNGM2OSJ9"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L84-L94",
+          "version": "repo-lines-v1:sha256:ca02ddfa55bad4d029bd8f473a0ef897e0f6986696c2f65b569afe6de3220bb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmYmE1YjMxZjBjYTNkMDlhNGIwZjFjNmU4ZjdjMzUxZGRkN2Y4ZmI3NTE5Y2I0ZjlmY2Y1MzY4ZTAzYWNlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxOThkZDExMjBiYzZhM2M1ZDU0ZTg0ZDNkOGNhYTA5YzM2ODkzYjEyMGY4Mzg0MTI2ZWI0NzkwZmJhOTQ2Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NTE2YmE0M2ZmYWYyNjRmODJhZGJjZTU4YjdhN2I3NDU1ZDA0ZTE3MTA4NjVmMmI0ZjdlY2U1NzhiNTlmZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00fadbae8ee648bd89911040d56870b3",
+      "statement": "这一层的验证以纯函数单测为主：config.rs 覆盖 SHARES 回退（含 NaN 与负值）、pretty 写读往返与部分文件保留默认值；tokens.rs 覆盖示例即出厂集、部分文件、坏值/未知名/非 TOML、别名落位与 font_from 的四种输入；「令牌真的驱动绘制」由 harness 的像素测试断言——换掉 base 后新底色出现在帧里、旧底色消失。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L170-L193",
+          "version": "repo-lines-v1:sha256:2c01d8b0da45f531148dc71ce54dabd5795b18f46b18854ff639e056b7e00773:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViODc4MjQwZDBiMmIyMGJlZjA3NDRhMzRjMDlhOWY1MmM0OWYzYWI2OTk3NjVkZmZlZDUwZWI1YzUxOWQ1ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/harness.rs#L3676-L3692",
+          "version": "repo-lines-v1:sha256:37dda704acebdae539c7d5dcc45a8c37a73d973dc9628b89d0bdb8bf710ebd99:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NzNiYmMxYWY0ZGIzMWU2MzY5YjUxYThjZWNkNDg0YmZlN2Y0YTBhZmU2MTU3YmNmYzYyZWQ2MGY5YWZhYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/tokens.rs#L268-L325",
+          "version": "repo-lines-v1:sha256:3f5ec226b0014d5e43b373df6bbeac253d559aebfe384ae35dae04d5fb691727:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNWI0ZmQ2YjE3MDRhMzdhYzRiYjQxNGNhM2ZmN2Y1MTEwNmFiYTVlMDE4NTdlOTM2ZGI0MzlmZTA4NzY0MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZGVlMDI1ZWY2NGE3YzczMzhjMzgyNTQyY2JmM2M1MTg4ZWJlZmE2ZDBkNjVmZTEzZDQyOTViMDY3OTcwNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c3dcb9fba214661976be50ea42cb5d8",
+      "statement": "测试注入缝有两条且都是单向 OnceLock：config_dir_for_tests 让 Config::dir() 直接返回给定路径（harness 的 session() 用它把配置目录指到临时目录），state_dir_for_tests 换掉 Config::state 的基准；同一进程里只有第一次设置生效。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L154-L166",
+          "version": "repo-lines-v1:sha256:cfbb5f280f7700124a5ec61ab5bb89b0340561e2be0acecfa912e95c868162aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMjNiZjM4NWQ2MDdkNTU0ZTkzMDY0YzFlMWMxYzU0ZGJiMjc2NjVkMjUwNDhmYjcyYjc1ODM4OTY3ZDcwYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MzNiNThhZDAxN2MxMmI4ZDkzODkzMjk4N2JjNjU0ZWFmZDM1ZTIxYWQyNzIwNDEzMjMzZjI1MGRiZjYzZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+        },
+        {
+          "resource": "repo://src/harness.rs#L3114-L3116",
+          "version": "repo-lines-v1:sha256:7b762576dedc157bcf00f4ca903e65b083138c98623031294deaca229ef85e3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZjY2E4N2IzMzExMTdlMzZhMzEzZGExNjkzYmFhOTMzZTA2NjkyNDQ4NjA2MTUzNjljNjE1ZGVjNGZkYTBkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkOTNmZjA2NjNmNGY0MDhiOTE5MjVkZDdkYzE5NGZmNGUxOWE1NWFlNDQyMmNlNWNjMWQ2YjE5YmJkNjA1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA4MmFmYzNlMWQyZjQ4NjQwMDgwNmFlNWUwNDhkZDZhNjk0NGI4ZDkwMTE4Mjg2ZTBhODczOWUyNjNiMjM0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA2ZTM4MzgwNjM5MjU5OWNjYzg2NDEwYWUxOTk3OGEyYjJjM2ExNGRjYjg2OWUxN2Y2Njg2ZjVhMGY4YTU2YyJ9"
+        },
+        {
+          "resource": "repo://src/harness.rs#L396-L400",
+          "version": "repo-lines-v1:sha256:5ac09da6539bf58fcea46a866d0485a635f55797232ee0a9546eae330433a19a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg0NGVlMGEwNzc3ZjhkZGIxZGFiYzUxYjRlNjY1YjE2ODdkNzU1ZTgxNzA4ZTgzMDBhOGM2ODRjZWVmNjg0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjNhOTA1M2U0OTIyMGJmZTRmYTU4YTkyNWIyNjEwMzg2YTQ5NjdjNjk5OGFiYjNmMDNkYWQ1MTg5ZTE2MGUwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QyNzI5N2M2NzE1MTBkMTlhNDgzM2M3NzE0MjgyNDUyZDhkMDRkNTJiZjE0MzBmYThmYmVhN2RlOWE1ZTYxYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-08T09:22:58.504Z"
+  }
+}

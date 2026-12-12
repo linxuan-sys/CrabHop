@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0f7b214dd656ba41ace136e6a9432cc320798662b01f71497bc30652b698173d",
+  "claims": [
+    {
+      "id": "claim_00922c3345c2495181558b47b81b283b",
+      "statement": "PDFium 静态库只有唯一合法位置 libs/pdfium/lib（整个 libs/ 被 git 忽略），由 scripts/fetch-pdfium.sh 放入；.cargo/config.toml 以 relative = true 把 PDFIUM_STATIC_LIB_PATH 指向该目录，build.rs 与 pdfium-render 的静态绑定都依赖这个变量。",
+      "evidence": [
+        {
+          "resource": "repo://.cargo/config.toml#L1-L5",
+          "version": "repo-lines-v1:sha256:33b3069961d8b3f861bd582355e0d03c5b86eb5f355ee14d8cfd717d5f9d5120:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU2MDBkNjZiOGE5MTZlYzg0ZThmNjVkZGFkNzAxMGM3ZWQ2NTEzNzU4ZDczYTJjNGE2ZjNjMDcwNTY2YjhkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzliMGQ0M2EzN2IzYjdmOTc3YmQzYjA1ZWZiNjk4YTkyYmI3MTlhMWI4Yjg1NzU2NWM4NDUyMTkyMjZhYWNmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.gitignore#L1-L4",
+          "version": "repo-lines-v1:sha256:11be3a87eb3e6f2628f5300b86eceb796820aca23656d119d09adb71963ec490:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjUzZWUyNmU2ZmYxZGEyMTliMDU2MzMzM2E3NmQyYzllYzE5ZWVjNzEzZDZlZTU0ZTExYTFlZGFjYjBlOWYzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FlYzM0OWExMzQ2NjQ2ODBkMTIxNjBjNzI0MzQ2M2E5MTA5ZWJlN2ViZDVjMDU4ZGZiMDVlZDY3NTk0ZTEzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://build.rs#L1-L8",
+          "version": "repo-lines-v1:sha256:aba0e5d58c80244db3669a39c8428b08a471679a70ec53491b3c259ef07531ec:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q3OTc3MTFiYTdhNTk0Y2Y4NTJjNDY2NDMxY2NhZjIzYmNhODEzN2I4YjZiMWE0ODUyNWZjMDNkZGY3NzQxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBkNjFhYWNiMDdmMTgzMGFmNjNkNDUxYjQ1NDFmY2VjZTYxM2U5OTFjY2VmMTNhMTdlMzJiMGE0ZTljZjMzOCJ9"
+        },
+        {
+          "resource": "repo://scripts/fetch-pdfium.sh#L1-L14",
+          "version": "repo-lines-v1:sha256:3fcf1ad720f0237c0327a2d112afb4c16e4fe2a24251406affb32791378d8db4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyOWI2NThkOTIyZGJlNDJhN2VkZjgxM2E5MjkyOTEzYTcyY2FmNzEyZDQ3NmJiZGE2ZGM0YzU2Nzk2YjZmYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38771ae918cf46a0adae6c4c4869da40",
+      "statement": "build.rs 除了常规的三条 rustc-link-lib=static=（pdfium、c++、c++abi），还必须用 -Wl,--start-group / -Wl,--end-group 把三个归档再包一遍；原因是静态归档只解析扫描到它时已经见过的符号，而链接参数顺序不受控制，缺了分组会产生随机的未定义符号错误。",
+      "evidence": [
+        {
+          "resource": "repo://build.rs#L1-L4",
+          "version": "repo-lines-v1:sha256:2ec97739bce5e19ea4b15b47d2d8fa08f20c8812bc288e703e7266e25b3b720b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q3OTc3MTFiYTdhNTk0Y2Y4NTJjNDY2NDMxY2NhZjIzYmNhODEzN2I4YjZiMWE0ODUyNWZjMDNkZGY3NzQxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRkMTljMzY5NDE3NmJjM2E3NTlmNTk2MDg1ZTAwN2Y4YzkzZDk5MzBiNzg4OGM5ZGI5MGZmMjdjNGU3YjU3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2M2NDUzMmRlZGI2NGVjNTE0NjBiOTYxZjYxZTI2YmFhOTFmMDk1NGEzNGUzMTYxYmViZmUzZDdhMTE0NmVmMyJ9"
+        },
+        {
+          "resource": "repo://build.rs#L20-L34",
+          "version": "repo-lines-v1:sha256:1aaa02fd1caa97e9b251f9c5c7ba1d89d1b6e8ca0456bdb221473fbcdea8b731:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NTRkOGYyMzM4NzQ2Mzc1ODZlODMzYTY4NDI3YWJiYmYyMzc2NTUyOWM0ZTIwNzg2OGI0MTIwMTIwMDgxNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4Zjk3Y2VhZGIxNzNiMWMxM2Y0YWM4OWY0ZGNjMDU2MjFmNTVhYmMyOTRmMDMyN2FkYzQ2ODE5ZTUzNzU5NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b85bb56ecefb4881805653a7dac59f64",
+      "statement": "PDFIUM_STATIC_LIB_PATH 未设时 build.rs 只发一条 cargo:warning 然后直接 return，不产生任何链接指令也绝不让构建失败；变量存在但目录里没有 libpdfium.a 时同样只警告，却仍然照发全部链接指令，把失败推迟到链接器。因此编译期没有任何机制会拦下缺库。",
+      "evidence": [
+        {
+          "resource": "repo://build.rs#L10-L21",
+          "version": "repo-lines-v1:sha256:61a3e62e71b28419d7533d045b235848224ccac969f8bed6b849e0744b056a94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YzRlYWU0ZWFhMzAwZGIxZjVjNzdlZjljZGM2MmM4Y2FmODI3MTkyYmU5ZGZlZjQyZjk5MWZjNzBjZjczNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1YThmMTE5NTg1YzMzNjYyOTM0Yzk4MjllYWI4YTcwMWIxOTdhOWYwNmM4OTk2ZGRmZWMwMjlkYjVjY2ZiNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzJjYWQ5MGM2N2M1ZmEwYjM2ZWViMDhhMDNlN2E5ZWU3NzBiOTJlYTE2NzQ2ZDRhZGY1Mzg0NzAxYWQxMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54b5736aa1d14e2b8ce3a9645ad568c9",
+      "statement": "缺库的运行期后果是 PDF 预览整条降级链：Pdfium::bind_to_statically_linked_library() 失败时 stderr 报不可用，随后 render 返回 None 就回退到 pdf-extract 抽首页文本，再失败则显示「PDF 已加密或损坏」；绑定结果存在 OnceLock 里只尝试一次，App::with_context 会调用 preview::warm_pdf() 预热。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L564-L566",
+          "version": "repo-lines-v1:sha256:5df7535962af8131d3b1035c97ff642a09eb9bd5e3b1d10d8c1440178a22b62f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBjZmUwZGE4ZTc5N2ViODFlOTA3YjkzYjk1YWQwNDk2ZWFkMjNiMTlmZGQxN2M3ZWZmMjJiNzcyMjQzMzNmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU4NzhkNDEzYWJjMzkxYTgyMGU3NTE4ZDNjNmZhYTRiNTBjYjQ5MjAwMTg5MDAyM2NiM2Y3MWQ5NWE2MTRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc1MTI1ZTkzNzNiMDlmNWE0MWE3OTg4NjIzNzI5Mjk5MjZhOTFmMzk3NjgyNTc0Yzg0ZTNjODE4YWRjMDIyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBmNDgxODM5YWQ2N2IxNTU3ZDM4MjEwNDE4NjE4MmEwYzEzYTE1MzMzNjVmOTJhM2NiZmUyMzNlMTkyM2RlYyJ9"
+        },
+        {
+          "resource": "repo://src/preview.rs#L1749-L1754",
+          "version": "repo-lines-v1:sha256:a7a81ad670898449974e837d1a3d73d950e052ad98242bfe2b899e8f866d0a6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJlZWU0MDZmMTc0ODMzMzc4MTdmODk1NTdkZmZmMjY3MTI1YjFmNjQ4MGY2MTMzNTk1YzMzYzNiNWIzMWU4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE5Y2Y2MjFhNmEzOTE5YTc1ZmFhZjQ5MzViZjY1OWZlZmUyYWNlNWQ3NGNkOGZkMTQyMDI2ODRiNmVhZDc0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM1NzdmZjk0MTcwNzc3M2UzMTVkNTdiODRlYjQxYzRiNzhiMjFiYTJhNDU1YTRjZDNkNGRiMzQwNDQ0MmFkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGIzZWJiMjQzMDJlOWFlZTQ5ODgxNjBjNjlhOTA1YmMyOGI0OWMyNWNjM2IyNjkyODUyMTM1ZmQzM2VlNGIxMCJ9"
+        },
+        {
+          "resource": "repo://src/preview/pdf.rs#L36-L56",
+          "version": "repo-lines-v1:sha256:3229ce6045853c014005dcdb240abef47e94e37ce6d9b8ecf2197b8fa4eef313:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNmEyZmI5OTNiM2U2YWM4MGU2ODczOWFhZWZkZTgxMGIwOTllNzUxNWNmMWQ4YjkyZWUxMDY0MjA3MWMyNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZmI3NDk5YWE5NTdlN2JmMTUxODFjMWY4MTcyNWExMWRjMDNhOThhMzk1OGMzMTViZDdhMDdlNzViMDRmNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NmI3MzljYmM0YmI5NzI2OGQ5MTA3NWZlYWRjNzkyMzdjMzQ4MjI4NzVhMDBmNWRhZWI5ZmJjMzgyYTgyZTAifQ"
+        },
+        {
+          "resource": "repo://src/preview/pdf.rs#L94-L104",
+          "version": "repo-lines-v1:sha256:b56af671c8890ebc7bd3becec6c158e8c445f85c2422df8721517a564ee37538:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyODQyMWQ0MDQ2ZjMyN2JjZDk1Y2Q4Y2RiYWM1ZmMzNTUwMmQ0N2MzYzEwOTVhZGRmOWUyYzEyOGQ3NzBiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNTEwMzJjN2ViNGRiODcyMGFiZGJhYzU3YmIyODI0NTExNWZkYjk5M2E3ZjU0YTJlZGEwZmIxY2M0MGY1ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NzBlNzk1YzRjYjAwYWU4MmZjM2Q2YTU1Mjg0YzYxOWMwYWE3ODU1MzY5MDhhOTBiOGMwNzlmNTAwMTU3NDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f34ab41e099747c18b16fbe8c3c2ce08",
+      "statement": "scripts/fetch-pdfium.sh 把上游 release 资产当作唯一来源并用写死的 SHA256 兜住镜像风险：先试 gh-proxy.com 镜像再回源 github.com，下载后 sha256sum -c 校验通过才解包，靠 libs/pdfium/.sha256 的内容比较实现幂等，解包后把哈希写回该文件。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/fetch-pdfium.sh#L9-L37",
+          "version": "repo-lines-v1:sha256:8caff5e0448aff8622b2a30bf3acd601303a2f4c725c4a3d8d124a25d2f20f58:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZmM2MzM2NjdkMDMwMDczMWJkZDg0NDcyZGM0MjRlMWY5YzY0MTc1ZWEyYmFkYjY2NjQ3MmQ5MWFlYjRlZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MTc0ZWEyYWVkMGQ0YTYxMDQ3YzE2YTc1ZmVhZTNjMTdlZjg2ODk2ZWNjYzRkZWFkODRmNGQwY2VkN2FiOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0Yzc1YjkwOWMxOGQ3MzhlZjJhNzk5YzQyYzEyYzIyNDNkZmMwODEyODA2YjI3NDQ3NTM4YmMxNTU4MTQ1NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a69ef75468654d07b98ae36310a5243c",
+      "statement": "升级 PDFium 必须同时改三处：fetch-pdfium.sh 的 SHA256/URL/REF、packaging/arch/PKGBUILD 的 source 第二项与 sha256sums 第二项（必须与脚本逐字节一致），以及 Cargo.toml 里 pdfium-render 的版本 feature（当前 pdfium_7763）；三处的版本标识并不字面统一（tarball 是 chromium/7809、VERSION 报 149.0.7809.0、feature 写 7763）。",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L39-L41",
+          "version": "repo-lines-v1:sha256:4aa0b041735c1e08e0bb97df990f92fbbd5ea0a3ab63f15def81c03bf4e74f72:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFiNWZmMzJlMjY5ZjAyYTVmMDk3YzdmMzI5NzZiNmE2YTgyOWI3N2FlNWM0MTA3MjBiM2RiMDI2MGYwMTU3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc0MzVjZWRhYTM2YjZkMzU5M2YxYzY3YzNjMDQ5MzExMjk4YjAyZTY4MDBlYmJmNmM3N2FiMzcyY2IwMTQyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM1ZWJlOTZhZTEyYWNjZjRjZGMzYTFkMGNmNTFjYjMzNjk5ZTdkYTMzZTY0MTI3MjE5NWVlOGI0NmRjYTkyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZjOTJhYTRlNGVlZDg4ZjJiY2YzZTE1NjBhOTFiZGQ2YzkxYTMzZjk0ZmE4M2M1MjgxN2M0ODcyMDQzZDUzZiJ9"
+        },
+        {
+          "resource": "repo://packaging/arch/PKGBUILD#L36-L40",
+          "version": "repo-lines-v1:sha256:5456b19beec32559f4c46e11c73bef57ce9b4d53e69cb5c2e320ef78aa4a2be5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZlMTlmYmI0MmRlYTViZjk4NDZmOGM1NGM0ZDYzNTVmYTFkYTdmNDMyNGY0ZWUxZDMzZWE3YzZlODVhMzNkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzViYzMwZjAyZWVmNzQyNmMxNzE4ZDVjNWY3NmViZjc4OGVhZTZlMDQ4NTllZWQwMGJlZGY0MWNjNWRiMzc3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODcyNWFlYTgyZTAxOTk3M2E5ZDI0YzNjM2MzYmU1ODFkOGRkNjAzOGY0MTdhY2RmODhiNmJkODk4ZjgyY2EwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTBkZjQ0OWUzNzBkMTY1OWE0MjQ2MGJlNWRmMTBkYjQ0YzllMWE0YTAxODMxNjhjYmQ2YTFkYjc1YmU4NjRiNSJ9"
+        },
+        {
+          "resource": "repo://scripts/fetch-pdfium.sh#L11-L12",
+          "version": "repo-lines-v1:sha256:66a6ff3137fc864f7473c4e45da3adeda015d2e64acf8263f390a7f23a8e62f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJiYzc1ZDA3MDI4M2U3MjRiZTc1MTFjOWUyMmZmZjAxZmJiZmRiMzRhNzliMjAzYzY3NGU2MjJiNjVkZGUyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEyNmI2NzcxZjY5MjM2MmMyZTgxMjBkNDIwYmExYjFjYzllNmI3MGY3MzI2NTk3YWQ5N2IzZjYzYmM0YjA0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRjNjc2OWFhYWUyMTlhNmNiMGY5NmRjNGRjZDVkNWVmZDU2ZjI3ZWUxOTU1ZDUxMTY4MWMwMDdjYzg4MjY0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTcxYjZlODM4ODdiNjYzZjQzMzkxZGZlMDAzODNlY2QxMWViODkwYjdmOGYyMTZjYzRjOWNkNWUzZjliY2JiNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e1ea0bdd11443e09a09d8bd6aac29f9",
+      "statement": "release profile 设定为 codegen-units = 1、lto = true、panic = \"abort\"、strip = true，dev profile 则是 debug = \"line-tables-only\"。",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L86-L94",
+          "version": "repo-lines-v1:sha256:84eecdc1b37a5dd72ccba326c9c516a7e988089894fc7231b837cad11586f422:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZkZjVhNmY3YjZlYTdlN2RhMzk3YThjOWIwYjRlMjRmZmQ3YzA4OThjMDljZDBkNzBhODA5NGUzZWM5MDViZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE3MjBhNWQwMzhkYWUwOGU1ZDNmOTFjYTQzNDU4NmQ4OTY1M2NlMzYzMzNiMDdhODg3MzE1N2Y3YzJhZjY0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3baaac810aad471e8dbd78542e9cec2f",
+      "statement": "panic = \"abort\" 使发布二进制没有 unwind，源码里的 catch_unwind 在发布版形同虚设（如 preview::pdf::Pdf::extract 包住 pdf-extract 的那层）；但 cargo 对 test/bench 目标忽略 profile 的 panic 设定，所以 PKGBUILD 的 check() 跑的 cargo test --release --locked 仍在 unwind 语义下，测试通过不代表发布版行为相同。",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L90-L90",
+          "version": "repo-lines-v1:sha256:561b990ad8f4284c354cd8f9b6b1b0d0156502abb08ab29ab5082494d7a0760c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYxYjk5MGFkOGY0Mjg0YzM1NGNkOGY5YjZiMWIwZDAxNTY1MDJhYmIwOGFiMjlhYjUwODI0OTRkN2EwNzYwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYxYjk5MGFkOGY0Mjg0YzM1NGNkOGY5YjZiMWIwZDAxNTY1MDJhYmIwOGFiMjlhYjUwODI0OTRkN2EwNzYwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQyYzBiZDZjM2Q0ZWJhZjg0M2Y4ZDU0NjM3MGVmOGQ5NzI2NDU1Zjk3ZTc3NDkzNTM5NjkyZTE0N2YxZThkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWFhMmY1ZGM0Y2EyZmNlNjYyNjgxYTU2OTQwNGFhZGI4NWViYjNlZjZmOWIyM2EwYmE4NGQ1ZmU0N2Q5YTdlNSJ9"
+        },
+        {
+          "resource": "repo://packaging/arch/PKGBUILD#L57-L60",
+          "version": "repo-lines-v1:sha256:5b0f991f78b6f69e2cc2323dd6f2a8f6036e674e1bb9090072333cfc1a78a3c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2YzA0YzdiZTU0Nzc1NDhkMDRhOTgwZWZiMGQ0OTZkMjZlZWE1OTBkMzc0NzE4MDhkOGNlMTVlMmFkMjFhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE0YzdlODU4NWVlM2JiNjMzYzllODYxNmE2MGNlZGY0YzI0ODliZjFkZGJmMzM2MmNkODZmZGQ5NjZjZDdjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDIyYjM2NTkyNTdmOTIyNmNiMjgwYTYzMDkxYzJkMGJjOWI4MWFlYzY3Y2ZmMWM1YWUxOWNlYjBjODVjMzZhZSJ9"
+        },
+        {
+          "resource": "repo://src/preview/pdf.rs#L100-L102",
+          "version": "repo-lines-v1:sha256:30991cf2a0c18ddeb72e68472bbfa2d0d5ad1020b418ea7a4604f44d3ab68240:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlkODQxZDllMmUyZTljMTg0MjM2N2QxNGQyMGZhN2Y3NWMwZTc2OTYwYTY5MjBiZGIxMGVkY2I3NjFjNGM0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE0NjMxNWJlMzQ1MTllNTJlMWExYWI1NTI3MDg0NjI4NzJmY2JlYjgwZjA5MzYyYTgzZGZlYzVkNjBkZTBhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTVjZjY1ZGFjNGIyNDViZTViMjkzZTQwNWZhMjkzMWYxMjc4OWQyYWM0MGY1YzA2NTI3NzFkNTE1ZjBkODYxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI5MjMxMjhmMjYxYjgyOTdiNzcwMTI2OWQzZWI3NTFmZGJmMDdmYWFkZjQxZmFhNzg0ZGFlMTQ4YjY1OWNlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc6226918981491eaadd136f0f2bb7b7",
+      "statement": "scripts/make-tarball.sh 只把 crabhop-$version 这一个顶层目录压进 tar.xz，因为解包绝不能把文件撒进调用者当前所在的目录；任何让根条目变成多个或变成 . 的改动都是回归。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/make-tarball.sh#L20-L24",
+          "version": "repo-lines-v1:sha256:8742f708d0734f2135522789c06b56c696e45068880486e87cd15779a6931907:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg2ZjkwYzA2MTg1ZDM1YzcyYjA2ZTQ0YzQ1NjI5NzM5MWVhNjAzNmFjM2U5ZmViYmQ5NTA4YjUzNWRmOWM0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA0ODBjOGU1NTk2MGQ4MGE0YTc0NTkyYTIzYjBjNWI1ZTdjYTdjYWFlNTJmZTgwYzNjZGMxNmVhNTI5M2ZiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDY2YjRkZWI1MTZmOTU1ODJlYzdhMDcyMjczNmUzMDA2YTc0MTIxMGExN2JiNGVkZTM0YTk0MDc3Y2QyNjM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVhYjAxNjdiZjM2Yzc4MmIxNzY3YmMwZjA1NzZlZjI5M2IxNzg2MjkwZjA0ZTRhYzg4OTQ3ZGQxNjhiNGViNyJ9"
+        },
+        {
+          "resource": "repo://scripts/make-tarball.sh#L42-L42",
+          "version": "repo-lines-v1:sha256:0d08660625c9f3d870c39c8bfbccf0c335fd54e38f5d51560a4b65d443b06279:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQwODY2MDYyNWM5ZjNkODcwYzM5YzhiZmJjY2YwYzMzNWZkNTRlMzhmNWQ1MTU2MGE0YjY1ZDQ0M2IwNjI3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQwODY2MDYyNWM5ZjNkODcwYzM5YzhiZmJjY2YwYzMzNWZkNTRlMzhmNWQ1MTU2MGE0YjY1ZDQ0M2IwNjI3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I0OWZjYjE2YjIzNDZkZGNjOTM5ZWNiNWE4OTc4ZWE0MjQ0MzYyZWEzZGY2ZmI2NTU2Y2NmNTQ0Y2U3YWE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VkMGYzYjE4YmM3NDZmY2VjYzFmNDZhNTYxMWI2OTk3NTBkZGUzM2VlYjQ3ZDg3OTY3YzM1YTUyYWViNjlmNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d59e0dd6a0fd471b963fb6a2be4ec494",
+      "statement": "安装包根目录的内容契约固定为：crabhop 二进制、install.sh 与 uninstall.sh、crabhop.desktop、icon.png、hicolor/{512x512,256x256,128x128}/apps/crabhop.png、config.example.toml 与 theme.toml.example 与 keymap-default.toml、以及 LICENSE/NOTICE/LICENSE-ICONS/LICENSE-MapleMono.txt 四份许可。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/make-tarball.sh#L1-L10",
+          "version": "repo-lines-v1:sha256:c90c64bfdbc318afe718fa41be60fde2b32033fd3d84bc2ac94ada4ca17b112c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MDc2ZDNkMjhkMjFlMDIwMTJiMjBlYWY3ZGJmNzU0MDlhNjI3NzEzNDQzOTAyNWYyODJlMzY4ZTMzMDVhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNzNlOGMwZjg3ZTRhZWU1NzVhNjBjY2U3OGIyYTBhNjgwYWYxYmE5ODVmYWFjNmY1ZTllNzBlYTJmYTQ4MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1NjZkYTUyNWNmZDQ0NjQ0N2JjYjk0NzZhOWY1ODQ2Zjk4Y2I2YmRkOWFjODk1NDQ0MDRlZjAwMzlmOWU3MTgifQ"
+        },
+        {
+          "resource": "repo://scripts/make-tarball.sh#L26-L40",
+          "version": "repo-lines-v1:sha256:cb88e9c483c4d3d55591b50befb231decab8c84c972e9d74e27bdefdeb720a32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMzI5YjNkOTJmMTE2MWFiMDEyZTBlMWU2NWEzNGVjOGQ2NTgyYzdhODRjZmFjZDBhMGVmMzc0OGM5MGE4MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMGUyMmQ4NTZmYTIyMTg4MTY4MjA1ZTcwMTlmMTVjMDBmMDJmMDk1MTk1YmIyNWQxNGM1YmY1YWYzNDAzYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2MTQzMTgyMDNlYThjMDZmYjVhMjdmNjZkMmMyMzNhMmViZWE5NWI4NDJjNDhiMTMzYWZmNWVlN2FjOTZlMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMTRlOTJlMTc5ZjEyZjBjN2E3MTlmYzk4NDViZGE4YzczMDUxZWQ1NzBkNmM1NDZmZjFlYTNhN2Y4ZTZmYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75a4acc999394b87a2950e860bec67c9",
+      "statement": "make-tarball.sh 的版本号只来自环境变量 CRABHOP_VERSION（缺省写死 1.0.3），不读 Cargo.toml 的 package.version；release.sh 显式传该变量，所以手动直接调打包脚本会得到版本号与二进制无关的包。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/make-tarball.sh#L11-L13",
+          "version": "repo-lines-v1:sha256:7566da525cfd446447bcb9476a9f5846f98cb6bdd9ac89544404ef0039f9e718:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYwNWQwNWE0YTIwN2ZiZTM2NzVkNWExNjYxZjliZjJiZjc5YTYxZWNlMjNjOTdmNTY1NGQ1ZGVjNmE1OGI4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUwMTY1ZGI2OWEwZjc4ZjJjZGRkZTkwOTFlZTEwZDNlM2YzNDE1Mzg3MDk2M2RlZTUyZDAxZDA0NGQwOGZmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTEwN2U1Mzc2NzEyMjA1ZDNhNDUzMzlkMDdjNzJmZDdmZWNiODEyZjExYTM3ZmI3MDdiNGU4N2I1MzkxNGQ5NCJ9"
+        },
+        {
+          "resource": "repo://scripts/release.sh#L29-L30",
+          "version": "repo-lines-v1:sha256:274b9ed47786deee9e40220c1d0f396820e9e66036259daef3c7200413358534:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY1MDc2ZjVkOGJmODBhMDkzNmJiNzdhZTZlZDQyZDE2ZWM5Y2ZmY2Q1ZjRiMjNkMWVmMjg3ZmMwYzdhNDFkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY3MDg5YjM5YTQyOTFhMWQwNjRkODA0OTUxOTdkNjIzNWFhZWEwM2JiOTgwMzYxODg3ZTM3ODhmMTlmMmMxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODMzOTM0ZjhjZWFmNmMxZjhhMzEwY2Q0NGVlMDNjYjNmZjkwOWFjMDMzOGVjM2M2ZTg0ODgzZDFiMmE1YjA1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzA1NDYzM2IzNWZkNzM4ZWE4ZjdlYTAwNmY5ZDg2YTVlNGFlNTllYjY0YmZmMjJkNzcwZGZkYTI0M2Y2M2I0OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b9754928a8040158ca325a5dc0a0413",
+      "statement": "Cargo.toml 的 package.version 并非无关紧要：src/preview/thumb.rs 用 concat!(\"crabhop-\", env!(\"CARGO_PKG_VERSION\")) 拼出 freedesktop 缩略图缓存子目录名，改它等于让旧缓存整体失效；而 release.sh 的六步里没有一步会改这个版本号。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/release.sh#L13-L61",
+          "version": "repo-lines-v1:sha256:e2e44b27699b1d9c85bbc6a55ad4733465e7ef5d72ac7000f17c1eeeb3b64d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNjFiNWEzNzBiMjMzNDk4MWQ4YjcyMTNiM2VjNzcwZGMyZjA3YjU5NTkyMzBjNTdhMDAzMjdkOGFhMDhlNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MDc1NzBiNzIyNzE4N2I5NjRmZWE2NjNkMzNmMjUxOGJiYTU4NDk5YmJjYTgxYzk1ZGViNGRjM2FiN2ZkNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5NjRjYmQ4Mzg4OTZiNTk2OTU0MTdhMzM1N2Y5Y2QzOTlkNDg0MTIxODc4OGYxN2ExMTJjYTg4ZGYxNmI5YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/preview/thumb.rs#L131-L131",
+          "version": "repo-lines-v1:sha256:8dd725633d41d891a4a2c34d1eab7c327578c8082b2dcd44e9c11ebef814d134:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRkNzI1NjMzZDQxZDg5MWE0YTJjMzRkMWVhYjdjMzI3NTc4YzgwODJiMmRjZDQ0ZTljMTFlYmVmODE0ZDEzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRkNzI1NjMzZDQxZDg5MWE0YTJjMzRkMWVhYjdjMzI3NTc4YzgwODJiMmRjZDQ0ZTljMTFlYmVmODE0ZDEzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgxZDg1OWQ0NDIwODYzODM4NzlkOTg2NzI0MzAwMjEzZmM4N2NmMWYyYzlkOTRkNGQ1YjM5Zjk0MDE1ZTRiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2YwMTZmMTc4NTBhNjY5NGJkYmQ4NDc1ODdkYzBiN2MzNTNmNDc4NjZjM2U4NmNhYmMxZWU1MjhiNDJmMzBkMiJ9"
+        },
+        {
+          "resource": "repo://src/preview/thumb.rs#L80-L80",
+          "version": "repo-lines-v1:sha256:6f3b237804298e6dfdb3077019ac433efd4a42095d901f2ea66cbdbbb823282c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzYjIzNzgwNDI5OGU2ZGZkYjMwNzcwMTlhYzQzM2VmZDRhNDIwOTVkOTAxZjJlYTY2Y2JkYmJiODIzMjgyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzYjIzNzgwNDI5OGU2ZGZkYjMwNzcwMTlhYzQzM2VmZDRhNDIwOTVkOTAxZjJlYTY2Y2JkYmJiODIzMjgyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E5OWY4MzlkNjUyZWFlNGUyZjQ3ZTM3M2ZjOTQzMTI0OTUwZDY1MDllMzhhZTYxYjZkMjFiMWE5NzczNmUxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJmMmZmNWZlZWM2MGY1ODdjOGZhZTRlODdmODA5YTY2MWNmZmVkNmI0N2FhZTVmNmQ2YTI2NTNhYTg5NTJlZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_56b6ee0592584b279c6f55d125df0d3a",
+      "statement": "scripts/release.sh 的六步顺序不可调换：编译 → 改两个 npm 包版本并跑 prepare.sh → make-tarball.sh 打包 → commit/push main 并 tag → 建 GitHub Release 上传 tar.xz → npm login 后先发 crabhop-linux-x64 再发 crabhop。npm 版本必须在打包与提交之前改，platform 包必须先于主包发布，因为主包的 optionalDependencies 指向同版本的 platform 包。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/npm/package.json#L17-L19",
+          "version": "repo-lines-v1:sha256:d6ff74981aba50656f3cd7e2d5b3f8e35d24c226ca40a37fcb87bc47feb19c5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhjYzhhZTdjMDliNjQzMzlkMjcwNTM4MTc2NzQ3ZGI1N2MzMjBjNDBmOWZiMzhlYTM4MjA5MmMyYmQ1ZTQ2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY5OGFkMGVmNDIxNWMyZTI0ZGYzN2ZjODM3NzJlMjQwMmM5OTIzY2YzOGIwYTY5YTU2N2M3OWQ3N2UzOTYyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE1OTg5Y2ZlNjQ0ZWQ2NTFiNzU4NDgxMGVmODgyZDVlM2ZmNjlhOTQ2ZDcyZTNmNzUyODRiNzE0YzAxMTJjYSJ9"
+        },
+        {
+          "resource": "repo://scripts/release.sh#L13-L61",
+          "version": "repo-lines-v1:sha256:e2e44b27699b1d9c85bbc6a55ad4733465e7ef5d72ac7000f17c1eeeb3b64d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNjFiNWEzNzBiMjMzNDk4MWQ4YjcyMTNiM2VjNzcwZGMyZjA3YjU5NTkyMzBjNTdhMDAzMjdkOGFhMDhlNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MDc1NzBiNzIyNzE4N2I5NjRmZWE2NjNkMzNmMjUxOGJiYTU4NDk5YmJjYTgxYzk1ZGViNGRjM2FiN2ZkNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5NjRjYmQ4Mzg4OTZiNTk2OTU0MTdhMzM1N2Y5Y2QzOTlkNDg0MTIxODc4OGYxN2ExMTJjYTg4ZGYxNmI5YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb37a43318724f02a7a74a804fef4c46",
+      "statement": "release.sh 用 git tag -f 与 git push -f 打 tag，允许在同一版本号上重发并覆盖远端 tag；GITHUB_TOKEN 缺失时会先借 gh auth token，仍缺则直接报错退出。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/release.sh#L32-L45",
+          "version": "repo-lines-v1:sha256:3b93ed45c3fb9760d54564ca866f8c1c498e4ca6b07b21453de7811c03eaef5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczYzk4MDVjYWM4NGQ0MGRiYWMwYmQ3ZjlkODZiYThjZmRmMzE2ZWM5NjU5MDNjODVkMTJiOWM4MjRkOTNkZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZWNkZDkwYmQzYjAyYmJhODU1YTBhYTIzZjg3ODA0MmFmN2FjODhmOTIyNWJiNzJhMDBlNzVlYjJiYjllNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYzJiNTMzNmM3ZGEyMGI0MWQ5Yzk3NTc3YmVmM2UzMWI5ZDBiMmE5ZDczYzFmZjA0ZmUzNmVjYzg1M2I5YTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZTJjMWU2YmY1M2UwOGZkN2I4YzFiZjRhZDg1ODkxZDc4MmUwMjBlMTM2OWI3ODVlMTIwZTAwNzQzMWRlNjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f36fe6b40048465fa53964e26582362f",
+      "statement": "packaging/npm/prepare.sh 把 target/release/crabhop 铺成 platform-linux-x64/bin/crabhop，把 packaging/crabhop.desktop 铺成 share/crabhop.desktop，把三档 hicolor PNG 铺成 share/icons/<size>/crabhop.png；它写出的目录都在 .gitignore 里，二进制与桌面资产副本都不进 git，每次发布重新生成。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/npm/.gitignore#L1-L5",
+          "version": "repo-lines-v1:sha256:65c943c61bb2ef891bee1f4ceca43d18cf2803da97b532c8c0b84ef28d3a2392:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE1YjFiMGUwZjEwMDEyYWJiNmYwNjg5MTQ1NWRhNjg5YTdhNGZmMzIzYjcwY2U0NjE0NGQ4NjExYjdkNGQ4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Njk1MmIwZmIxM2JmOGY5YjZjMTNhNmQ0YzM0YTA3NWJhYzNhZjQ0NzYzNmExZGY0MzM1ZDc1NzZlMmY5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packaging/npm/prepare.sh#L1-L19",
+          "version": "repo-lines-v1:sha256:cedf3ec74d6563a1ae90a7aee86f53a8ff8dac22304f05cd92c4bc99b7bf4ffb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MDc2ZDNkMjhkMjFlMDIwMTJiMjBlYWY3ZGJmNzU0MDlhNjI3NzEzNDQzOTAyNWYyODJlMzY4ZTMzMDVhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMTdmYTAwNmJhOTIwODUwMGIyOTMwY2U2OWNiZGU0MzZjNjQ3YWZhOTE3Y2I3Mzk2YTliYzkxMTFhNDZkZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_842c3ea1a10e4f958716fccdf3d7b831",
+      "statement": "npm 主包 crabhop 自身不带二进制：bin 映射到 bin/crabhop.js，它用 require.resolve(\"crabhop-linux-x64/package.json\") 定位平台包里的二进制并 spawn 转发 stdio 与退出码，找不到平台包则报错 exit(1)；平台包 crabhop-linux-x64 以 os=[\"linux\"] 与 cpu=[\"x64\"] 声明自己只在对应平台被选装，files 只有 bin/。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/npm/bin/crabhop.js#L1-L17",
+          "version": "repo-lines-v1:sha256:4b51471e5af58a5ec356764d9f7863a2f0a4821e114ead2f6b27ad94c4bee5d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packaging/npm/package.json#L8-L16",
+          "version": "repo-lines-v1:sha256:c279975245405a0e7a3e1487eea35890ede824f9063a80ae22b3e9767afc4719:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZjMTQ3NTdiOGUxZTlkNmE3ZGVlOTkwMmU5MDQwN2FkOGNmNjczYjNlOGQ3NjNlMjc5NTBkMTlkMDY3OGQ2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODNkMTczYjc1ZDViZTE1MDFkNzYxNGU2ZTY5M2U5OWYzYTY5Nzg3MDI5MTYzNzQzOGNkM2FmMzU0NzJjYmEzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTcxOTMyYjc5ZWJiMTY4MjE4N2Q2NWE5MzllZDQ2Y2VjMWM4M2U4NzFhM2UyMzNhMDRkZTU5NWQ5YzEwN2E0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDZmZjc0OTgxYWJhNTA2NTZmM2NkN2UyZDViM2Y4ZTM1ZDI0YzIyNmNhNDBhMzdmY2I4N2JjNDdmZWIxOWM1ZSJ9"
+        },
+        {
+          "resource": "repo://packaging/npm/platform-linux-x64/package.json#L1-L15",
+          "version": "repo-lines-v1:sha256:12a053278c5f08a5ce88001afe617e492eed50cae3f12110f5bb6c3c5cb23dde:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5826704b2ec74b7fb3a541179599f92d",
+      "statement": "npm 的 postinstall 调 packaging/npm/bin/desktop.js install：root 装进 /usr/local/share、普通用户装进 XDG_DATA_HOME 或 ~/.local/share，preuninstall 双向清理且只删自己的文件、空目录顺手收；脚本整体包在 try/catch 里、非 Linux 直接 exit(0)、失败只 console.warn，因为首次启动的 desktop::register() 会补注册。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/npm/bin/desktop.js#L1-L66",
+          "version": "repo-lines-v1:sha256:a068a714390d0f7ac15ea78e2fabe16475a1dbbf2fbe64cc2739a6e747ac207e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packaging/npm/package.json#L12-L15",
+          "version": "repo-lines-v1:sha256:538fef959e850385a47a12359d61793d3288f22b50ad142fbdb2d5bfa38a4083:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU3NzI1OTBhZjg5YmE0MDdmNDY3MzlhYjlmMzI3MjM2MzUyNzQ4MzAxNGQwMWRjZGIwNDI0ZmFiNDVkNWEyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY0YmE2MWNkMGY5MjhlZjQ5MDkxODc3MTdlMTMwNTI1NTRiNDc2NmJhYzEzYmY1YjFiYmU1YzlhNzQ5NmFlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JhMmIwOThmYWJhOTkyNGNmYWNjOGNiZmZjNzJkMDkxZDE2YzU5OGIzYThiM2FjZGFmYjQ4ZjJlZTQyZjMzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmUyYmM2NmE4MzE4YjE2ZjAwMjA4NTI3ZmFjZWEzY2IxODVlZjQ1MmJlNzZmYmYwMGViOTJiNzg4MmM5NzY4NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_66ed082ce48c46938c090c6d1724f223",
+      "statement": "scripts/install.sh 从脚本自身所在目录（安装包根）安装：二进制进 ~/.local/bin，.desktop 进 $XDG_DATA_HOME/applications，三档图标进 icons/hicolor，四份许可进 licenses/crabhop；缺少图标或 .desktop 时明确拒绝并提示这看起来是裸二进制，而不是部分安装。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/install.sh#L8-L45",
+          "version": "repo-lines-v1:sha256:e2a030c7a37c413bf008bdc400b7ef3940fe48d20102e59ed502d9d5b59b109e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MzQ4ZDQ5ODEwODA5ODJjM2Y5ZGJjOGQzNjBkY2U5Y2RhMTZlYzYxMzJkNjc0MDEyMjQ0MjFmOGMxOGM0NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3OTRjNmZkYmFmMzc0ODAxYjU2NWNmN2RkNDdmZTc1YjEwZmU5MDA2YjhmYzYxYTYzNTA2NDk2MzI3NTM4MDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9c80e5515e141ea848a4895386be251",
+      "statement": "install.sh 还会生成用户配置示例（config.toml 用 heredoc 写、theme.toml.example → theme.toml、keymap-default.toml → keymap.toml.example），已存在的文件一律不动；装完后它把同级目录里的 crabhop-*-linux-*.tar.xz 送进回收站或删掉，若所在目录不是 git 仓库还会删掉整个解压目录。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/install.sh#L49-L84",
+          "version": "repo-lines-v1:sha256:ec9027c711159e44e0149558783b473b5255d792b0cfab1f1f2e295890cd14aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMjU4MjRkNDEwM2VkY2JjNDU2NGJkM2Y4YzFhNWMyYjM0NzQzODQ5OGEyNDc0M2Y4MzVkYWI5Mjk1ZjFlMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3OTRjNmZkYmFmMzc0ODAxYjU2NWNmN2RkNDdmZTc1YjEwZmU5MDA2YjhmYzYxYTYzNTA2NDk2MzI3NTM4MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d5a0f8800c54430aa92f5b9b08b0626",
+      "statement": "scripts/uninstall.sh 只撤安装物（~/.local/bin/crabhop、applications/crabhop.desktop、三档图标、licenses/crabhop）并刷新桌面缓存，刻意保留 ~/.config/crabhop、~/.local/share/crabhop、~/.cache/crabhop，因为那是使用者的数据而非包的。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/uninstall.sh#L1-L18",
+          "version": "repo-lines-v1:sha256:6eb1eb7b7da5eeaea941d091375e70af60707a961dab3c70bb1f64dff385d427:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MDc2ZDNkMjhkMjFlMDIwMTJiMjBlYWY3ZGJmNzU0MDlhNjI3NzEzNDQzOTAyNWYyODJlMzY4ZTMzMDVhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YzA3ZGQ1YWZiZDQ2MDcwNDcxMmY4MGQ1YWIzYmZlZTZmZmE2MzkzOTAxZTc3OTNlNDkxNTc3ZmJlYjBiYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1876d46420e4e88bd75b2a07b57e9f9",
+      "statement": "同一份桌面资产被五处引用，改一处必须同步其余：packaging/crabhop.desktop 与 assets/icons/hicolor/{512,256,128} 的 PNG 经 make-tarball.sh 进安装包、经 install.sh 进用户目录、经 prepare.sh 进 npm share/ 再由 desktop.js 安装、经两个 PKGBUILD 的 install -Dm644 进 /usr/share，最后还由 src/desktop.rs 的 include_str! 与三条 include_bytes! 编进二进制作为首次启动补注册的内嵌数据源。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/arch-bin/PKGBUILD#L36-L44",
+          "version": "repo-lines-v1:sha256:af6de92fe0bebd0af3aa63eedfc6afe834ab640152415fa47ab5e3bbc21b77ca:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg1Y2ZmMDRiNjliYzg1ZTlmMGFhNDE4MWUzY2ViYTVhNjFhMWMwYTZiMzI2NmNkZWYzYTY0Y2ZmMGNmYWI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZkMWI1YjdhZGNhNTRkYzEyMWZjNDQ3MjczMzZiMTY5Mzk1Y2ViNGVjNTUxNTNiZDMyOTU1MWY0NDRlM2Y1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE2NTk5YjhhYjMzYTZmYmU2ODRhN2JjMTJiYjc3NTBmNmRjMTFkYmQ3OWE3NzdkZTRmZTE4ZTYxOTNjMTQxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjRmODRmOWRlMDBmOTA0ZGVjODVjOGVlNzhiMmQ4OGVjNWUxZjYzY2I5YzAyYzM1ZDEzNDExZWNjMTRhM2YxYSJ9"
+        },
+        {
+          "resource": "repo://packaging/arch/PKGBUILD#L63-L69",
+          "version": "repo-lines-v1:sha256:4b62477e83a72918d7457bf7c4fffcceed1060cc9495bbb6e0b8773ea80ef758:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2YzA0YzdiZTU0Nzc1NDhkMDRhOTgwZWZiMGQ0OTZkMjZlZWE1OTBkMzc0NzE4MDhkOGNlMTVlMmFkMjFhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5YTBmYjIxNzFmOWI1OTRiZDJmMDljNDAyYTBiNTUyZGI2M2I1MGVkMGE3MTU4YTMxZDMwYWVhZGFiNWMzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM1NzI0ZDgxYTM0MzkzMDU2YzA1NDdhMDJkMTVlNzc1ZWY0NmYxMDYxODE4ZjZjYzVjMDBkOTMxY2FjNjJlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjUzZTQzNmUyNTljMjIwZmQ2NDVhNzA4Yzk5MmE1NTExNTI1OWE0ZTBmMWNlOWI1ZmFjNzRkYWYxNTM5N2UzMiJ9"
+        },
+        {
+          "resource": "repo://packaging/npm/prepare.sh#L11-L19",
+          "version": "repo-lines-v1:sha256:7084cdd9ad941afddbb70e46e2ea8b35aa8b8cacda692cd742d1de0b481f9858:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNjN2RmZWQxZjA3ZmE4OTRiNWRkZmNlNzA2YmU1ZDcwNWJlNWQwYjFiZmExMGQ4YjUyYjY5NjZlMTMzYjFkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExN2ZhMDA2YmE5MjA4NTAwYjI5MzBjZTY5Y2JkZTQzNmM2NDdhZmE5MTdjYjczOTZhOWJjOTExMWE0NmRkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U5MDViOWRhZDkzM2IxZTI4MjE5YjY2MjI5MWE0MjE1N2UxMWEyNzkwODRhZGE3Yjc1MzRmN2FkYTI3MDhjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://scripts/make-tarball.sh#L29-L36",
+          "version": "repo-lines-v1:sha256:3d7f9daae0c5b4c4e8bd1ad315d2b227a86bb05d12d5b0a3729cd2ecb0117a69:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQwNjZhNTQxOGRkMDYwMTNmNWUyMWFhMjMwMzA0YTdjMzA5OTVhMGI0MzdhNzc2MjgyNmRmN2M1YjZkZWJmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExN2ZhMDA2YmE5MjA4NTAwYjI5MzBjZTY5Y2JkZTQzNmM2NDdhZmE5MTdjYjczOTZhOWJjOTExMWE0NmRkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzUxZjM5OTNiY2E4ZDFiY2Q1OTZlODVjYzQ5ZGU4MzhjNWE1ODAwODFmMThjNzI2M2Q1YzI5Y2VhMjQzZTdjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MyMjVmODdmNzdjZmZjNWMxMTMzYjMwYjgwNzRlYzcwYWY5ZmZkYzViZWI1NDUwZmQzNjE3NzZmZGYyZDk0ZCJ9"
+        },
+        {
+          "resource": "repo://src/desktop.rs#L4-L10",
+          "version": "repo-lines-v1:sha256:470f4aa08d63a5bce572c9655c729ef77c21c9b08159f047df162a33a5e7085a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA3MmE5NThmYjE2MTUyNTlkZDAwZmFmODg4NzVmODNiNmNiZDk4ZTM0MDlkMGQ0ZjNmMDJiZGYzZjA2MDcyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI1MWVjNjBhMTM4ZTcyNjJiMDM1OTY4NmE5MWRkNmYxN2RlMGQ3NmNkNGIwOTUyNzFmOTIxYzMyYTM2NjYzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzYyYzc5NWExM2M5NjYwNjUyNjJmNGE2Njg3Y2RlNTdiYzc3YTlkNGYyZTNmZGI2ODMwZTFiNDM5NGI0M2I5YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fc1a064bfdf4c76ad8b23355851892f",
+      "statement": "src/main.rs 另外单独 include_bytes! 了 hicolor 的 256px 那档作为窗口图标，并有单测断言它解码成 256×256 RGBA，所以换图标尺寸时这条断言会先失败。",
+      "evidence": [
+        {
+          "resource": "repo://src/main.rs#L57-L65",
+          "version": "repo-lines-v1:sha256:aa6529a4c14965b554c0b9ac36681c8ce9de36d29d919fe8eb78fbc004df5cf8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRhMGRmNmY5ZjU2MTY1NDczNjQwZjFiZGMyNjk4YjgzMTNiYjU2MWFhNzJmYTVhNDdiODQ5ZmE4MWRhNWMwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcxMDlhNGZhMzE1YjZkNjhhZTdkZTJjYTBjYWI1ZTI3MTQ0MzVmOTU2NTJkM2Q4YTEyYTYzYTNjMjc3NTQ2YiJ9"
+        },
+        {
+          "resource": "repo://src/main.rs#L78-L86",
+          "version": "repo-lines-v1:sha256:2768c937f22a32a62f92f384cb3c5cdd5340acc0f87039b21b69cbe2912d782b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwYWYzZmQ0YTRjM2ExZDQ3YzdmNDcwZWQwZDg2ZDkwZDlkZTIxMGE1ZWIxNDU1ZmJkOTQ0ODJhNDc2NWI3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTUyMTYwNGIzNWZjNDBhZjAwY2JhNGVlYTJmZDVlMmMzYWYxODYzYjM5MTE4NWQ3YmY0YmIwOWU3MmQwYzhiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_09df96b7413f46789c3e9378a4b3891c",
+      "statement": "examples/make-icons.rs 是纯 Rust 的图标生成器：它先在源图自身分辨率上按 0.2 × 边长的半径把四角清成透明（一像素羽化）并把结果写回 assets/icons/crabhop.png，再用 Lanczos3 缩成 512/256/128 三档；产物入库，这个 example 只负责「源图变了怎么再做一次」。",
+      "evidence": [
+        {
+          "resource": "repo://examples/make-icons.rs#L1-L45",
+          "version": "repo-lines-v1:sha256:97f1a959adfe8df8492d8752120eda4d9c4db5877c46577886810d2dd53febda:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5OGE0ZmEzMTliYTM4YWNiNTk0NDEyODdhYjUwN2RlMmNhNjM2ZTc5ZWJlZWRhODg5N2I5ODY3MDEwZDI5NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2Q2ZWViZWM1YTNiOGNhZWE0MTI4MjVlOThjNjY5MTU4OGZhNmFkNjg2YjlhZDJhNGExNTQyMzE4MmIzMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NzU3MWE2ZGU0ZmY3M2JmNmMwNTQ0MDRmYmNiYTE2MWZmZjA1MzE0ZjU5NmQ2MTIzMTgzNGM2ODk1MDQ5YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4022eba71a274fbf8d48a57303f0442f",
+      "statement": "Arch 源码包 packaging/arch/PKGBUILD 的 source 包含与 fetch-pdfium.sh 完全相同的 pdfium tarball 及同一 sha256，prepare() 把它解到 libs/pdfium 使 build() 期间无需网络，build() 与 check() 各自 export PDFIUM_STATIC_LIB_PATH 并带 --locked，check() 跑 cargo test --release --locked。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/arch/PKGBUILD#L31-L60",
+          "version": "repo-lines-v1:sha256:cb9da70acb4ce1a45a22d582e922f2ece0d2eede0eab2051def5871a088b9104:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNTdkYTQ3MTFkZDc5YmM5NmNhM2VmNWUwZjVjMjE2NmVkZjVlMTc3ZDk5NDM0YjhlOGFmOWJjZmYwYjkwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhNDg3ZmM2N2ZkZGQzZDU4NzBiZTE4YjkwMGU0Yjc2YjQ3OTIwMGU5NWU4MTFkZDNmMWU5MzY3YmQxZWFjZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMmIzNjU5MjU3ZjkyMjZjYjI4MGE2MzA5MWMyZDBiYzliODFhZWM2N2NmZjFjNWFlMTljZWIwYzg1YzM2YWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a05d29a55d449dfb13f7e50034b11c1",
+      "statement": "预编译孪生包 packaging/arch-bin/PKGBUILD 直接以 GitHub Release 的 crabhop-$pkgver-linux-x86_64.tar.xz 为 source，用 provides=('crabhop') 与 conflicts=('crabhop') 与源码包互斥，并从解开的单顶层目录里取二进制、.desktop、三档图标与四份许可；它的 pkgver 与 sha256sums 需要每次发版手工从 make-tarball.sh 打印的 sha256sum 抄，是流水线里唯一未自动化的同步点。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/arch-bin/PKGBUILD#L1-L47",
+          "version": "repo-lines-v1:sha256:e57c92ed4462713ed333b7af564e2c2fef811d6839bccf5f460cb63c93d62062:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGQ4OWMxM2I5MjYzNTE5NDhhZDVhZDYzOWVlMTdkNTI5MzY0ODg4YjE5OGFiYzlmYmI0NDNiNTVkYmJlZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36f3ba313ec44dfd8a4d1d5223de6733",
+      "statement": "两个 PKGBUILD 都只声明 arch=('x86_64')，因为钉住的 PDFium tarball 本身就是 linux-x64；aarch64 需要自己的一份 fetch 与自己的 sha256sums 条目。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/arch-bin/PKGBUILD#L9-L9",
+          "version": "repo-lines-v1:sha256:f52e2f350c3d4bbb5b285a3217b8e983e46f0e488f9230d588503bcec0d47930:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZTJmMzUwYzNkNGJiYjViMjg1YTMyMTdiOGU5ODNlNDZmMGU0ODhmOTIzMGQ1ODg1MDNiY2VjMGQ0NzkzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZTJmMzUwYzNkNGJiYjViMjg1YTMyMTdiOGU5ODNlNDZmMGU0ODhmOTIzMGQ1ODg1MDNiY2VjMGQ0NzkzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjc4MzY4ZjBkNjZmZTU5MzRmZmQxMjAxNGY0YzhkNWQ2ZTJhZjRkZmYyZWI2NzBhMTA4NTI5ZTAxZmU1MWQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjEwMzViMGRhMTMyM2Y4YjExMDU2OTIxOTY5YjJmNDRlMTk4M2IzYjcxYTYxNGM1ZjQwMDM5YmU2YjVjOTU5NiJ9"
+        },
+        {
+          "resource": "repo://packaging/arch/PKGBUILD#L5-L7",
+          "version": "repo-lines-v1:sha256:4d8137e7af6cc2fed4d516ca6949c50699e2b5b4240a0b4ab9e3ca5fd34b1dd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE5MGQ0Y2M2NzkxOGJkODMxMzU0NGM0MzRlYjBkN2VjZmM4M2RiMTIxMzVjOGQ2YmM4N2Y4ZGU3YjhkOWMwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA2YWM4ZTU4MzU2OTZjNzQ4MWYyMWU3ZjE3MzcxMzBmZGI2Y2I3ZDVkODFkY2FhYmU5MWVlOGRhMTRjMWE2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTU1YTVhOTllNDg0YjVlNGViZWVlZWM5OWRhMTQ4N2FiMGQ2NDE4YmQzODZhMWM0NzUzOGQzMWM1MmM2NTAxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjUxMGI4YWU0NzI5ZjRlZWMxZjAzNTA0MTEyYjIyMTQ5ODlhNTI4OTUwZmM2YmMzNDQyYWIxNTZjN2VmNDIwNCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-08T09:22:58.504Z"
+  }
+}

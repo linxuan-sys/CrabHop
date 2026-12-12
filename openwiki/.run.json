@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "runId": "fb076054-12eb-4576-a2ed-90b12257370a",
+  "mode": "update",
+  "phase": "generating",
+  "startedAt": "2026-12-08T11:47:01.256Z",
+  "language": "zh-CN",
+  "languageChanged": false,
+  "requiredRewritePages": [],
+  "initialPages": [
+    "/openwiki/architecture/app-state-and-frame.md",
+    "/openwiki/architecture/overview.md",
+    "/openwiki/architecture/rendering-and-layout.md",
+    "/openwiki/integrations/desktop-apps-and-mime.md",
+    "/openwiki/integrations/devices-and-mounts.md",
+    "/openwiki/operations/build-and-release.md",
+    "/openwiki/operations/command-line-and-shell.md",
+    "/openwiki/operations/configuration-and-theme.md",
+    "/openwiki/operations/index-and-frecency.md",
+    "/openwiki/testing/headless-harness-and-tests.md",
+    "/openwiki/workflows/clipboard-and-drag-and-drop.md"
+  ],
+  "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+  "targetGitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+  "actor": {
+    "producerActor": "openwiki/0.9.0",
+    "metadataModel": "workbuddy/deepseek-v4.1-flash"
+  },
+  "previousLastUpdate": {
+    "updatedAt": "2026-12-08T11:33:33.905Z",
+    "command": "init",
+    "model": "workbuddy/deepseek-v4.1-flash",
+    "status": "interrupted",
+    "language": "zh-CN"
+  },
+  "wikiGoal": "crabhop",
+  "beforeContentSnapshot": "56d754db9232352ed727a358099d7afcaa257e62da19fb56ccf3e756f41b0364",
+  "preparedWiki": {
+    "generatedProvenance": [
+      {
+        "page": "/openwiki/architecture/app-state-and-frame.md",
+        "bodyHash": "63823741c7fc9807006b631252f0751ea0e73561ce5415067a5efdaa23d3523e",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/architecture/overview.md",
+        "bodyHash": "aa8c3757779d45687ba9f4d61d794dc3ce82630e8f6b2079c981788d3e6d0f78",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/architecture/rendering-and-layout.md",
+        "bodyHash": "c44e932c1eacbb64ea4e225f46566a70a7aaf07aecc24f91895214abd2f3e767",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/integrations/desktop-apps-and-mime.md",
+        "bodyHash": "66b624de4a9c5ff82ba16afcb9dc0c4ca892942a23631773c94aa8fbbaa352ea",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/integrations/devices-and-mounts.md",
+        "bodyHash": "aaf442018861bbe126dbbde0e487d548328ff990e0c3ee1bb75514e8c5a93de4",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/operations/build-and-release.md",
+        "bodyHash": "147b50b8337d12f985bc9f522cecdfc623c43ae633de9f5b9f8e1641c45bd930",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/operations/command-line-and-shell.md",
+        "bodyHash": "5ccafd9437443d63686ccb0245a10a69eb9e851cdb356e9a14858b7e27712955",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/operations/configuration-and-theme.md",
+        "bodyHash": "ff1624011c09a0abc120e587f04aa57eba7be307e054a66046d6f70f552dac46",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/operations/index-and-frecency.md",
+        "bodyHash": "00e6010806671387846236d843e4603fc2f91d31241d4da7707db55f352ff871",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/testing/headless-harness-and-tests.md",
+        "bodyHash": "bb72dcef71478d458d26c7031dd0e2d9a08d8ef8e66b9dee497e2297cc92a612",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      },
+      {
+        "page": "/openwiki/workflows/clipboard-and-drag-and-drop.md",
+        "bodyHash": "dc33fa86777d91a75c05524b94a357cf1099cfa204ee74b3a42591b6737966f4",
+        "generated": {
+          "by": "openwiki/0.9.0",
+          "at": "2026-12-08T09:22:58.504Z"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "pages": [
+      {
+        "id": "59a98aed-98d6-42f8-b3fa-94e7f72164d2",
+        "path": "/openwiki/architecture/app-state-and-frame.md",
+        "title": "App 状态模型与单帧循环",
+        "purpose": "CrabHop 中 App/Tab/View/Trail/ParentView/Scroll 的状态形状与不变量，以及 App::frame 固定的阶段顺序（输入→Job poll→视图重建→绘制→回放/截图）与在回收站标签页中把 Action 改道到 bin_* 的机制。",
+        "seedPaths": [
+          "src/app.rs",
+          "src/folder.rs",
+          "src/harness.rs",
+          "src/scroll.rs",
+          "src/toast.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重新推导 in_bin 改道、poll 早于 draw、refresh_view 位置等已写清的论断；如需微调只允许改链接与相邻一句过渡语。",
+          "在「相关页面」保留原条目，并补充 workflows/file-operations.md（撤回栈与 Job 收尾）与 workflows/overlays-and-feedback.md（浮层命中矩形来自上一帧这一条的另一侧）。",
+          "本页正文在基线已验证，保持内容与结构；本次只修导航：删掉 `<!-- openwiki: broken internal link [../workflows/keys-and-keymap.md] ... -->` 与 `[../workflows/listing-and-navigation.md]` 两处注释，改为指向已存在的同名页面（正文第 29 行那句导语里的链接也一并生效）。",
+          "语言保持简体中文。"
+        ],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "93e0184a-725f-45bd-af07-f9bc72befc4d",
+        "path": "/openwiki/architecture/overview.md",
+        "title": "系统全景与模块分工",
+        "purpose": "CrabHop 单二进制的启动三分支（无头 harness / 桌面注册 / eframe 窗口）、App 与各模块对状态和文件系统副作用的所有权边界、统一的「UI 线程 ← mpsc Job ← 后台线程」模式与依赖上的四条硬约束。",
+        "seedPaths": [
+          ".cargo/config.toml",
+          "Cargo.toml",
+          "build.rs",
+          "src/app.rs",
+          "src/folder.rs",
+          "src/harness.rs",
+          "src/keys.rs",
+          "src/main.rs",
+          "src/preview.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写已准确的小节（启动三分支、四类所有权、Job/mpsc 四条约束、依赖四条硬约束、失败降级表）；不要因为 packaging/arch-bin/PKGBUILD 等位于基线之内的文件改动而改版本相关描述。",
+          "在「相关页面」补上 workflows/listing-and-navigation.md 与 workflows/file-operations.md（前者是 FolderCache 与列表层的展开，后者是「拥有文件系统副作用的模块」的展开），保持原有条目。",
+          "本页已在基线 e2618d55 验证通过，正文内容保持；本次只做导航修补：把文末 `<!-- openwiki: broken internal link [../workflows/keys-and-keymap.md] ... -->` 与 `[../workflows/preview-pipeline.md]` 两处注释删掉，改为正常链接到已存在的 workflows/keys-and-keymap.md 与 workflows/preview-pipeline.md。",
+          "语言保持简体中文；如改动涉及流程再画图，先读 /skills/mermaid-diagrams/SKILL.md。"
+        ],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "aee87ebb-0618-4bd3-ab5c-490667906e23",
+        "path": "/openwiki/architecture/rendering-and-layout.md",
+        "title": "自绘管线：分栏、行、令牌与预览排版",
+        "purpose": "CrabHop 整帧绘制的分层顺序与几何来源：chrome.rs 的三列计算与拖拽限位、tokens.rs 的颜色/字号令牌、list.rs 的图标与事实列、preview/rows.rs 的文档行模型、scroll.rs 的缓动，以及这些纯函数如何被 App::draw 组合成一帧。",
+        "seedPaths": [
+          "examples/make-icons.rs",
+          "src/app.rs",
+          "src/chrome.rs",
+          "src/icons.rs",
+          "src/list.rs",
+          "src/preview/rows.rs",
+          "src/scroll.rs",
+          "src/tokens.rs",
+          "tools/gen-standard-icons.py"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写三列几何、令牌表、advance=size×0.62、滚动缓动等已写清的公式；如提到图标资产生成，可把 tools/gen-standard-icons.py 与 examples/make-icons.rs 作为「图标是生成物」的落地证据补一句。",
+          "在「相关页面」补充 workflows/overlays-and-feedback.md（菜单/帮助/info 面板/toast 的层序与宽度来源）与 workflows/listing-and-navigation.md（行序来自哪个 View、图标与事实列的数据来自 Entry 的哪些字段）。",
+          "本页正文在基线已验证，保持内容；本次只修导航：删掉 `<!-- openwiki: broken internal link [../workflows/preview-pipeline.md] ... -->` 注释，把导语里那句指向预览管线的链接改为可命中的 workflows/preview-pipeline.md。",
+          "语言保持简体中文。"
+        ],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "6a3d383f-bf8f-4744-90f1-149211edc57e",
+        "path": "/openwiki/integrations/desktop-apps-and-mime.md",
+        "title": "桌面集成：MIME 猜测、.desktop 扫描与 mimeapps 账本",
+        "purpose": "从一次「打开方式」到真正 spawn 的完整链路：mime.rs 的猜测与打分、desktop.rs 的应用注册表扫描与 Exec→argv、~/.config/mimeapps.list 的活读与合并写、双区面板与默认程序、以及首次启动的菜单项自注册。",
+        "seedPaths": [
+          "packaging/crabhop.desktop",
+          "scripts/install.sh",
+          "src/config.rs",
+          "src/desktop.rs",
+          "src/menu.rs",
+          "src/mime.rs",
+          "src/open.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写 mime 打分、闭包上溯、parse_entry 的接受/拒绝、合并写只改一行等已写清的规则。",
+          "在「相关页面」补充 workflows/overlays-and-feedback.md（「打开方式」双区页就是 menu.rs 的 Page::Apps，本页讲账本，那页讲面板与键盘）。",
+          "本页正文在基线已验证，保持内容；本次只修导航：删掉 `<!-- openwiki: broken internal link [../workflows/keys-and-keymap.md] ... -->` 注释，把 `open` / `open --interactive` 的落点链接改为可命中的 workflows/keys-and-keymap.md。",
+          "语言保持简体中文。"
+        ],
+        "status": "complete",
+        "completedBy": "openwiki/0.9.0"
+      },
+      {
+        "id": "a62cb14a-40bb-427e-8f8a-e76f0640344d",
+        "path": "/openwiki/integrations/devices-and-mounts.md",
+        "title": "设备与挂载：UDisks2 直连面板",
+        "purpose": "M 面板的设备往返：mount.rs 经 zbus 阻塞 API 枚举/挂载/卸载（不产生子进程）、三条展示规则（过滤、badge、排序）、device_of 的路径反查，以及 device_poll 如何把三种 Answer 分派回面板与 toast。",
+        "seedPaths": [
+          "keymap-default.toml",
+          "src/app.rs",
+          "src/keys.rs",
+          "src/mount.rs",
+          "src/toast.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写“不产生子进程”的硬约束、badge 三态、device_of 反查等已写清的规则。",
+          "在「相关页面」可补 workflows/listing-and-navigation.md 一句（设备面板与 find/fuzzy 共用同一套 Fuzzy/按键模型）。",
+          "本页正文在基线已验证，保持内容；本次只修导航：删掉 `<!-- openwiki: broken internal link [../workflows/keys-and-keymap.md] ... -->` 注释，让 `plugin gvfs` 族的解析全貌指向可命中的 workflows/keys-and-keymap.md（那一页会给出 gvfs_action 的完整映射）。",
+          "语言保持简体中文。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "a8f4329d-82a4-4e70-8382-a4e3b8ae0904",
+        "path": "/openwiki/operations/command-line-and-shell.md",
+        "title": "命令行面板、Shell 作业与补全历史",
+        "purpose": "Action::Shell 打开的 `:` 面板：Edit 的输入模型、complete.rs 的 token 起点与补全来源、shell::spawn 的进程组与取消（killpg）、Outcome→Output 面板与 toast 的映射，以及两个 HISTORY_CAP 的持久化与状态栏 busy 进度的衔接。",
+        "seedPaths": [
+          "src/app.rs",
+          "src/complete.rs",
+          "src/config.rs",
+          "src/edit.rs",
+          "src/open.rs",
+          "src/shell.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写进程组/看门狗、Outcome 映射、completion cap、两个 HISTORY_CAP 等已写清的内容。",
+          "在「相关页面」补 workflows/overlays-and-feedback.md（Output/确认/输入框同属浮层族，层序规则一致）。",
+          "本页正文在基线已验证，保持内容；本次只修导航：删掉 `<!-- openwiki: broken internal link [../workflows/keys-and-keymap.md] ... -->` 与 `[../workflows/file-operations.md]` 两处注释，改为指向可命中的同名页面。",
+          "语言保持简体中文。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "b4be6e3e-5395-4be9-84ba-5a9fca18a59a",
+        "path": "/openwiki/operations/configuration-and-theme.md",
+        "title": "配置、主题热重载与 XDG 目录约定",
+        "purpose": "配置文件与状态文件落在哪里（XDG_CONFIG_HOME/XDG_DATA_HOME/XDG_CACHE_HOME 及 HOME 回退、测试覆盖钩子）、config.toml 的三列比例与非法值回退、theme.toml 的 [colors]/[font] 解析与错误容忍，以及保存后经 notify 与 theme_poll 的热重载链路。",
+        "seedPaths": [
+          "keymap-default.toml",
+          "packaging/config.example.toml",
+          "packaging/theme.toml.example",
+          "scripts/install.sh",
+          "src/book.rs",
+          "src/config.rs",
+          "src/frecency.rs",
+          "src/open.rs",
+          "src/shell.rs",
+          "src/tokens.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写三类目录解析顺序、整体回退语义、theme 热重载链路等已写清的内容。",
+          "在「相关页面」可补 workflows/listing-and-navigation.md（~/.cache/crabhop 下预览桶与会话级缓存都归它和 preview 管）与 workflows/preview-pipeline.md（缩略图目录不在 ~/.cache/crabhop 之下这条）。",
+          "本页正文在基线已验证，保持内容；本次只修导航：删掉两处 `<!-- openwiki: broken internal link [../workflows/keys-and-keymap.md] ... -->` 注释，把 keymap.toml 的语法与回退规则链接改为可命中的 workflows/keys-and-keymap.md（该页会写明 Keys::load 只读 $HOME/.config/crabhop/keymap.toml 这条例外，与本页第 209 行的说明互为印证，不要重复整段）。",
+          "语言保持简体中文。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "e0b9af62-cafc-4f71-9935-eb72254dfe0f",
+        "path": "/openwiki/operations/index-and-frecency.md",
+        "title": "索引面板、书签与 frecency",
+        "purpose": "书签为什么以路径为索引、frecency 的半衰期打分与上限降级、索引面板三区合并去重、Ctrl+S 保存与 Del 删除及其撤回、fuzzy 匹配与 query_enter 的「先当路径再当搜索」判定。",
+        "seedPaths": [
+          "src/app.rs",
+          "src/book.rs",
+          "src/complete.rs",
+          "src/config.rs",
+          "src/frecency.rs",
+          "src/fuzzy.rs",
+          "src/search.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写 frecency 公式、三区合并去重、index_save/index_delete、query_enter 的分支等已写清的内容。",
+          "在「相关页面」补 workflows/listing-and-navigation.md（模糊/递归 find 的快照层与取消语义在那页；本页只讲索引与打分）与 workflows/overlays-and-feedback.md（索引与帮助共用同一个侧栏槽位）。",
+          "本页正文在基线已验证，保持内容；本次只修导航：删掉 `<!-- openwiki: broken internal link [../workflows/keys-and-keymap.md] ... -->` 注释，改为指向可命中的 workflows/keys-and-keymap.md。",
+          "语言保持简体中文。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "62890c08-274d-48ee-a0ae-23f9aa9c2546",
+        "path": "/openwiki/testing/headless-harness-and-tests.md",
+        "title": "无头回放测试架与测试策略",
+        "purpose": "wanted() 如何决定这次运行有没有窗口、Session 的几何与读回缓冲、paint 与 shoot 的差别、四类输入注入通道、环境变量语义表、测试分层与 *_for_tests seam 的命名约定，以及改动后的验证命令。",
+        "seedPaths": [
+          "src/app.rs",
+          "src/harness.rs",
+          "src/main.rs",
+          "src/metrics.rs",
+          "src/preview.rs",
+          "tools/run-crabhop.sh"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写环境变量表、读回 padded 行宽、seam 命名约定、验证命令等已写清的内容。",
+          "在「相关页面」补 workflows/listing-and-navigation.md 与 workflows/file-operations.md（大量 seam 属于这两层：FolderCache::watching、find_open_for_tests、undo_labels_for_tests 等）。",
+          "本页正文在基线已验证，保持内容；本次只修导航：删掉两处 `<!-- openwiki: broken internal link [../workflows/keys-and-keymap.md] ... -->` 与 `[../workflows/preview-pipeline.md] ... -->` 注释，以及 `<!-- openwiki: broken internal link [../quickstart.md] ... -->` 注释——quickstart.md 与那两个 workflows 页面本次都会创建。",
+          "语言保持简体中文。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "58eb3f3c-bde5-42cc-b45a-13d7157beedb",
+        "path": "/openwiki/workflows/clipboard-and-drag-and-drop.md",
+        "title": "剪贴板交换与拖拽（出站、入站、窗口内）",
+        "purpose": "dnd.rs 为什么自建 Wayland 事件队列、yank 挂哪些 MIME 源与降级、出站拖拽从 WlDataSource 到 Moved 再到清原件的时序、入站 Dropped 如何落到 paste::run、窗口内 idrag 的弹簧目录与落点判定，以及失败诊断与测试覆盖。",
+        "seedPaths": [
+          "Cargo.toml",
+          "src/app.rs",
+          "src/dnd.rs",
+          "src/paste.rs",
+          "src/preview/thumb.rs",
+          "src/uri_clipboard.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "不要重写第二条 EventQueue 的理由、uri_clipboard 的四种 MIME 源、Shift 语义（默认复制）、paste::run 的落盘语义等已写清的内容。",
+          "在「相关页面」补 workflows/listing-and-navigation.md（idrag 的目录行命中依赖列表几何与 View）与 workflows/overlays-and-feedback.md（拖影与浮层的层序关系）。",
+          "本页正文在基线已验证，保持内容；本次只修导航：删掉 `<!-- openwiki: broken internal link [../workflows/file-operations.md] ... -->` 与 `[../workflows/keys-and-keymap.md] ... -->` 两处注释，改为指向可命中的同名页面。",
+          "语言保持简体中文。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "82557037-6d05-447a-b9b5-505d49b5c793",
+        "path": "/openwiki/workflows/file-operations.md",
+        "title": "文件操作与撤回：粘贴、删除、压缩、批量创建",
+        "purpose": "所有会写盘的按键行为及其撤回路径：paste.rs 的复制/移动与 move_back、trash.rs 的删除/恢复/永久删/清空与 in_trash 路径推断、pack.rs 的三格式打包与进度原子量、bulk.rs 的 Fate 判定与 commit、重命名/建链接的落点，以及统一到 toast::Undo 栈（深度 10）与 *_poll 的失败语义。",
+        "seedPaths": [
+          "src/app.rs",
+          "src/bulk.rs",
+          "src/confirm.rs",
+          "src/edit.rs",
+          "src/folder.rs",
+          "src/frecency.rs",
+          "src/pack.rs",
+          "src/paste.rs",
+          "src/toast.rs",
+          "src/trash.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "以 src/paste.rs 为准讲：逐条 create/move 的语义（same_file 拒绝、已存在且非 force 即整批中止、force 时目录先 remove）、cut 先 rename 失败再 copy+remove 的回退、landed pairs 如何成为 Undo::Paste/Undo::Moved、move_back 的「已有同名即中止」、Disconnected → \"粘贴意外中断\" 的错误串约定。",
+          "写「新增一种文件操作要同步什么」清单（Job/pm 通道 + Undo 变体 + toast 文案 + confirm 分类 + 测试 seam）与测试锚点（paste/bulk/pack/trash 的 mod tests、undo_labels_for_tests、toast_undo_for_tests、note_for_tests）。",
+          "注意 src/confirm.rs 可能不存在——以实际 src/ 清单为准，确认框逻辑在 src/app.rs（Confirm/ConfirmDo），不要把不存在的文件写进 sources。",
+          "现有页面指向 ../workflows/file-operations.md（operations/command-line-and-shell.md、workflows/clipboard-and-drag-and-drop.md 有 broken link 注释），本页承接它们：粘贴语义那半已在 clipboard 页讲过 paste::run 的调用面，这里讲模块本身与其余操作，互相链接而不复述。",
+          "用 mermaid 画「按键 → 前置校验/确认 → 后台 Job → poll → toast + Undo 入栈 → u/Ctrl+Z → run_undo → poll」的链路；先读 /skills/mermaid-diagrams/SKILL.md。正文简体中文。",
+          "讲 pack.rs 的 Format::of/archive_name/进度 AtomicUsize 与 \"压缩意外中断\"；bulk.rs 的 parse 四态（Create/Exists/Repeat/Invalid）、tally、commit 只落实 Create、Report 的失败列表；重命名（std::fs::rename + RenameAt 五种光标位）与 link_to（Symbolic 绝对/相对、Hard）的写法与 Undo::Link 的撤销。",
+          "讲 trash.rs：delete_all/restore_all/os_limited::list 的排序与去重（按 original_path 取最新）、in_trash 由 item.id 反推 files/ 路径、is_dir/free_beside/numbered 的重名策略、永久删与清空的差别，以及回收站标签页里 Action 改道（只引用 architecture/app-state-and-frame.md 的 in_bin 小节）。",
+          "讲写盘后的一致性要求：凡改动目录内容必须 cache.forget(dir) 或依赖 watcher，selection/cursor 的同步调整；错误一律转 toast（Ok/Warn/Err），不 panic、不阻塞 UI 线程。",
+          "讲撤回栈的统一形状：note() 入栈、UNDO_DEPTH=10、undo_last 先 take_matching 再 run_undo、async 撤回经 UndoJob::Discard/Back 由 undo_poll 收尾、每类 Undo 变体（BookmarkSave/BookmarkDelete/Trash/Paste/Moved/Rename/Link/FrecencyDelete）分别由谁产生；并说明「撤回也要 cache.forget」这条一致性要求。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "acbcb5fb-3b04-4c8c-ac34-3b74f8c8021e",
+        "path": "/openwiki/workflows/keys-and-keymap.md",
+        "title": "按键、键位表与动作分派",
+        "purpose": "keymap-default.toml 的表结构（on/run/desc、顺序即优先级）与 keys.rs 的解析链：chord() 如何把 egui 按键拼成键名、action_of() 如何把 run 串翻成 Action、feed()/Sequence 如何做和弦消歧、family() 如何喂 which 提示、rows()/run_at() 如何驱动帮助面板，以及 Action 在 App::act 里（含 in_bin 改道）的落点。",
+        "seedPaths": [
+          "keymap-default.toml",
+          "src/app.rs",
+          "src/harness.rs",
+          "src/keys.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "以 src/keys.rs 为权威，逐层讲清：Keymap/Binding/Run/On 的 serde 形状；FACTORY = include_str!(\"../keymap-default.toml\")；Keys::load() 只读 $HOME/.config/crabhop/keymap.toml（不读 XDG_CONFIG_HOME，也不走 Config::dir()）这条例外；解析失败/无可用绑定时 stderr 一行并整张退回出厂表。",
+          "把 action_of() 的 run 语法写成一类一张表：arrow/enter/leave、yank/cut/unyank、cd（含 --interactive）、find/find_arrow、filter、index、spot、help、plugin（trash/ouch/mount/gvfs/open-with-cmd/fzf/zoxide）、shell --block/--interactive、sort/column/show/linemode/reset、copy path|dirname|filename|url|dirurl、tab_*、link/hardlink、remove --permanently 等；说明未知 run 返回 None 且不产生 stub。",
+          "新增键位动作时要同步的三处（Action 枚举 + action_of 分支 + act() 分派）写成「扩展点」小节；无头回放的 `key j` 步骤落在哪张表上引到 testing 页。",
+          "用 mermaid 画「物理按键 → chord() → feed() → Action → act()/in_bin 改道」的链路与和弦状态机；先读 /skills/mermaid-diagrams/SKILL.md。正文简体中文。",
+          "讲 Action 到行为的落点：App::handle 的文本模式短路链顺序（bulk→item_rename→cmdline→openwith→confirm→menu→fuzzy→prompt→filter→find→link_pick→help→spot）、App::act 的分派与页首 in_bin 守卫把 Up/Down/Top/Bottom/Page/Rename/Enter/Remove 改道到 bin_* 的语义；帧内顺序细节引到 architecture/app-state-and-frame.md，不要重复。",
+          "讲 chord() 的命名规则：named() 的 <> 键名、C-/A-/S- 前缀顺序、text 单字符优先、shift 的字母大写与 shifted() 标点回退；这是键位表能被手写的唯一依据。",
+          "讲 family()/rows()/run_at()/done() 如何分别服务 which 提示（WHICH_TIMEOUT=10s、which_expire 的重绘约定）、`?` 帮助面板与测试断言（the_factory_keymap_has_no_dead_binding 要求每个 run 都有 Action）。",
+          "讲 feed()/Sequence 消歧的三条行为（第一个唯一候选即执行、候选集唯一即执行、最短可完成绑定优先），并用 src/keys.rs 的单测名（the_first_binding_in_the_files_own_order_decides、a_sequence_completes_at_the_shortest_binding_that_fits）作为证据锚点。",
+          "这是现有页面已经指向但不存在的页面（architecture/overview.md、app-state-and-frame.md、integrations/*、operations/*、testing/* 都有 broken link 注释指向它），本次生成后要能被那些链接正常命中。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "65904c04-ef0d-43f9-880b-835aee65779d",
+        "path": "/openwiki/workflows/listing-and-navigation.md",
+        "title": "列表、目录缓存与导航语义",
+        "purpose": "一列文件是怎么来的：FolderCache 的 Arc<Snapshot> 快照与 notify+tokio 双通道刷新、app.rs 的 ordered()/matches() 排序过滤与 ViewKey 失效、Tab 的 stack/history/Trail 与父列 seat、标签页与 scroll.follow，以及 / 高亮查找、f 过滤、递归 find（search.rs）和 fuzzy 跳转读的是同一份快照的哪一层。",
+        "seedPaths": [
+          "src/app.rs",
+          "src/folder.rs",
+          "src/fuzzy.rs",
+          "src/list.rs",
+          "src/scroll.rs",
+          "src/search.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "以 src/folder.rs 为准讲 FolderCache：map/counts/watch/两个通道（tokio mpsc 发请求、Arc<RwLock<HashMap>> 回结果）、spawn 里 2 worker 的 runtime + spawn_blocking、缓存未命中时先返回 loading:true 的 Snapshot（带 started/hint）、写回时替换 Arc 指针使 ViewKey 自动失效、notify::recommended_watcher 非递归 + 200ms DEBOUNCE 的重读、forget()/watch() 的调用点，以及 read_sync 出错返回空表且 loading:false 的降级。",
+          "写一张常量表（SKELETON_AFTER=120ms、DEBOUNCE=200ms、search::CAP=4000、fuzzy::CAP=200、TAB_LIMIT、UNDO 无关项不列）与一张失败/降级表（目录读不到、watcher 起不来、search 正则非法、通道断开）。",
+          "列出测试锚点与 seam：FolderCache::watching、find_open_for_tests、filter_text、fuzzy_rows_for_tests、sort_for_tests、columns_for_tests、scroll_offset_for_tests、parent_mouse_for_tests；并指回 testing 页的统一约定。",
+          "现有页面已多次指向 ../workflows/listing-and-navigation.md（architecture/app-state-and-frame.md 有 broken link 注释），本页要覆盖那个链接意图。",
+          "用 mermaid 画「get(path) → loading 快照 → 请求通道 → 读目录 → 换 Arc → request_repaint → ViewKey 失效 → 重绘」的时序，以及「按键 → Hunt/filter/find/fuzzy」的分流；先读 /skills/mermaid-diagrams/SKILL.md。正文简体中文。",
+          "讲 refresh_view 的缓存键 ViewKey = (Arc 指针, path, hidden, sort 对, filter, symlinks) 与 cursor_name/seat 的复位语义，说明「同目录刷新保留光标、跨目录靠 seat 定位」这两条不变量；再讲 clamp()/scroll.follow 的联动。",
+          "讲三类「就地查找」的不同层：filter（Hunt 状态机、Trie 前后缀、filter_apply）、find（/ + n/N，find_arrow 只在匹配行内跳）、递归 search::names/contents（ignore::WalkBuilder + grep-searcher，CAP=4000、BATCH=64、cancel 原子标志、150ms 起跑延迟、fuzzy_poll 的 epoch 丢弃过期结果、fuzzy::CAP=200），并说明它们与 operations/index-and-frecency.md 的索引/frecency 面板各管哪一层（互相链接，不要互相复述）。",
+          "讲导航：Tab 的 stack（View{path,cursor}）与 history（Trail{dirs,at}）为什么是两套；enter_dir/leave/follow/smart_enter/cd/travel 的差别；ParentView{seat,scroll,path} 如何让左列成为「上一级」；TAB_LIMIT=10 与 tab_create/switch/swap/rename/close 的座位规则。",
+          "讲排序与过滤的纯函数面：ordered(entries, SortBy, reverse, hidden, seed) -> Vec<usize>（返回下标而非拷贝）、natural() 的数字感知比较、matches() 的大小写无关子串、Random 用的 sort_seed、SortBy 的七个变体（Name/Size/Mtime/Ext/Natural/Btime/Random）与 Columns/Col 的事实列开关（keys.rs 的 ColumnsDo）。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "f58370a6-7240-4bb3-ae7a-b976b524919e",
+        "path": "/openwiki/workflows/overlays-and-feedback.md",
+        "title": "浮层与反馈：右键菜单、帮助、信息面板与 toast",
+        "purpose": "三列与侧栏之外的窗口表面：menu.rs 的 Target/Item 与「打开方式」双区页、帮助面板如何从 Keys::rows 生成并可搜索执行、spot.rs 的信息面板事实行（类型/权限/所有者/时间/中文名）、toast.rs 的三色队列与撤回入口，以及这些浮层在帧序与层序上的固定位置。",
+        "seedPaths": [
+          "src/app.rs",
+          "src/complete.rs",
+          "src/desktop.rs",
+          "src/edit.rs",
+          "src/list.rs",
+          "src/menu.rs",
+          "src/mime.rs",
+          "src/spot.rs",
+          "src/toast.rs",
+          "src/tokens.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "用 mermaid 画「右键/o/Tab/? → 打开哪个浮层 → 键盘短路链 → 命中/执行 → toast 反馈」的分流图；先读 /skills/mermaid-diagrams/SKILL.md。正文简体中文。",
+          "用一节把四个表面的「层序与帧序」讲清并链接到 architecture/rendering-and-layout.md（同一 painter 靠调用顺序 vs spot 的 Order::Foreground Area）与 architecture/app-state-and-frame.md（draw 会改状态、浮层命中矩形是上一帧的）。",
+          "给出每类表面的测试 seam（menu_state_for_tests、menu_app_rows_for_tests、spot_open_for_tests、toast_text_for_tests、toast_widths_for_tests、tab_chip_hit_for_tests、status_*_hit_for_tests）与一句「命中矩形必须先画后测」的约束。",
+          "讲 menu.rs：Target 的三种形态（Row/Selection/Folder）及 paths/folder/title/dir/mime 的派生、Item::Do/Off 的禁用语义、main_items 的固定顺序（复制/剪切/粘贴/重命名/移到回收站/终端/打开方式/属性）、apps 页的两区来源（crate::mime::guess + desktop::handlers/all_apps）、Page::Main/Apps 的切换与 Ctrl+Enter 设默认；`Exec`→argv 与合并写 mimeapps 的细节链到 integrations/desktop-apps-and-mime.md，不要复述。",
+          "讲 menu_keys 的键盘模型（j/k/Enter/Esc、字母快捷键、滚动窗口 menu_scroll_for_tests 对应的可见行数、长列表的翻页）与鼠标命中（menu_panel_rect_for_tests 的约束）。",
+          "讲 spot.rs：rows() 的事实行顺序、kind_words 的符号链接/目标不存在/各类特殊文件的措辞、perm_words 三段、owner/group 的名字解析、图片与视频事实的追加（picture_facts/image_rows、video::media），以及 `Tab` 切换与 spot_keys 里将 Esc/其它键区分为「关面板 / 关和弦」的处理。",
+          "讲 toast.rs：Kind 三色、STAY=8s / STAY_UNDO=10s / FADE=200ms / MAX=3、push 与 push_with_undo、take_matching 让撤回后对应 toast 消失、宽度按文案测量（引 rendering 页的 0.62 vs 实测两套度量，只一句 + 链接）、NOTICE_ALIVE=2s 的行内提示与 toast 的差别。",
+          "讲帮助面板：draw_help 用的是 Keys::rows() 三列（键位/run/desc），搜索框过滤、Enter 走 run_at() 直接执行、一次只开一个侧栏槽位；索引侧栏属于 operations/index-and-frecency.md，这里只写两者的槽位互斥。",
+          "这些表面在现有 wiki 里只有 architecture/rendering-and-layout.md 的一句层序说明和 architecture/app-state-and-frame.md 的文本模式短路链；本页是它们唯一的所有者，两处旧页会链到这里。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "1fd1c88a-74ef-4768-a1de-919212535a80",
+        "path": "/openwiki/workflows/preview-pipeline.md",
+        "title": "预览管线：类型分派、生成、缓存与上传",
+        "purpose": "右列一格像素的完整来源：Kind::of 的扩展名分派、Look/Answer/generation 的过期答案丢弃、Semaphore 限制的并行解码与预加载、200ms 起画延迟与 40ms 上传节流、十一种格式模块各自的解法与失败表达，以及图片/PDF 页桶和 freedesktop 缩略图缓存这两套落盘约定。",
+        "seedPaths": [
+          "build.rs",
+          "scripts/fetch-pdfium.sh",
+          "src/config.rs",
+          "src/preview.rs",
+          "src/preview/archive.rs",
+          "src/preview/code.rs",
+          "src/preview/docx.rs",
+          "src/preview/img.rs",
+          "src/preview/md.rs",
+          "src/preview/pdf.rs",
+          "src/preview/rows.rs",
+          "src/preview/sheet.rs",
+          "src/preview/thumb.rs",
+          "src/preview/video.rs",
+          "src/tokens.rs"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "以 src/preview.rs 为骨架讲状态机：Look{generation,path,kind,len,mtime,target,page} → Answer{generation,key,payload} → poll() 用 generation 比较丢弃过期答案；Show 的七种形态（Empty/Note/Placeholder/Image/Media/Pdf/Dir/Archive/Text/Sheet/Degraded）与 Payload 的对应；look()/hide()/clear()/warm() 的触发点；slots/preload 两个 Semaphore 的额度来源（img::slots）。",
+          "写一张「Kind → 模块 → 产物 → 失败表现」表，覆盖 Image(img)、Markdown(md+pulldown-cmark)、Code(syntect default-fancy + 行号)、Docx、Sheet(表头/合并/形状)、Pdf(pdfium 静态 / pdf-extract 文本回退)、Dir、Archive(zip/tar/gz/bz2/xz 的 Listing 树、7z/rar 的降级说明)、Video(ffmpeg/ffmpegthumbnailer/ffprobe 探测，纯 Rust 探针兜底)、Placeholder(avif/heic)；每格给出该模块的入口函数名。",
+          "写一张常量表（LOADING_DELAY=200ms、UPLOAD_THROTTLE=40ms、HEAD=1MiB、DOC_CAP=64MiB、LINE_PX、PAD/PAD_RIGHT、CRABHOP_REDUCED_MOTION 的作用）与一节失败/降级（解码失败占位、PDFium 未链接、超上限、桶损坏）。",
+          "新增一种预览类型要动哪里（Kind::of 分支 + preview/<kind>.rs + Payload/Show 变体 + poll 组装 + 测试 fixture 约定）写成扩展点小节。",
+          "现有页面多处指向 ../workflows/preview-pipeline.md（architecture/overview.md、rendering-and-layout.md、testing/*（含 harness 断言的像素为什么要多等一两帧）），本页要覆盖那个链接意图。",
+          "用 mermaid 画「选中行 → look() → 200ms 延迟 → worker 线程解码 → Semaphore → Answer → poll 丢弃过期 → 上传纹理 → draw」的时序；先读 /skills/mermaid-diagrams/SKILL.md。正文简体中文。",
+          "讲两套磁盘缓存：preview-img 下的 *.rgba 桶（bucket/key/magic 头 + 尺寸校验、bucket_prune、pdf_bucket_* 的按页桶）与 ~/.cache/thumbnails/{large,normal,fail} 的 freedesktop 缩略图（tEXt 记 Thumb::URI/mtime/size，读回逐项核对，thumb::file_uri 的百分号转义与 md5_hex 的文件名）；强调写不进就当没有、Config::cache 没有测试覆盖钩子这两条后果。",
+          "讲排版与交互：rows.rs 的 Doc/Row/Run 行模型与 advance=size×0.62 的预算近似（只在这里说明它属于谁，几何细节链到 architecture/rendering-and-layout.md）、scroll/seek/zoom_by/zoom_fit/zoom_full/pan_by、archive_tree/archive_fold_at 的折叠命中、image_height/fit_width_pixels/shown_physical 给布局用的量。"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "c4377b35-45e7-409a-b134-87bed2e0502b",
+        "path": "/openwiki/quickstart.md",
+        "title": "快速上手：CrabHop 的任务路由图",
+        "purpose": "入口页：用一段话说清 CrabHop 是什么（单二进制的自绘文件管理器 + 无头回放测试架），给出三条上手命令（取 PDFium、cargo build、无头回放），并把「我要改 X」映射到 architecture/operations/workflows/integrations/testing 各页的路由表。",
+        "seedPaths": [
+          ".cargo/config.toml",
+          "Cargo.toml",
+          "README.md",
+          "keymap-default.toml",
+          "packaging/config.example.toml",
+          "packaging/theme.toml.example",
+          "scripts/fetch-pdfium.sh",
+          "src/harness.rs",
+          "src/main.rs",
+          "tools/run-crabhop.sh"
+        ],
+        "relatedPages": [],
+        "instructions": [
+          "交代三类落盘目录（~/.config/crabhop、~/.local/share/crabhop、~/.cache/crabhop）与「用户文件覆盖出厂文件」的总原则，细节链到 operations/configuration-and-theme.md。",
+          "写一节「第一次改动时的四条硬约束」（不引 GTK/Qt、PDFium 静态链接、syntect 用 default-fancy、Wayland 直连），每条一句并指向 architecture/overview.md 的详述。",
+          "只写可以在地面真实文件里验证的命令：scripts/fetch-pdfium.sh、cargo build --release、cargo test、tools/run-crabhop.sh，以及 CRABHOP_KEYS/CRABHOP_SHOT/CRABHOP_HEADLESS/CRABHOP_TIMING 这几个环境变量；环境变量的完整语义表在 testing 页，这里只列最常用的四条并链过去。",
+          "必须给出一张「任务 → 页面」表：改键位 → workflows/keys-and-keymap；加预览类型 → workflows/preview-pipeline；排序/过滤/标签页/导航 → workflows/listing-and-navigation；粘贴/删除/压缩/撤回 → workflows/file-operations；右键菜单/帮助/信息面板/toast → workflows/overlays-and-feedback；状态与帧顺序 → architecture/app-state-and-frame；几何/令牌/绘制 → architecture/rendering-and-layout；配置与主题 → operations/configuration-and-theme；索引与 frecency → operations/index-and-frecency；命令行面板 → operations/command-line-and-shell；MIME/打开方式 → integrations/desktop-apps-and-mime；设备挂载 → integrations/devices-and-mounts；打包发版 → operations/build-and-release；测试架 → testing/headless-harness-and-tests；模块全景 → architecture/overview。链接使用相对路径（如 architecture/overview.md）。",
+          "这是 OpenWiki 的初始化入口页，全站唯一的总路由；正文用简体中文（与仓库其他页面一致）。",
+          "需要表达上手路径或启动分支时用 mermaid（先读 /skills/mermaid-diagrams/SKILL.md）；不要罗列 src/ 下的文件清单。"
+        ],
+        "status": "pending"
+      }
+    ],
+    "deletePages": [],
+    "deferredClaimPages": []
+  }
+}

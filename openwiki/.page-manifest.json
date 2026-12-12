@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/app-state-and-frame.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:f11ce8c326797c04f53ba8105fe70b2d8ce16b4af3916e6c27293839211fd293",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "fb076054-12eb-4576-a2ed-90b12257370a"
+    },
+    "/openwiki/architecture/overview.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:b69f9dac58457ea579af20e74ac73f5d06dc09365bb9a6421c06c62e3b73fddd",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "fb076054-12eb-4576-a2ed-90b12257370a"
+    },
+    "/openwiki/architecture/rendering-and-layout.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:28f9ba1c684713842afb449453cc32e25b27912b5561dd0a2ec753d407211d88",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "fb076054-12eb-4576-a2ed-90b12257370a"
+    },
+    "/openwiki/integrations/desktop-apps-and-mime.md": {
+      "pageVersion": "sha256:775dfaf5bda64b8767203add8db4ca97f7b8e358b4b6d69b19c626429d3f06fc",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "fb076054-12eb-4576-a2ed-90b12257370a",
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83"
+    },
+    "/openwiki/integrations/devices-and-mounts.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:22c015f2cf7ef1dae2eb94bebcd5424daaa9f11945bce024803a9a6e43929a94",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "35d21ac4-a47f-4194-adf1-8b1e9af275df"
+    },
+    "/openwiki/operations/build-and-release.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:0f7b214dd656ba41ace136e6a9432cc320798662b01f71497bc30652b698173d",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "35d21ac4-a47f-4194-adf1-8b1e9af275df"
+    },
+    "/openwiki/operations/command-line-and-shell.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:9e2386c60c0679049d23c05cec837bc17aaa357d59fee5f1c81a08b5c56a6b41",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "35d21ac4-a47f-4194-adf1-8b1e9af275df"
+    },
+    "/openwiki/operations/configuration-and-theme.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:af242fe061ea71c190dbfa98ca751f94c20204af0634e3dd26db64cebffc51c1",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "35d21ac4-a47f-4194-adf1-8b1e9af275df"
+    },
+    "/openwiki/operations/index-and-frecency.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:8a260967bda2f3bf247baf130de33cfe1fc7f2b1614305fc651257a5d7d10a89",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "35d21ac4-a47f-4194-adf1-8b1e9af275df"
+    },
+    "/openwiki/testing/headless-harness-and-tests.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:1efed677a9287078adea63ff2c346f116860b63bb68389c115fbfd0fd5b0f1ab",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "35d21ac4-a47f-4194-adf1-8b1e9af275df"
+    },
+    "/openwiki/workflows/clipboard-and-drag-and-drop.md": {
+      "gitHead": "e2618d5534a96d5b685460c37a3bf17958892099",
+      "sourceFingerprint": "sha256:b2ed0aa4b763d7e82921e6783c1b3b775a60a40d6c4d90ceb8d89300ad478f83",
+      "pageVersion": "sha256:9b4aebaa40317bf82ef81e4cfce2848b01415002271fee8797d61b3577065834",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "35d21ac4-a47f-4194-adf1-8b1e9af275df"
+    }
+  }
+}

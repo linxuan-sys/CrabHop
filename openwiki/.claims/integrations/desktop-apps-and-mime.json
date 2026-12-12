@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:775dfaf5bda64b8767203add8db4ca97f7b8e358b4b6d69b19c626429d3f06fc",
+  "claims": [
+    {
+      "id": "claim_b2634f1439c7409299f1bb49955ae2fe",
+      "statement": "MIME 猜测是两级兜底：`mime::guess` 先查 shared-mime-info 派生的 Db，当该 Db 一个 glob 都没有、或猜出的结果是 `application/octet-stream` 时，退回 `desktop::mime_of` 的扩展名表；目录无论叫什么名字都直接返回 `inode/directory`。",
+      "evidence": [
+        {
+          "resource": "repo://src/desktop.rs#L59-L104",
+          "version": "repo-lines-v1:sha256:f0bb0a289c5bd062de9ab6d6e4ec4f89057ce1982ccc569d4d296fdf34a9d5fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZGRiZDg0MDBkMWY5OGZhYTJhNTlhOTFiNTE3MWIxMjU2MDExMjhlMWRjYTlkNTJmOWIwNWRlZWRkNjkyMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczYjJiMTJkZTY0M2E2MzA3NzYyYTAxNTI1M2Y5ZWE5OTFjM2JjNDY1NTc3MDczMDEwOGZiNDBhOTZjMGI1YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxM2E2N2ZlZjgzMjNmMTY4NDc3YTk0NzhiZmUwMzJjNjAyYTJhNGU2ZTI2ZDFhN2JhMWQ5ZTcyZGJkNmI0ODIifQ"
+        },
+        {
+          "resource": "repo://src/mime.rs#L303-L315",
+          "version": "repo-lines-v1:sha256:360ee0e81b82c4ebe8aa7b2ce55eac6bad1072f1e056540f89c2771e491e6e61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MTliNDk5OGViOWIwY2Y5NjlkZWZmNjA1YjE4YTg0M2RlYzJhMTE2MGM1ZTgzMmU5NjQ4OTJjNmYxNTg5NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYzhjODdlNTc4NGY3YmM2ZDRhNTJkNTQ5YTdkZjQ3MGY5MmExNGNiYTdkNzkxNWI5ZWFjZWM5M2Y2NjUxNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4ZjI4YTBmYjFjYTE1ZTNhNTdmYzFiNGY1MTlhZTA2NjI1YTk2MTQ3NWVjMDMzZDcyMTQ4N2MwMzc0ODhjZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf5b71a1ccdf497fa901ae74481bab5b",
+      "statement": "`Db::guess` 从文件名里每一个 `.` 处取后缀逐个尝试（所以 `a.tar.gz` 先试 `.tar.gz` 再试 `.gz`），无后缀命中时再整名匹配；候选间按元组 `(weight, pattern.len(), exact, !cs)` 取最大者，即权重高、同权重模式更长、其次大小写敏感匹配也成立者胜。",
+      "evidence": [
+        {
+          "resource": "repo://src/mime.rs#L132-L186",
+          "version": "repo-lines-v1:sha256:c8132555935c7101d3c29e33c22263109a6e5470ac9df0c4ae98798a8c6568ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZTdkNTA2NTk0NDQwMTA2NWJjMDQ0MzkyMmNlZWZkN2QwMmQ4ZjdmOTkzZTQ0Y2RjMjI3MjNlYzIxNTYzNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjMWUxYjg4YWYyMDFmMmFmYTRlNDE5MmM0ZmEyMzZhOTY3N2Y4NzYyZWQ5YmQzZWY4YjJiYjJjNGE4ZWExOGIifQ"
+        },
+        {
+          "resource": "repo://src/mime.rs#L52-L96",
+          "version": "repo-lines-v1:sha256:55e42a2d2fbb03b7d7f9c7e73253b91e2e872b0f7fbb4fdf554b8a0339ac9128:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYTQwODIzZWYxMmEwNjM2YTBmZDJhY2M0NjRmOWQzYmUzNWJlZDc3ZGFiZjdjMDAxN2IzZWQzNWNlMTViMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwN2Q3ZTM5MTNiODkyZGRiZTNkZGM2MDA2MDZiNjI5YzEzZTA5MzQ2MjhmMDkzNjM0YzdlMWYyNjExYWU4NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YTJkYjlhYjU3NDI2NjE0MjA4ZDIyNGI4ZDVjMjg0MWI4NjZhYTU0YWU4ODU0ODdiN2Y1MjA3MGQ5MGRlNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a9e7fad737044e1832f0bd9e6b7f70e",
+      "statement": "`Db::load` 按 XDG 数据目录顺序（`XDG_DATA_HOME`，缺省 `~/.local/share`，然后 `/usr/local/share`、`/usr/share`）读取：同一目录里 `globs2` 存在就不读旧格式 `globs`，`subclasses` 的父类型列表跨目录累加，`aliases` 用 `or_insert` 让先读到的目录说了算。",
+      "evidence": [
+        {
+          "resource": "repo://src/mime.rs#L22-L50",
+          "version": "repo-lines-v1:sha256:adf754836061c7baf3ef2e10a9bcaf12266f2658507627920b1d769706f340a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYmZlNzc2YzYxY2RjNjc0ZmRmNjhkNGYwMjY2MDliYmExZDRlMWYyZjE5ZDE0MDIwYjE2ZDAxNmY3MjI4MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZWFlMTFmNDVhYzQ3YWQxNDg5YmFjNzFmY2JkNmNjNzVlM2QxYWQ2MGFhNjYyYzA2ZGM0ODY1ZDRhMDliODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkYTljMzA3YTQ2NTgyNjQwMjdiZmZiZjZkZDZkNjEwZDUxOTQ2ODQwZWYwODFmMjJjNGY5YmUzN2RiOWEyMWUifQ"
+        },
+        {
+          "resource": "repo://src/mime.rs#L278-L292",
+          "version": "repo-lines-v1:sha256:e26b629257a0b513a786075d75786c8e31a42558742a91759bb5e0580cbfb79d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZDNiOGFhMjE0YjE5MTFjM2RjYzA5NzdhNzI5ZDFmODE1ZTkyNmY3NjAxNWIyZjRiYTFiNzU4Y2MzNGI4MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0Y2NmZGJhNjMxYmIwNTMxMWZkNDhlYjVmZjU1MThiMmFlYjg1MDZmZmQ5NjU5MDk4ZmEwYTIxY2U3ZmViZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwOTQwNGNhMTdlMzFhYTNiMTRlYmZmOWYwOWFlMmJmNjE5ZGFlNzExNWJmOWVjZjcyMTVmY2EyOWU5NzY1YjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24327fb67f0949cd8c89f3357faca10f",
+      "statement": "`Db::closure` 用显式栈沿 `subclasses` 上溯到根，每个类型先经 `aliases` 归一，返回「自身 + 全部可达祖先」；候选列表使用这个闭包，因此只声明 `MimeType=text/plain;` 的应用也会成为 `text/markdown` 文件的「打开方式」候选。",
+      "evidence": [
+        {
+          "resource": "repo://src/desktop.rs#L238-L244",
+          "version": "repo-lines-v1:sha256:d8f8e12e3b1f8a71d63c8aab5c22f00570e1f0a956c711a0aabb5d9b99976dcd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhjMGVmNWU5NzdlMTkzYzI4MDEwZGNjODc5OTQ2NDg5NWNkZGEwMmUxZTY1NGJlYzAxNzYyZTEzZGNiMGZiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhmOWM5Y2JlMmZkMWYzNmE2MGMzMmViNTY2ZDRkOTFiMWQyNmVlNjRkZDZiMGNmNmZlODM5NWE4MGNkMWEyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NhNDVjNDg1MjA3ZWM4NmZjYzMzNWE3N2I1NGUwYTY1MGU5NDY1ZWMxNjNhNGMyYmIzZjcwYWJkZjljZDRlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdlNjRlZDA4NWZkMjY5MzA0ZDgwY2NhODZiNDljMTNjYjBlOGZjMzY3OTQxNjRmNWE3ZmZmMWFlYzFmMDlmOCJ9"
+        },
+        {
+          "resource": "repo://src/mime.rs#L98-L113",
+          "version": "repo-lines-v1:sha256:ca620c783ccf941f094010f3529fd5dbd20fa2fab05644c902d224eb484cea4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTQ5MmFkNzNjOTA3MTM4MWQ1ZTgwZjM2ZDVkNGRhMWZlZWZlZTkxODU4YjRiMGUyNjI5OTYzZjg2MmJhYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZGQzZDA2MzA1ZmE2MzI4YjJjMWU5MmQ3MzM3MGU2NWQ0OWFiNjY4YzQ2OTkxYmNkZDUxZGY0YTIzNjU3MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYTk4MmFmNTA1Mzg0MDYzZTI4YjBiYTMwMTAwODc2ZTYyYjQ0YTc1NTYxYTYxYzg5YzUzMzIwNzI4YjcxYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a97e82df112a42dd87926c426fc1cb6a",
+      "statement": "扫描 `.desktop` 时同 id 后读的目录覆盖先读的，但有一条刻意的例外：一个 `NoDisplay=true` 的本地副本不会遮蔽系统里可见的同名条目，因此本地「藏起来」的 nvim 仍以其可见系统条目的 `Terminal`/`TryExec`/`MimeType` 参与候选。",
+      "evidence": [
+        {
+          "resource": "repo://src/desktop.rs#L106-L114",
+          "version": "repo-lines-v1:sha256:43037db96241d97e6f2f4ec6b654a7b79fe9491b36cbddbc61b2fa7d02cfe74a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU5ZmI0Nzg0ZGM2Mzk2YWMzZmM1MjdmZDFkZjc1OGU2NjUyYzZlNzE1M2M3NTIxOGM2ZDYyNzZlNWM1NDU2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJmNjA5YjE2Y2NkMGJhZGMyYzgxYWIzOWQwOTNmYzAxOWRiNTViZTI3YjA1ZmRiZGM4YmVmYTU2MjVkMWJhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzc2NGY4MGY0MGEyYjc1ZDVhZjg2Y2RkNDU2ZDVlZjA5YWM0ZTQ5ZDhhODgwYzNlOTE5NmMwYjBmZGUzOTc0MCJ9"
+        },
+        {
+          "resource": "repo://src/desktop.rs#L168-L195",
+          "version": "repo-lines-v1:sha256:7e4b40c1aab786a414edc580c8725b512383b4cf81e56e3d9ec885cb5225f9f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NmQ4ODYyY2VkYmJhOWQyZWEyNDU4MGFhYzk1ZWEwNjI2YzRlYmY1OTUxYjRiNGNhZjQzMzZiOGU5MjJlYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMzdhZTIxYThkNTQxYTRlMzAwYWFmNjcxMmMzYjJkN2JhZGQ5ZmYyNDg0Nzk3ZDU5NGE0NzY0YWQzMWU0OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4MGRmNGM3ODg3ZTcwMTZiNzUyOTE1YzFjMGFiM2VkZDczNjlhNTczZGZmZjE4ODdlZjM1MTk4YTI2NTIwNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_822efd24f4744157840733821df3b9f9",
+      "statement": "`parse_entry` 只读 `[Desktop Entry]` 段：`Type` 必须是 `Application`、`Hidden=true` 直接丢弃、缺 `Name` 或 `Exec` 丢弃；而 `NoDisplay=true` 只是记录到 `Entry::nodisplay` 不做过滤，条目仍可作为候选出现但不该出现在桌面菜单里。",
+      "evidence": [
+        {
+          "resource": "repo://src/desktop.rs#L126-L166",
+          "version": "repo-lines-v1:sha256:7560a46e5cdb479ae2bfdfb5491c87896cf2fb228bc61535969aeef2214e9f8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Y2UwMzY4MmY0Njg1Njg2N2ZiZTk3YmU5YmYwOWJhMGVjOTQ5MGU3OTgzM2M5ZjllNjBjZDlhNWI0ODcxYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NjI2ZDRjN2ZjMWYyNDk5ZjY1MzU3NmMzYzk3Yzk0ZmZkNGJjODZiNjg2NzhkOTA5NWYyNTZjODY1YzlhNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ODJiNWM2M2Y0MGY3MzY3MzJkYjUyY2RiMTY3OTkyMzBjMDUxM2VjZDAwNWY5OTlkMzEyNjc5NmI5YzVmYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aea5ef20c70946539cf9a37eed4bbdf9",
+      "statement": "`desktop::handlers` 的候选 = `TryExec` 通过 且（在 `Added Associations` 名单里 或 `MimeType` 与闭包有交集），排序键是 `(preferred 里的名次, 名字小写)`，所以账本里的默认程序排第一、其余按名字；`all_apps` 则只做 `TryExec` 过滤并按名字排序，构成「全部应用」区。",
+      "evidence": [
+        {
+          "resource": "repo://src/desktop.rs#L228-L265",
+          "version": "repo-lines-v1:sha256:c194cd2436b2c6711a942ed18433480fabe5e58f2b5e64a0ae11ee8bf15535c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkZjEyZjUxNGU3ZDg1MGJlYzRhMDg2OTNhMDJlZTkxNjhlMGY0ODM2MDE3Y2MzMThlOWRkMDZhOWFhMDBiZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzYzkzNmFlYmIwMzQ3YTAxZmI5NGMxNWJiZjQwZTI1MmM0ZTg0Nzk2MzQ2NzhkNWY1NmM4MzI3YjIzN2ExMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmZmQ4MGMwYjE3OTZmNDk3NTVjNTBlYTgzYjA4M2Y1ZWY2YjBjYWJlMGJlMWNhNGQwNjY2YmY1OTIzMjQxYjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5bc928ae54541f2a3ea518f84626f6c",
+      "statement": "`exec_argv` 把 `Exec` 分词后只替换含 `%` 的词：`%f/%u/%F/%U` 换成本次目标路径、`%%` 变字面 `%`、其它字段码静默删除；若整条命令完全没有占位码，路径被追加到 argv 末尾，因此 `Exec=app` 也能打开文件。",
+      "evidence": [
+        {
+          "resource": "repo://src/desktop.rs#L298-L338",
+          "version": "repo-lines-v1:sha256:a234ac116fcef0b6f7f6a0ea6c55005720ea2f406344490162e61f9037843f95:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNWI4YzJjZjE0NGFhOWY5ZWFjZDRlMzJmMzk4NTI4MTlmM2MzYjU5Nzk5ZTdmYTgyNmUxYjA5MWUxODQ2NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYWFkOTNmNGZjYWI1MTBlMTk2MTI5ZjU4MzhmNWJlNmU4NTA2ODhmYzJmZDJlNDg3ZGIxYzYyNmUxOGQ3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkMDc5MTViMjgwZWVhYmI3NGVlYWIzMjRlNjQ5MWI0MTE0OTE3MzU2MzVjODA1MzUxZDEyYWZmZmE5NGFiNjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9ad62891d2e4c3791f02801c6e9247e",
+      "statement": "`merge_defaults` 是最小改动写：只替换 `[Default Applications]` 段内键等于目标 MIME 的那一行为 `mime=id;`；有段无行则插在段头下一行，无段则补空行后追加段头与新行；注释、`[Added Associations]`、`[Removed Associations]` 与同段其它行逐字保留。",
+      "evidence": [
+        {
+          "resource": "repo://src/desktop.rs#L373-L415",
+          "version": "repo-lines-v1:sha256:28922612a9b714da55c4894597cc09ad9667d2404ae1d25f659ecba7a084caff:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2OWVmYzUzMGJhNTU5MGEyMDE4ZDQ1NDkzYmRlNjk4ZDhhZjhmYTVhMjk5YzBiYTBjMWM0NWVlMjZmMzI5NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNTU0ODVjMTY0Y2IyYTQ2NmU0OTA3NzY0MWIxZTYwZTgzMzE1YzYxMTlkMWE3NTM3ZDc0ZWI5YjY1YWJiOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1MWY3ZjdiZWE5NWFmMzcwYWJmYjk3YjA4OGQ2OGU1Y2EzYTkzOTI2M2I1ZmJlNjViMjc5Y2QzY2RlZDFlZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1449483eefbf4fc2b987db493240b273",
+      "statement": "账本落盘用 `desktop::write_atomic`：经 `Config::ensure` 建父目录（0700），写同目录的 `.<name>.<pid>.tmp`，把权限设为原文件权限（不存在则 0600），再 `rename` 覆盖，因此读侧看不到半写的账本。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L92-L105",
+          "version": "repo-lines-v1:sha256:72ac31b06cf90ebb7f820ee61fc4400fccbada7be5f287712df6dd7ff5263127:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNzc4Yjk5ZjA2YmRiMTMzMmMwZmNhMjg4MjQ0NmRhOWMzMWNkNGQ2ZDI2ZTI5ODA5M2M0NGFjZjcxMDVkNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYjg5YjkxMjFhODQ5YWJjZTkxMTk5ZWIzMjEyODE4OTY3YmZhYjYyNzg3NTlmMTVlOGI0NWZkMDgzMGU3MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1YjI0MzQ4NmRiOTUwZjE0YmNkNzA5ODU5MzVkZjI4N2MyYjMxZjU2ZWU3NGU4OTk5NDVlNTIyYWFlM2MxNjMifQ"
+        },
+        {
+          "resource": "repo://src/desktop.rs#L417-L431",
+          "version": "repo-lines-v1:sha256:4bb9967a7549bf75669cd8ff0b1c919e94c87ce391c550048b34a4a9ab26150d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YTc5MmQ5NjZkOGUwZTAyMTViMGFjNzhmZmQ5OTA4OWQ2ZTI4ZTJmMjQyNDA3ZDM5OGI4NTJmOGU4YTFhZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MzNiNThhZDAxN2MxMmI4ZDkzODkzMjk4N2JjNjU0ZWFmZDM1ZTIxYWQyNzIwNDEzMjMzZjI1MGRiZjYzZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NjhmMGUzNDA4MDZlMDYyZGMzNjY5YmQ4ZDYyZGIxY2M5ODFlYjI5YTVmYmIxOWY3OTg0ZmQ2YWY2YzQxMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de601777337440f6ac814efb244a1365",
+      "statement": "`config::mimeapps_read` 用一个 `OnceLock<Mutex<HashMap>>` 缓存「mtime + 文本」，mtime 未变就直接返回缓存；因此外部编辑器改了 `mimeapps.list` 后，下一次读取即可见到新内容而不需重启（文件不存在时 `None` 也会被缓存）。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L133-L152",
+          "version": "repo-lines-v1:sha256:1f5d0f6f8a467920090f594ff73e91524ca27e9cdf2161cf3e87e8bfac909109:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNzFhNWUwNzhiZGJiYzE5MjBiMzIyNzg4YzVkY2E2ZmFlODAxNDY2ZTkwYzExMjI0MDE0MzI5OTUyY2U5OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyZmJmMDBlNmNjMzNhNmUwY2VjMzg1M2ZlNjQyOTM3OWI1MzNhYjU1ZDcxMmYxN2Q3MzdmYWI5YjE1MTExNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwMmU4MTlkMGRjZmQwNTdiOTY4MGRmMDg3NzRjNjYwODNlMTFjMTUyZDc3MGZjNDc0ZTNmZjQ3MGY4ZmZlZDQifQ"
+        },
+        {
+          "resource": "repo://src/harness.rs#L2228-L2312",
+          "version": "repo-lines-v1:sha256:e6a02b47cc6440377fd46b08ef5800b227a2ae321668cdf13d978101ed71e1f3:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5OTkyOGVlOGRkZjZmODUyNTdmMGE4NWMwYjNhNzE2NGU3YmY4MTJiOTU1ZWMyNzg5MmFkYWZjMGQxYzY3NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZTQ4YzE2NzcyMGYyODI2NGIzMjYzMDNiMWEwYWI3NTQ2NzFmYjBkZjAzOWM0NDEzMjY2NWQ4ODM0NzQ0MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwODJhZmMzZTFkMmY0ODY0MDA4MDZhZTVlMDQ4ZGQ2YTY5NDRiOGQ5MDExODI4NmUwYTg3MzllMjYzYjIzNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxM2M5OGQ5NDhjMmRiM2I3YTU5NTJkYjVmOWUzZDMxYjU1YmY3YjM3YmUzMDE0N2M1ODMxYTllNjhiNzg0MGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_80b1a289e56043ad93da7f544ac655ee",
+      "statement": "用户账本是 `XDG_CONFIG_HOME/mimeapps.list`（缺省 `~/.config/mimeapps.list`，测试装了 CONFIG_DIR 时取其父目录），系统账本是 `/usr/share/applications/mimeapps.list`；`default_terminal` 先取用户账本该 MIME 的第一项、用户没有才取系统账本，且找到的条目必须 `Terminal=true` 才返回其 argv。",
+      "evidence": [
+        {
+          "resource": "repo://src/config.rs#L129-L131",
+          "version": "repo-lines-v1:sha256:8dfcfe58bd667facd66e32e7c6b77f968bbfee5782864b6caf7b8895f3859a43:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFiMDM0NDU2Y2VkZDRlM2ZlZjdkOGM0YzgyMDFkMjJiYWZiMzVlNDQwMWU2YWJlNzA4ZGMwYzJkYmJmNmQ4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTVmNTgyMDVlNmJlYzVmZTU5ZGY4NTU5YmQ5MGQ4MzM1YjQ5ZDI0NWJmMmU3ZmI4MGVmZGI4MmY5NDhmMmNjMSJ9"
+        },
+        {
+          "resource": "repo://src/config.rs#L62-L71",
+          "version": "repo-lines-v1:sha256:be97776999fbb5be3d7ae44b678a6ff6b24903c8050b9e80aeb4255cbe2851d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NTcwMWZkM2M0YmUwYjgwZDFlMTNjMWI5YzU0NmUxYmUzN2Q1ZmYzYTI3NGQyMzAwNTFjZGRmMjg4MTUxMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzODcwZGI5YTEwMWJjNTgwMWY2MjcwZjBmMDRiOTE4NmI5M2E3MDRjN2Y2ZWQ4OWU5OThkZThlYzAzZWM3ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ODQ5MzAxYTI2ODA0NDhkZWUwNmM1OTg3MDZmYzY3ZWFmZmRhOTI1OWVjODViNjg3NmNjNWM1YTdjMWUyMzIifQ"
+        },
+        {
+          "resource": "repo://src/desktop.rs#L364-L371",
+          "version": "repo-lines-v1:sha256:362c28a7a582376f48b6eeae865025981650a968e7dfecd0afeb765a2e2f049c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjUxYjQ3NWY2NGZkMmJjZDgzZDU1ZTYwZmMwOTg5YmI0NDEyYzdlZTg5NWUyZmU2MjQ1MGEyNTk5ODZlMmE0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjllZjNmNDA4ZDMyZmIzYTlmMDEzNzcyNWIzYmYwMjVkZDgxNzc4YTVmZTBlMjJjYmUzZDM0YjYzY2U1YTYyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE1ZmUwMGQ5NGIyZDgzMzgwZjdmNmJhMmIxZjMwZGNjN2YzNDE2ODRiZjRhNmY0OGIwZGQ1YzEyNTkyNzAzZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_00413968777f48aa9e9cb89852164fb5",
+      "statement": "`xdg-open` 在独立线程里 spawn 并 wait，只有 spawn 失败或退出码非 0 才把路径发回 `open_failed` 通道；`App::open_poll` 每帧 `try_recv` 后推一条「没有设置打开 X 的程序」的 warn toast，UI 线程从不 join 或阻塞等待。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2146-L2165",
+          "version": "repo-lines-v1:sha256:b0e6ac4dda452c8254cd737e99a6dc7b1ea02016d9b4907df13f409250cfc034:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyOTRkNDE3MWJhZTU3Y2RkNzk3MjViOTc5NmNjM2VmMjlmODVkZDA0MzQ0ZTk4ZTMzZjg4OGFkMTViYjI2NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMmQ1ZDVkYjQyMzNiNDEyYWJkOWIwYmE1YzYwMGRlZjYyOWM5YWExNWM4NWI5ODMyYTMzY2UwMGQ4MDY1M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NWM4NjgzZDYzNDJiZTc0ZWE2Zjg5MzU4MGJjYmJlZWQyMWRhMzI1MjYyODM0OGMyMTI1Yjc1NGY4YWFmZTgifQ"
+        },
+        {
+          "resource": "repo://src/open.rs#L185-L191",
+          "version": "repo-lines-v1:sha256:7701976d6a507b703449d6d79f82ddc1b8a2c7dc000829f6f1f8f9e05a6c7904:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAwNmE5Y2VlNDRmYmRlNTAzZmZjM2RjNGIwNzZiMDNmZGFiNGNiNmI4YmFiZWQ0ZjIxMDhiMTJjNmQyNzA0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JhNzU1Yjc5MDQ1OTc4MzI4Zjk3Y2M4MmQ2MmRkMDQ3Yzg1OTYwZDUwODZiZDMxOGRiNzRlMWQ3NmYzZDhjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmYyOGFkMDg5M2VlMjc0M2I5NGM5NGQzNGQ5NTI0MDI0MmNkNGQyOWRmZDU0ZDgzMTBmOGMzOTI3MzNkNGI5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c70e3508d5d4425ab8849eec1df33782",
+      "statement": "`menu_launch(always)` 是「打开方式」的唯一落地函数：`Ctrl+Enter`（always）先 `merge_defaults` + `write_atomic` 写默认，写失败只推一条 Err toast 并直接 return（连启动也不做）；随后 `exec_argv` 得 argv，`terminal=true` 的条目套上终端链并以文件父目录为 cwd，否则 `open::spawn_argv` 直接 spawn。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2024-L2041",
+          "version": "repo-lines-v1:sha256:af38860a50b9a0d601b17df892e17a432b6a4e681cb275c40257c466d722274d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlN2EwNTkwMjY3MWY0ZmRmZDYyZTVhYzkzMjQ0MWE0ZmM4NDgwYTg3YmIwOGIyZDYzNjEzYTRmNGZlYzk5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjYjVmODUwYmU4YTU3Y2I0ZWFhNjJhZjNhYWJiZjJlOTBmN2I5NjYzMDcxM2Y2ZTQxMDEzYjkwYzMxOGNkMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2OGNiZGQ4NjIwNzE4ZDIwNGQxNTJkZWZhMTJjZDBhYzBmN2NmYTk0YjMyODBkMTA5OWVkMTVlOTRiZTYzOWQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L2092-L2122",
+          "version": "repo-lines-v1:sha256:cf1fc6283eaa86651cc3c233f292df2a9df8650bb2cd221fd2bac7660cec929e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljOWFkN2UwYWZkMWI0MDJhYjcwNDNmNGMyMGM4MzMzNmFkMjczNmQxNGY4ZDA2MjA2YjUzMjlkNWRjM2JkNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYjEwYTIyNzZjZTAxMjgxZjI0MDkxOWZjOTU3ZDYyYTAwNzhhNmMxNDFmYmM4Yzg2OTIwY2FlMzg5MmY3ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MWUzZjkyYmE3MTAwMzg5YmI3MDdhM2YyOTQ5OWE3YjcwNTgyYmRhNjc5NDEwMzA3YWVlODE0YzQ0MWNiNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f00841eedff04707947e00cc785038a5",
+      "statement": "「打开方式」双区由 `Menu::app_rows` 合并：`handlers` 的结果是「推荐」区（首行带区头，默认程序显示「默认」提示、其余显示「—」），`all_apps` 的结果是「全部应用」区；搜索框按 name 或 id 的小写子串过滤两区，属于纯 UI 过滤，不重算 MIME。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2065-L2090",
+          "version": "repo-lines-v1:sha256:f8aa1623fabd52e1fbeb0fc44f8bfda239d1ace42dc66b7faa6120988974ee92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZmI2NDJhNTg5OWJkOTA2ODM2MDBkOGZiMWVlN2UxZWZlYzkxNWU1ODdmNWEwNjVjODc0NGQ5ZGEwOTE1MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OGI4ZTUyMWY2MDBiN2M0NzI0OGI3MjUyZmM3YTI2ZDU0Mzc5NDM4OTc2ZmI4NWQxODAyOTI3NWIyZTU5MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMTQ1NmVkZTJhNDA1YThhY2ZkOWY2YjliMDNhZDdlM2U3NDU4MDA1ODhmZjExYTg5OWM5NGJiNDdkMjFkZDgifQ"
+        },
+        {
+          "resource": "repo://src/menu.rs#L115-L132",
+          "version": "repo-lines-v1:sha256:470ce7998bb49727956e94ee20e8eca9e853aa488661db636e026ee4cf84e4de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNDdiMmNiODczODA1OTM0MzI4Mjc4YjRlMGZlMjJmNWU0MzY0M2QwOGUyYzA5NWUwMGViNzg0NDYyMDUzYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2OGQ1ZmI3YzkwYWJiYTRmNWY2NzFjYjFlMzQ3MWU0Zjk4ODA5YmYyMTE4ZjA2M2JhOGQyYzU0ZmFlMTU5YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmYjNjYzkxY2E4MWU2MjQ5OWU5YTJkNjk2MzhlMThjMjhkYjQ4NjE4N2M4NjQ1OTQ5OTYyYjdmM2MxOTc5NGYifQ"
+        },
+        {
+          "resource": "repo://src/menu.rs#L173-L194",
+          "version": "repo-lines-v1:sha256:38baf6e7ea0883ecc78ebede5cdab92e4b02d750472dffd12948e14981793659:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYjQxOWMzNzkwMTc5OTJkMjFlZTkxZDc4NjdkNzcxZmQxNThlNDBlZDVjM2YyNGYyN2Y2NDhmNmJhODc3MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlODY5NWNiMzZmZWFmZDk4YTA1MTM0ZjFmNDRmZWEwNjE5MDQxY2U1OGM3MzNkZGY4MDc0MTBlODQ4NjZlNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNzI1YTRjYWYxNWI1MjlmZWFlNzRjYjFjMTc0NTI2ZmUxYmVlYmM2NjI4MWYzMTA3OGVhNGViNDY2ZDQ1NDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3a35812c68e4328ace577e05d536ca1",
+      "statement": "终端链是四段式先命中先返回：`PATH` 里有 `xdg-terminal-exec` → `xdg-mime query default x-scheme-handler/terminal` 得到的 entry 的 `command_argv` → `$TERMINAL` 按空白拆分 → 依次探测 `kitty`/`alacritty`/`foot`/`wezterm`；全无则返回 `None`，调用方推一条 warn toast 而非 panic。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1984-L1991",
+          "version": "repo-lines-v1:sha256:fe98bba9a9048246751edba3c28187ef3eac4127f255c60f14a5710fadb95c07:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRkYTI0ZmJhNTMwNGQ4MTI2YmI2OWNjYjBjM2EwNWFlMTAwMTAwM2E3MGU3MTljM2JhM2ExNzVkNWY4YTBlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI1OWMwNzgwN2M3MmFkNzc5MWNiZTYyZGVkYzE1MzRmZWQ5MGRhNjk2Y2YwMGU2OGE5ZmI1ZDYzYWUyN2UyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ5NjBhYWQyZGQ0NzVlNzI5OTlhZDdiZTM0NTI4NTIwNTRhMjk2YWE5NDU3OTFiODc3NmU0ZWJlODAzMjQ0OCJ9"
+        },
+        {
+          "resource": "repo://src/desktop.rs#L443-L477",
+          "version": "repo-lines-v1:sha256:423bdde1f5a92aa469f599a04c0ce8c80425bd567b535d9a00e5107db35932f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYmFjMDg4OTRmNDMxZDFmNmRiYmUxNjRkYTBjYWEyYTMzNDJhNjA2ZWQ5YTkyM2ZiYTc3MzQ2Mzg0Yzc4MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOGMzMjdlODQ4ZTgyOThmNTA0OTg5MmRjMDJlZWNjZTBkOGUyNzZiYWU4YjdiODgzZWUwNjlhNWRhZGI1NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmZDZhM2I2Mzk3NTM3ZWQ3ZmM3MTMyOWIwNDUyNjg5MzMyY2ViZTMyOWFlMmJkN2IxN2UwNWYzZTlmMjFjZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85dfe0e92f994267920661d990e110e1",
+      "statement": "`desktop::register()` 在 `main()` 里窗口创建前调用一次（无头 harness 分支提前返回，故不注册），幂等：`applications/crabhop.desktop` 已存在就整体跳过（连图标也不写），否则写入内嵌的 `packaging/crabhop.desktop` 与三档 hicolor 图标，再静默 spawn `update-desktop-database` / `gtk-update-icon-cache`；它是 install.sh 与 npm postinstall 失败或缺席时的兜底。",
+      "evidence": [
+        {
+          "resource": "repo://packaging/npm/bin/desktop.js#L3-L6",
+          "version": "repo-lines-v1:sha256:0642b2a548fa14ec779cb651acffd3594ad90790dc5229304e18395c7b53d5ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVhYTI0Y2M3OTU4Nzk0ZTI3YzVjY2YwY2VlYWRmZGIwMmRiNjI0NzUzMGY3MGUyMzNmYjQxMzczZTZmMzBlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg0NWFjNDJlMTE0NDhhNzBlYzIwMWFjMTI1YzNiOWM4OTFhYmZmNDIzZGNhNmQ2ZGY1OTg0OWY1Y2U4ZmY1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjBmNGI2MWQxMjg2MTJhYWE5NjRkNjkyOTIzYmM0NjllNDNjMTY2MmNhNjhkNmU5OWM5NzdhZDRjZjEwYjU5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjcxMzU4YzA5NmI1NGEzZTQ4ZjYzM2RjOTY5MDQwMjJjMDlhNzNkZjEwOWY0MDNiMDI2ZDhjYzk2N2M5MGY1ZSJ9"
+        },
+        {
+          "resource": "repo://src/desktop.rs#L13-L56",
+          "version": "repo-lines-v1:sha256:39befb78509d0c53e07bdb4f60b9a145ae4f53621192bbad8c9eb19bcb67ca00:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxOGVhZGY0NTE2MzI2NThmMmI4NzM3NGJmZjcxODYzNzFiYjU1Y2ZjOGMwZGIyM2IwZWQ4NWM4NWJkZGJjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMmQ2MzlkZGVhNjIwMWRiYzYyOTc5MTYzOWIyM2JlZmQ0YTc4MDFkMTUzN2RkMGQzZjhiYjMzNTZlZDk4YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3YjNiODYzYWY0N2VhNmFiMDhlYWYyNGNlZTlkYWY2NDZkNDYwOTQzYzE4NWI4OGM3NzhhN2M2NWIwZmMwZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4OThlZGI4Mjk0N2MyOWJmZGQzYTE2MDUzN2ZiOWNmYzZmZmIwMzIwMmQ2OWZhMzAyNmMzNjgyMzY1N2E1ZjgifQ"
+        },
+        {
+          "resource": "repo://src/main.rs#L40-L46",
+          "version": "repo-lines-v1:sha256:f3f2cafbaf6e133393b884dd0d1cdbde2d3a4e59737b92aa3785c6bc52e794b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlmMDUyOTUzNTFiMmY0ODJhMDQ4MjAwNDdiMjU5M2UzMjJmZjNiYWI0YjRkMjEzZjlmMWI2ODU0NmZjN2UwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRmZTk5YmFjOTJiZGYxNjhlZmYyNDc3YzEyOTQ0ZjBhMjUxOTJiNThlZThhZWM2MzdhYmQ1NDEyNDE3NTRkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZjYTI0NzAzNzA2MWIzYzA2MDQwYmY4YmRlMTRiNjY0NGYwOWI4YjhhOWZjNjQzN2Y4ODNkOTU2NDRiMTA1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJkOTk0M2ZhNDIwZTYyNzcyNzQ5MmI3ZmE3MzkzNmZlYTJiYTBjYzE0YTgwZTFjNDA3MDMxNTI0ODg1NmVmOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_12d29e09392844d68a332452662c3a9b",
+      "statement": "桌面集成的测试用一组注入 seam 避免污染真实环境：`set_mimeapps_for_tests` 用内存文本完全取代文件读写（Ctrl+Enter 的合并结果写回同一 seam），`set_mimeapps_path_for_tests` / `set_mimeapps_system_path_for_tests` 仍走真实读写路径但指向临时文件，`set_terminal_dry_for_tests` / `set_open_dry_for_tests` 只记录 argv 或路径而不 spawn，`open_failed_for_tests` 直接往失败通道塞一条。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L2123-L2144",
+          "version": "repo-lines-v1:sha256:40ca49906a4cf46cdd74f2f7fe333d45d712a143a8e2ec5cd912bd21208a8c36:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNjczNDBhNDJmZjZiMGQyYjJkYTcyNGIzYjg2MjUyOGI0ZDczMzJmNGMxNGFmMWY1YzI3YzdmZTVhZDRhNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NGRiNWY0YWM5MGUxY2MzNDgwMDVjYjAzZDAzNjAwZmI2YzQ5MzQ1MDg3MmQ3OGNlNjcxZjg1ZDlmYTM2ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMjhhZjdiNzA0YTQ3NGQ3MDg4MTlhZjk0OWJkNGU1MTE2MzFmZDhjNjQzMzlmODgxZGNhMTc0MTI5NTVhMDQifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7568-L7597",
+          "version": "repo-lines-v1:sha256:38d81fb4f7ff175e55a501dc5ae4989f2579275ca94080e08873b1619b4ae3e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhODRmMDgwNTc4ODk3ZmRlZGUwNjQzOGI0ZDlmOWUxNjU3ODU3MTFjNjlkMjBlMTQzYjRiMTY2MGUzNDY5MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4OGIyYjZhOTA5NTQ1Y2JkYjYxMmFlMDIxZTVjNWZmNTZiODJkYzdiNDhlMzA1YzM0MTZkZDYxMDA0MmQ1MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1M2JjYWRiNjkwOGU0MmZkMzZlZTI5YWMxMWRiNjdhY2MyNWJhM2VjYWY4ZmJkY2U3M2I1NzQzNWMyNmFhZTkifQ"
+        },
+        {
+          "resource": "repo://src/app.rs#L7731-L7733",
+          "version": "repo-lines-v1:sha256:26d5e1bab0de3ae85c0abdeeb218a2a84d93ed863e344f0def7b3461322f7902:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI3ZTJjODEyYzk2YmViZmM3MDUyMzMzMzg1ZDAzODU5MTc1OWExZmM4OTE1OWFlZTc3ZDM5NzZmNzBhYWM2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjBkMGRmODkwZWU5OTgzOTQ5OWNlOTFmMTc5MmI4MDMwMTg5MDZkYjIyNTg1M2RlZjhhYmU3YTdiYjUyZDExMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFjMWNmYzlkNmZlMmM3ZmI2OTI3ZTE2NTYzODNhNTIzNzUwYWI3Y2QwNzkzYjdiYWQyYjI4MThlZDAyOTgwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a744e1f016c94acfb5f587adb555441b",
+      "statement": "`Action::Open`（默认键位是 `↩`）走 `App::open_default`：先问 `desktop::default_terminal`，只有账本里的默认程序是 `Terminal=true` 时才自己用终端链启动，其余情况一律交给 `xdg-open`，因此账本只被用来「抢」终端类程序，图形程序尊重桌面环境的判断。",
+      "evidence": [
+        {
+          "resource": "repo://src/app.rs#L1060-L1086",
+          "version": "repo-lines-v1:sha256:d2bcf2811bba0e6a85775298cbe53bc7b804b381d87c421dd32c1d72f41014b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZTg1MDIxZjI5ZjQ5OGIwYjliMzgwMDBlMzgxMGNjYWI4ZjExMTdmYjIyOWJlMDc0NzNkNjcxOGFmYWQ4ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MWJmMDU2YTRiOTI0Y2FmZTI4NWNlYTA0YTgwNWQzNjk4ZjQ3OGE5NGU0OThhYmZhOTNjMmE0M2IzMjU2MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZTU0Yjc0ZDE5MzliOWU2M2YzNzEwY2JhMDliMDBlN2FjYzljZTE5ODgzZmYzN2JjNjk0YmQ1Mjk1MDY4YzEifQ"
+        },
+        {
+          "resource": "repo://src/keys.rs#L638-L645",
+          "version": "repo-lines-v1:sha256:e0b75fd6cf925252a5fb83147f1c55a52c22aa827faaabeccf9f8d1473984cab:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU3MjBlZTlkZGJjODEyZDFlODFmZTI5OWU3Njg2NTFmNWZjZjcwZmE1MzcxZGY0ZGNjNmE4NDQ3MzYzY2RhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFmOGUzM2RkNTYyODQzNjNjNmRlZmU5MzkxMWMyMTRhMmM5MGMyYzI2YWExNWIwZTMyODVkMzExODA2YjRjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzNkM2IwZDhiOWNkYmY5NGE3ZGNhNzZhZjlmYzExMGU1OTVmYzBkZTAzOGNkZmU2MzkzYTNmZTE0MWJkOWNmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzdhZWNkZTA2ODVmMmI5Y2JlYWM2ZGViMzU1Yjg0MmZlN2YwMmYyMTIxMWU2YWI0MDlmNzQ1Yzc1MzcxNTE5NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-08T11:47:01.256Z"
+  }
+}
